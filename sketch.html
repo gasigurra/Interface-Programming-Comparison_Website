@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program-Arenan – 2-Spelar Battle</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #283548;
+      --red: #f43f5e;
+      --red-glow: rgba(244, 63, 94, 0.45);
+      --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.45);
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.45);
+      --gold: #f59e0b;
+      --gold-glow: rgba(245, 158, 11, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 65%);
+      color: var(--text);
+      margin: 0;
+      padding: 1.25rem 1rem 4rem;
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--cyan), #fff, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      border: none;
+      color: #020617;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* SETUP-FAS */
+    .setup-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .picker-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .picker-tab {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .picker-tab.active-p1 {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+
+    .picker-tab.active-p2 {
+      border-color: var(--gold);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    .picker-tab .p-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .picker-tab .p-choice {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .program-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pick-card {
+      position: relative;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pick-card:hover { border-color: #64748b; transform: translateY(-2px); }
+    .pick-card.is-p1 { border-color: var(--cyan); background: rgba(56, 189, 248, 0.12); }
+    .pick-card.is-p2 { border-color: var(--gold); background: rgba(245, 158, 11, 0.12); }
+
+    .pick-card-title { font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem; }
+    .pick-card-sub { font-size: 0.74rem; color: var(--muted); margin-top: 0.25rem; }
+
+    .player-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-p1 { background: var(--cyan); color: #020617; }
+    .badge-p2 { background: var(--gold); color: #020617; }
+
+    /* MATCH-BAR (Turordning & Poäng) */
+    .match-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .player-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .player-card.p1.is-turn {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    .player-card.p2.is-turn {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .player-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .player-card-prog {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .turn-center {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.55rem 1rem;
+      text-align: center;
+    }
+
+    .turn-round {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .turn-active {
+      font-size: 0.95rem;
+      font-weight: 900;
+      margin-top: 0.1rem;
+    }
+
+    /* ARENAN */
+    .arena-wrapper {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      background:
+        radial-gradient(circle at center, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0.95) 55%, rgba(244, 63, 94, 0.12) 100%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.025) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.025) 40px);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.7), 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .arena-shake { animation: arenaHit 0.3s ease; }
+
+    @keyframes arenaHit {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 2px); }
+      50% { transform: translate(4px, -2px); }
+      75% { transform: translate(-2px, -2px); }
+    }
+
+    .hud-pill {
+      position: absolute;
+      top: 12px;
+      z-index: 15;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hud-left { left: 14px; color: var(--cyan); }
+    .hud-right { right: 14px; color: var(--red); }
+
+    .ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ring-outer {
+      width: 92%;
+      height: 90%;
+      border: 2px dashed rgba(244, 63, 94, 0.35);
+    }
+
+    .ring-mid {
+      width: 62%;
+      height: 60%;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .ring-inner {
+      width: 30%;
+      height: 30%;
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.18);
+    }
+
+    .zone-label {
+      position: absolute;
+      left: 50%;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+
+    .zone-label.center {
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #6ee7b7;
+      text-shadow: 0 0 10px var(--green-glow);
+    }
+
+    .zone-label.edge {
+      bottom: 10px;
+      transform: translateX(-50%);
+      color: rgba(244, 63, 94, 0.75);
+    }
+
+    .shockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: pulseOut 0.6s ease-out forwards;
+    }
+
+    .shockwave.damage { border: 4px solid var(--red); box-shadow: 0 0 24px var(--red-glow); }
+    .shockwave.heal { border: 4px solid var(--green); box-shadow: 0 0 24px var(--green-glow); }
+
+    @keyframes pulseOut {
+      0% { width: 24px; height: 24px; opacity: 0.95; }
+      100% { width: 820px; height: 820px; opacity: 0; }
+    }
+
+    /* Program-noder */
+    .node-pos {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+
+    .node-pos.is-player { z-index: 12; }
+    .node-pos:hover { z-index: 25; }
+
+    .node-inner {
+      position: relative;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 0.45rem 0.7rem 0.6rem;
+      min-width: 118px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.15s;
+      opacity: 0.82;
+    }
+
+    .node-pos.is-player .node-inner {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .node-inner:hover {
+      transform: scale(1.08) !important;
+      opacity: 1;
+    }
+
+    .node-inner.owner-p1 {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px var(--cyan-glow);
+    }
+
+    .node-inner.owner-p2 {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .owner-tag {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .node-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .node-icon { font-size: 0.9rem; }
+    .node-name { font-weight: 700; font-size: 0.78rem; white-space: nowrap; color: #fff; }
+    .node-hp { font-size: 0.7rem; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; margin-top: 0.1rem; display: block; }
+
+    .node-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: #020617;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    .node-bar-fill { height: 100%; transition: width 0.4s ease, background-color 0.3s; }
+
+    .float-num {
+      position: absolute;
+      top: -18px;
+      right: 4px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      pointer-events: none;
+      animation: floatUp 0.95s ease-out forwards;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .float-num.damage { color: #fb7185; }
+    .float-num.heal { color: #34d399; }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-34px) scale(0.95); }
+    }
+
+    .shake { animation: shake 0.35s ease; }
+    .bounce { animation: bounce 0.35s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-2deg); }
+      60% { transform: translateX(6px) rotate(2deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    /* KONTROLLPANEL */
+    .deck {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .step-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .strength-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .strength-btn {
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.55rem 0.4rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .strength-btn:hover { border-color: #475569; }
+    .strength-btn strong { display: block; font-size: 1.05rem; }
+    .strength-btn span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    .strength-btn.active-neg2 { border-color: var(--red); background: rgba(244, 63, 94, 0.18); box-shadow: 0 0 15px var(--red-glow); }
+    .strength-btn.active-neg1 { border-color: #fb7185; background: rgba(244, 63, 94, 0.1); }
+    .strength-btn.active-pos1 { border-color: #34d399; background: rgba(16, 185, 129, 0.1); }
+    .strength-btn.active-pos2 { border-color: var(--green); background: rgba(16, 185, 129, 0.2); box-shadow: 0 0 15px var(--green-glow); }
+
+    .subject-grid { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    .subject-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .subject-btn:hover { border-color: var(--cyan); }
+    .subject-btn:active { transform: scale(0.95); }
+
+    /* LOGG */
+    .turn-log {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .log-chip {
+      font-size: 0.74rem;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    /* LEADERBOARD (Slutresultat) */
+    .leaderboard-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .winner-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .winner-banner h2 { margin: 0; font-size: 1.3rem; }
+    .winner-banner p { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--muted); }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 42px 1fr auto 110px;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .lb-row:hover { transform: translateX(3px); }
+    .lb-row.is-p1 { border-color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
+    .lb-row.is-p2 { border-color: var(--gold); background: rgba(245, 158, 11, 0.1); }
+
+    .lb-rank { font-weight: 900; font-size: 0.95rem; color: var(--muted); text-align: center; }
+    .lb-rank.top1 { color: #fbbf24; font-size: 1.15rem; }
+
+    .lb-meter {
+      height: 8px;
+      background: #020617;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lb-meter-fill { height: 100%; border-radius: 999px; }
+
+    /* SIDOPANEL */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      border-left: 2px solid var(--border);
+      height: 100%;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .course-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+      background: var(--surface-2);
+      border-left: 3px solid transparent;
+    }
+
+    .course-row.is-damage { background: rgba(244, 63, 94, 0.14); border-left-color: var(--red); color: #fecdd3; }
+    .course-row.is-heal { background: rgba(16, 185, 129, 0.14); border-left-color: var(--green); color: #a7f3d0; }
+
+    @media (max-width: 640px) {
+      .match-hud { grid-template-columns: 1fr; }
+      .arena-wrapper { height: 420px; }
+      .node-inner { min-width: 96px; padding: 0.35rem 0.45rem 0.55rem; }
+      .node-name { font-size: 0.7rem; }
+      .strength-bar { grid-template-columns: repeat(2, 1fr); }
+      .lb-row { grid-template-columns: 34px 1fr auto; }
+      .lb-meter { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app" class="app">
+  <header>
+    <div>
+      <h1>⚔️ Program-Arenan – 2-Spelar Battle</h1>
+      <p class="subtitle">Välj var sitt program. Efter 3 rundor vinner den vars program ligger närmast mitten.</p>
+    </div>
+    <button v-if="phase !== 'setup'" class="btn-secondary" @click="goToSetup">↻ Ny match</button>
+  </header>
+
+  <!-- FAS 1: VÄLJ PROGRAM -->
+  <section v-if="phase === 'setup'" class="setup-panel">
+    <div class="step-label">Steg 1: Båda spelarna väljer ett program</div>
+
+    <div class="picker-tabs">
+      <button
+        class="picker-tab"
+        :class="{ 'active-p1': pickingFor === 1 }"
+        @click="pickingFor = 1"
+      >
+        <span class="p-label" style="color: var(--cyan);">Spelare 1 (Cyan)</span>
+        <span class="p-choice">
+          {{ p1Program ? p1Program.icon + ' ' + p1Program.shortName : 'Klicka på ett program nedan...' }}
+        </span>
+      </button>
+
+      <button
+        class="picker-tab"
+        :class="{ 'active-p2': pickingFor === 2 }"
+        @click="pickingFor = 2"
+      >
+        <span class="p-label" style="color: var(--gold);">Spelare 2 (Guld)</span>
+        <span class="p-choice">
+          {{ p2Program ? p2Program.icon + ' ' + p2Program.shortName : 'Klicka på ett program nedan...' }}
+        </span>
+      </button>
+    </div>
+
+    <div class="program-pick-grid">
+      <button
+        v-for="prog in rawPrograms"
+        :key="prog.id"
+        class="pick-card"
+        :class="{
+          'is-p1': p1Id === prog.id,
+          'is-p2': p2Id === prog.id
+        }"
+        @click="selectProgram(prog.id)"
+      >
+        <div class="pick-card-title">
+          <span>{{ prog.icon }} {{ prog.shortName }}</span>
+          <span v-if="p1Id === prog.id" class="player-badge badge-p1">P1</span>
+          <span v-if="p2Id === prog.id" class="player-badge badge-p2">P2</span>
+        </div>
+        <div class="pick-card-sub">{{ prog.tagline }}</div>
+      </button>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;">
+      <button class="btn-primary" :disabled="!p1Id || !p2Id" @click="startMatch">
+        Starta match (3 rundor) →
+      </button>
+    </div>
+  </section>
+
+  <!-- FAS 2 & 3: MATCH-HUD -->
+  <template v-else>
+    <div class="match-hud">
+      <div class="player-card p1" :class="{ 'is-turn': phase === 'playing' && currentPlayer === 1 }">
+        <div class="player-card-top">
+          <span style="color: var(--cyan);">Spelare 1</span>
+          <span v-if="phase === 'playing' && currentPlayer === 1" class="player-badge badge-p1">Din tur</span>
+        </div>
+        <div class="player-card-prog">
+          <span>{{ p1Live.icon }} {{ p1Live.shortName }}</span>
+          <strong style="color: var(--cyan);">{{ p1Live.hp }} HP</strong>
+        </div>
+      </div>
+
+      <div class="turn-center">
+        <div class="turn-round">
+          {{ phase === 'finished' ? 'Matchen slut' : `Runda ${currentRound} / ${maxRounds}` }}
+        </div>
+        <div
+          class="turn-active"
+          :style="{ color: phase === 'finished' ? 'var(--green)' : (currentPlayer === 1 ? 'var(--cyan)' : 'var(--gold)') }"
+        >
+          {{ phase === 'finished' ? '🏆 Resultat klart' : `Spelare ${currentPlayer}:s tur` }}
+        </div>
+      </div>
+
+      <div class="player-card p2" :class="{ 'is-turn': phase === 'playing' && currentPlayer === 2 }">
+        <div class="player-card-top">
+          <span style="color: var(--gold);">Spelare 2</span>
+          <span v-if="phase === 'playing' && currentPlayer === 2" class="player-badge badge-p2">Din tur</span>
+        </div>
+        <div class="player-card-prog">
+          <span>{{ p2Live.icon }} {{ p2Live.shortName }}</span>
+          <strong style="color: var(--gold);">{{ p2Live.hp }} HP</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD (Visas efter 3 rundor) -->
+    <section v-if="phase === 'finished'" class="leaderboard-panel">
+      <div class="winner-banner">
+        <div>
+          <h2>{{ winnerHeadline }}</h2>
+          <p>{{ winnerSubtext }}</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn-secondary" @click="startMatch">↻ Returmatch</button>
+          <button class="btn-primary" @click="goToSetup">Välj nya program</button>
+        </div>
+      </div>
+
+      <div class="step-label">Slutställning – Närmast mitten efter 3 rundor</div>
+      <div
+        v-for="(prog, idx) in leaderboard"
+        :key="prog.id"
+        class="lb-row"
+        :class="{ 'is-p1': prog.id === p1Id, 'is-p2': prog.id === p2Id }"
+        @click="openProgram = prog"
+      >
+        <div class="lb-rank" :class="{ top1: idx === 0 }">#{{ idx + 1 }}</div>
+        <div>
+          <strong>{{ prog.icon }} {{ prog.name }}</strong>
+          <span v-if="prog.id === p1Id" class="player-badge badge-p1" style="margin-left: 0.45rem;">P1</span>
+          <span v-if="prog.id === p2Id" class="player-badge badge-p2" style="margin-left: 0.45rem;">P2</span>
+        </div>
+        <div style="font-size: 0.85rem; font-weight: 700;">
+          {{ prog.hp }} HP
+          <span style="color: var(--muted); font-weight: 400;">({{ 100 - prog.hp }}% från mitten)</span>
+        </div>
+        <div class="lb-meter">
+          <div class="lb-meter-fill" :style="{ width: prog.hp + '%', backgroundColor: hpColor(prog.hp) }"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTROLLPANEL (Under spel) -->
+    <div v-if="phase === 'playing'" class="deck">
+      <div class="step-label" :style="{ color: currentPlayer === 1 ? 'var(--cyan)' : 'var(--gold)' }">
+        Spelare {{ currentPlayer }} – 1. Välj styrka
+      </div>
+      <div class="strength-bar">
+        <button
+          v-for="s in strengths"
+          :key="s.value"
+          class="strength-btn"
+          :class="selectedStrength === s.value ? s.activeClass : ''"
+          @click="selectedStrength = s.value"
+        >
+          <strong>{{ s.symbol }}</strong>
+          <span>{{ s.label }}</span>
+        </button>
+      </div>
+
+      <div class="step-label" :style="{ color: currentPlayer === 1 ? 'var(--cyan)' : 'var(--gold)' }">
+        2. Avfyra på ett ämne ({{ currentStrengthObj.label }})
+      </div>
+      <div class="subject-grid">
+        <button
+          v-for="tag in tags"
+          :key="tag.id"
+          class="subject-btn"
+          @click="applySubject(tag.id)"
+        >
+          <span>{{ tag.icon }} {{ tag.label }}</span>
+        </button>
+      </div>
+
+      <div v-if="turnLog.length > 0" class="turn-log">
+        <span v-for="(entry, i) in turnLog" :key="i" class="log-chip">{{ entry }}</span>
+      </div>
+    </div>
+
+    <!-- ARENAN -->
+    <div class="arena-wrapper" :class="{ 'arena-shake': arenaShaking }">
+      <div class="hud-pill hud-left">🎯 Mål: 100 HP (Mitten)</div>
+      <div class="hud-pill hud-right">💀 {{ deadCount }} på 0 HP</div>
+
+      <div class="ring ring-outer"></div>
+      <div class="ring ring-mid"></div>
+      <div class="ring ring-inner"></div>
+
+      <span class="zone-label center">Mitten (100 HP)</span>
+      <span class="zone-label edge">⚠ Ytterkant (0 HP) ⚠</span>
+
+      <div
+        v-for="wave in shockwaves"
+        :key="wave.id"
+        class="shockwave"
+        :class="wave.type"
+      ></div>
+
+      <div
+        v-for="prog in programs"
+        :key="prog.id"
+        class="node-pos"
+        :class="{ 'is-player': prog.id === p1Id || prog.id === p2Id }"
+        :style="nodePosition(prog)"
+      >
+        <div
+          class="node-inner"
+          :class="[
+            cardAnim[prog.id],
+            { 'owner-p1': prog.id === p1Id, 'owner-p2': prog.id === p2Id }
+          ]"
+          @click="openProgram = prog"
+        >
+          <span v-if="prog.id === p1Id" class="owner-tag badge-p1">P1</span>
+          <span v-else-if="prog.id === p2Id" class="owner-tag badge-p2">P2</span>
+
+          <span
+            v-for="fx in floatingFx[prog.id]"
+            :key="fx.id"
+            class="float-num"
+            :class="fx.type"
+          >
+            {{ fx.text }}
+          </span>
+
+          <div class="node-header">
+            <span class="node-icon">{{ prog.icon }}</span>
+            <span class="node-name">{{ prog.shortName }}</span>
+          </div>
+          <span class="node-hp">{{ prog.hp }} HP</span>
+
+          <div class="node-bar">
+            <div
+              class="node-bar-fill"
+              :style="{ width: prog.hp + '%', backgroundColor: hpColor(prog.hp) }"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- SIDOPANEL (Inspektera program) -->
+  <div v-if="openProgram" class="overlay" @click.self="openProgram = null">
+    <div class="drawer">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <div>
+          <h2 style="margin: 0; font-size: 1.2rem;">{{ openProgram.icon }} {{ openProgram.name }}</h2>
+          <span style="font-size: 0.85rem; color: var(--muted);">
+            {{ openProgram.hp }} HP ({{ 100 - openProgram.hp }}% från mitten)
+          </span>
+        </div>
+        <button class="btn-secondary" @click="openProgram = null">✕</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--muted);">{{ openProgram.tagline }}</p>
+
+      <div class="step-label" style="margin-top: 1.25rem;">Obligatoriska kurser (År 1–3)</div>
+      <div
+        v-for="course in openProgram.courses"
+        :key="course.name"
+        class="course-row"
+        :class="{
+          'is-damage': tagTotals[course.tag] < 0,
+          'is-heal': tagTotals[course.tag] > 0
+        }"
+      >
+        <span><strong>{{ course.name }}</strong> (År {{ course.year }})</span>
+        <span>{{ course.hp }} hp</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const { createApp, ref, reactive, computed } = Vue;
+
+createApp({
+  setup() {
+    const maxRounds = 3;
+    const phase = ref('setup'); // 'setup' | 'playing' | 'finished'
+    const pickingFor = ref(1);
+    const p1Id = ref(null);
+    const p2Id = ref(null);
+
+    const currentRound = ref(1);
+    const currentPlayer = ref(1);
+    const turnLog = ref([]);
+
+    const openProgramId = ref(null);
+    const arenaShaking = ref(false);
+
+    const strengths = [
+      { value: -2, symbol: '💥 −−', label: 'Hård skada', activeClass: 'active-neg2' },
+      { value: -1, symbol: '⚔️ −',  label: 'Liten skada', activeClass: 'active-neg1' },
+      { value: 1,  symbol: '💚 +',  label: 'Liten boost', activeClass: 'active-pos1' },
+      { value: 2,  symbol: '✨ ++', label: 'Stor boost', activeClass: 'active-pos2' }
+    ];
+
+    const selectedStrength = ref(2);
+    const currentStrengthObj = computed(() =>
+      strengths.find(s => s.value === selectedStrength.value)
+    );
+
+    const tags = [
+      { id: 'code', icon: '💻', label: 'Kodning' },
+      { id: 'math', icon: '📐', label: 'Tung matte' },
+      { id: 'physics', icon: '⚡', label: 'Fysik & mekanik' },
+      { id: 'chem', icon: '🧪', label: 'Kemi & labb' },
+      { id: 'biz', icon: '📊', label: 'Ekonomi & samhälle' }
+    ];
+
+    const rawPrograms = [
+      {
+        id: 'cyber', icon: '🤖', shortName: 'Cyber & AI', name: 'Cyber- & AI-teknik', angle: -90,
+        tagline: 'Mjukvara, maskininlärning och cybersäkerhet',
+        courses: [
+          { name: 'Programmering I & II', hp: 15, year: 1, tag: 'code' },
+          { name: 'Algoritmer & AI', hp: 15, year: 2, tag: 'code' },
+          { name: 'Diskret matematik', hp: 10, year: 1, tag: 'math' },
+          { name: 'IT-rätt och etik', hp: 5, year: 3, tag: 'biz' }
+        ]
+      },
+      {
+        id: 'quantum', icon: '🚀', shortName: 'Kvantfysik', name: 'Kvant- & Rymdfysik', angle: -54,
+        tagline: 'Tung teori, satelliter och framtidens datorer',
+        courses: [
+          { name: 'Vektoranalys', hp: 20, year: 1, tag: 'math' },
+          { name: 'Kvantmekanik I', hp: 15, year: 2, tag: 'physics' },
+          { name: 'Rymdmekanik', hp: 10, year: 2, tag: 'physics' },
+          { name: 'Simulering', hp: 5, year: 2, tag: 'code' }
+        ]
+      },
+      {
+        id: 'electro', icon: '🔌', shortName: 'Elektro & Chip', name: 'Elektro- & Chipteknik', angle: -18,
+        tagline: 'Halvledare, elektronik och hårdvarunära kod',
+        courses: [
+          { name: 'Kretsteori & elektronik', hp: 15, year: 1, tag: 'physics' },
+          { name: 'Digitalteknik & VHDL', hp: 15, year: 2, tag: 'code' },
+          { name: 'Transformmetoder', hp: 15, year: 2, tag: 'math' },
+          { name: 'Projektledning', hp: 5, year: 3, tag: 'biz' }
+        ]
+      },
+      {
+        id: 'bio', icon: '🧬', shortName: 'Biomedicin', name: 'Bio- & Molekylärdesign', angle: 18,
+        tagline: 'Läkemedel, genteknik och biokemi',
+        courses: [
+          { name: 'Organisk kemi & labb', hp: 15, year: 1, tag: 'chem' },
+          { name: 'Biokemi', hp: 15, year: 2, tag: 'chem' },
+          { name: 'Envariabelanalys', hp: 10, year: 1, tag: 'math' },
+          { name: 'Bioinformatik', hp: 5, year: 3, tag: 'code' }
+        ]
+      },
+      {
+        id: 'materials', icon: '💎', shortName: 'Materialteknik', name: 'Material- & Kemiteknik', angle: 54,
+        tagline: 'Nya legeringar, batterier och nanoteknik',
+        courses: [
+          { name: 'Materialkemi & labb', hp: 20, year: 1, tag: 'chem' },
+          { name: 'Hållfasthetslära', hp: 15, year: 2, tag: 'physics' },
+          { name: 'Flervariabelanalys', hp: 10, year: 1, tag: 'math' }
+        ]
+      },
+      {
+        id: 'water', icon: '🌊', shortName: 'Miljö & Vatten', name: 'Miljö- & Vattenteknik', angle: 90,
+        tagline: 'Klimatanpassning, vattenrening och samhällsbyggnad',
+        courses: [
+          { name: 'Miljökemi & ekologi', hp: 15, year: 1, tag: 'chem' },
+          { name: 'Hydrologi & strömning', hp: 10, year: 2, tag: 'physics' },
+          { name: 'Miljörätt & stadsplanering', hp: 15, year: 2, tag: 'biz' },
+          { name: 'Grundläggande statistik', hp: 5, year: 1, tag: 'math' }
+        ]
+      },
+      {
+        id: 'energy', icon: '🔋', shortName: 'Grön Energi', name: 'Grön Energi & Klimat', angle: 126,
+        tagline: 'Elnät, kraftsystem och energiomställning',
+        courses: [
+          { name: 'Termodynamik', hp: 15, year: 1, tag: 'physics' },
+          { name: 'Batterikemi', hp: 10, year: 2, tag: 'chem' },
+          { name: 'Energimarknader', hp: 15, year: 2, tag: 'biz' },
+          { name: 'Linjär algebra', hp: 10, year: 1, tag: 'math' }
+        ]
+      },
+      {
+        id: 'systems', icon: '🌐', shortName: 'Teknik & Samhälle', name: 'System i Teknik & Samhälle', angle: 162,
+        tagline: 'Bred ingenjörskonst kopplad till samhällsutmaningar',
+        courses: [
+          { name: 'Teknikhistoria & samhälle', hp: 15, year: 1, tag: 'biz' },
+          { name: 'Datastrukturer & databaser', hp: 10, year: 2, tag: 'code' },
+          { name: 'Reglerteknik & analys', hp: 15, year: 2, tag: 'math' },
+          { name: 'Mekanik I', hp: 5, year: 1, tag: 'physics' }
+        ]
+      },
+      {
+        id: 'techbiz', icon: '💼', shortName: 'Tech-ekonomi', name: 'Tech-ekonomi & Ledning', angle: 198,
+        tagline: 'Affärsstrategi, finans och projektledning',
+        courses: [
+          { name: 'Finansiell styrning', hp: 15, year: 1, tag: 'biz' },
+          { name: 'Affärsstrategi', hp: 15, year: 2, tag: 'biz' },
+          { name: 'Statistik & optimering', hp: 10, year: 1, tag: 'math' },
+          { name: 'Dataanalys i Python', hp: 10, year: 2, tag: 'code' }
+        ]
+      },
+      {
+        id: 'robotics', icon: '🦾', shortName: 'Robotik', name: 'Robotik & Mekatronik', angle: 234,
+        tagline: 'Självkörande fordon, drönare och sensorer',
+        courses: [
+          { name: 'Mekanik & dynamik', hp: 15, year: 1, tag: 'physics' },
+          { name: 'Inbyggda system (C++)', hp: 15, year: 2, tag: 'code' },
+          { name: 'Reglerteknik', hp: 15, year: 2, tag: 'math' },
+          { name: 'Produktionsekonomi', hp: 5, year: 3, tag: 'biz' }
+        ]
+      }
+    ];
+
+    const hpMap = reactive({});
+    const tagTotals = reactive({ code: 0, math: 0, physics: 0, chem: 0, biz: 0 });
+    const cardAnim = reactive({});
+    const floatingFx = reactive({});
+    const shockwaves = ref([]);
+    let fxCounter = 0;
+
+    const initHp = () => {
+      for (const prog of rawPrograms) hpMap[prog.id] = 50;
+      for (const k in tagTotals) tagTotals[k] = 0;
+    };
+    initHp();
+
+    const p1Program = computed(() => rawPrograms.find(p => p.id === p1Id.value) || null);
+    const p2Program = computed(() => rawPrograms.find(p => p.id === p2Id.value) || null);
+
+    const programs = computed(() =>
+      rawPrograms.map(prog => ({
+        ...prog,
+        hp: hpMap[prog.id] ?? 50
+      }))
+    );
+
+    const p1Live = computed(() => programs.value.find(p => p.id === p1Id.value) || {});
+    const p2Live = computed(() => programs.value.find(p => p.id === p2Id.value) || {});
+    const deadCount = computed(() => programs.value.filter(p => p.hp === 0).length);
+
+    const leaderboard = computed(() =>
+      [...programs.value].sort((a, b) => b.hp - a.hp)
+    );
+
+    const winnerHeadline = computed(() => {
+      if (p1Live.value.hp > p2Live.value.hp) return `🏆 Spelare 1 vinner med ${p1Live.value.shortName}!`;
+      if (p2Live.value.hp > p1Live.value.hp) return `🏆 Spelare 2 vinner med ${p2Live.value.shortName}!`;
+      return '🤝 Oavgjort mellan spelarna!';
+    });
+
+    const winnerSubtext = computed(() => {
+      const p1Rank = leaderboard.value.findIndex(p => p.id === p1Id.value) + 1;
+      const p2Rank = leaderboard.value.findIndex(p => p.id === p2Id.value) + 1;
+      return `P1: ${p1Live.value.hp} HP (plats #${p1Rank}) • P2: ${p2Live.value.hp} HP (plats #${p2Rank})`;
+    });
+
+    const openProgram = computed({
+      get: () => programs.value.find(p => p.id === openProgramId.value) || null,
+      set: (val) => { openProgramId.value = val ? val.id : null; }
+    });
+
+    const selectProgram = (id) => {
+      if (pickingFor.value === 1) {
+        if (p2Id.value === id) p2Id.value = null;
+        p1Id.value = id;
+        if (!p2Id.value) pickingFor.value = 2;
+      } else {
+        if (p1Id.value === id) p1Id.value = null;
+        p2Id.value = id;
+      }
+    };
+
+    const startMatch = () => {
+      initHp();
+      currentRound.value = 1;
+      currentPlayer.value = 1;
+      turnLog.value = [];
+      phase.value = 'playing';
+    };
+
+    const goToSetup = () => {
+      phase.value = 'setup';
+      pickingFor.value = 1;
+    };
+
+    const nodePosition = (prog) => {
+      const rad = (prog.angle * Math.PI) / 180;
+      const dist = (100 - prog.hp) / 100;
+      const rx = 14 + dist * 29;
+      const ry = 14 + dist * 27;
+      return {
+        left: `${50 + Math.cos(rad) * rx}%`,
+        top: `${50 + Math.sin(rad) * ry}%`
+      };
+    };
+
+    const applySubject = (tagId) => {
+      if (phase.value !== 'playing') return;
+
+      const strength = selectedStrength.value;
+      tagTotals[tagId] += strength;
+
+      const tagObj = tags.find(t => t.id === tagId);
+      const sym = strength > 0 ? `+${strength}` : `${strength}`;
+      turnLog.value.push(`R${currentRound.value} P${currentPlayer.value}: ${sym} ${tagObj.icon}`);
+
+      // Tryckvåg och skakning
+      const waveId = ++fxCounter;
+      shockwaves.value.push({ id: waveId, type: strength < 0 ? 'damage' : 'heal' });
+      setTimeout(() => {
+        shockwaves.value = shockwaves.value.filter(w => w.id !== waveId);
+      }, 600);
+
+      if (strength === -2) {
+        arenaShaking.value = true;
+        setTimeout(() => { arenaShaking.value = false; }, 300);
+      }
+
+      // Uppdatera HP för alla program med kurser inom ämnet
+      for (const prog of rawPrograms) {
+        const courseHp = prog.courses
+          .filter(c => c.tag === tagId)
+          .reduce((sum, c) => sum + c.hp, 0);
+
+        if (courseHp > 0) {
+          const delta = Math.round(courseHp * 0.6 * strength);
+          hpMap[prog.id] = Math.max(0, Math.min(100, hpMap[prog.id] + delta));
+          triggerFx(prog.id, delta < 0 ? `${delta}` : `+${delta}`, delta < 0 ? 'damage' : 'heal');
+        }
+      }
+
+      // Gå vidare till nästa tur / runda
+      if (currentPlayer.value === 1) {
+        currentPlayer.value = 2;
+      } else if (currentRound.value < maxRounds) {
+        currentRound.value += 1;
+        currentPlayer.value = 1;
+      } else {
+        phase.value = 'finished';
+      }
+    };
+
+    const triggerFx = (progId, text, type) => {
+      if (!floatingFx[progId]) floatingFx[progId] = [];
+      const id = ++fxCounter;
+      floatingFx[progId].push({ id, text, type });
+
+      cardAnim[progId] = type === 'damage' ? 'shake' : 'bounce';
+      setTimeout(() => { cardAnim[progId] = ''; }, 350);
+      setTimeout(() => {
+        floatingFx[progId] = floatingFx[progId].filter(f => f.id !== id);
+      }, 950);
+    };
+
+    const hpColor = (hp) => {
+      if (hp >= 75) return 'var(--green)';
+      if (hp <= 25) return 'var(--red)';
+      return 'var(--cyan)';
+    };
+
+    return {
+      maxRounds, phase, pickingFor, p1Id, p2Id,
+      p1Program, p2Program, p1Live, p2Live,
+      currentRound, currentPlayer, turnLog,
+      arenaShaking, strengths, selectedStrength, currentStrengthObj,
+      tags, tagTotals, rawPrograms, programs, deadCount,
+      leaderboard, winnerHeadline, winnerSubtext,
+      openProgram, selectProgram, startMatch, goToSetup,
+      nodePosition, applySubject, hpColor,
+      cardAnim, floatingFx, shockwaves
+    };
+  }
+}).mount('#app');
+</script>
+
+</body>
+</html>
