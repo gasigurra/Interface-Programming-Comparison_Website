@@ -1,42 +1,42 @@
 <template>
     <header>
         <div>
-            <h1>
-                Välj ditt program
-            </h1>
+            <h1>Välj ditt program</h1>
+            <p>Valt program: {{ selectedProgram }}</p>
         </div>
     </header>
+
     <body>
       <div class = "grid-container">
         <div class="grid-item">
-          <button type = "button" id = "b1" class = "small_btn">E</button>
+          <button type = "button" id = "b1" class = "small_btn" @click="chooseProgram('E')">E</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b2" class = "small_btn">ES</button>
+          <button type = "button" id = "b2" class = "small_btn" @click="chooseProgram('ES')">ES</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b3" class = "small_btn">I</button>
+          <button type = "button" id = "b3" class = "small_btn" @click="chooseProgram('I')">I</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b4" class = "small_btn">IT</button>
+          <button type = "button" id = "b4" class = "small_btn" @click="chooseProgram('IT')">IT</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b5" class = "small_btn">K</button>
+          <button type = "button" id = "b5" class = "small_btn" @click="chooseProgram('K')">K</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b1" class = "small_btn">W</button>
+          <button type = "button" id = "b1" class = "small_btn" @click="chooseProgram('W')">W</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b2" class = "small_btn">STS</button>
+          <button type = "button" id = "b2" class = "small_btn" @click="chooseProgram('STS')">STS</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b3" class = "small_btn">F</button>
+          <button type = "button" id = "b3" class = "small_btn" @click="chooseProgram('F')">F</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b4" class = "small_btn">Q</button>
+          <button type = "button" id = "b4" class = "small_btn" @click="chooseProgram('Q')">Q</button>
         </div>
         <div class="grid-item">
-          <button type = "button" id = "b5" class = "small_btn">TM</button>
+          <button type = "button" id = "b5" class = "small_btn" @click="chooseProgram('TM')">TM</button>
         </div>
       </div>
 
@@ -52,13 +52,26 @@
 <script>
 export default {
   name: 'SelectView',
+
+    data() {
+    return{
+      selectedProgram: null
+    }
+  },
+
   methods: {
+
+    chooseProgram(program) {
+      this.selectedProgram = program
+    },
+
     goToLobby() {
       const roomId = this.$route.params.id || 'test'
       this.$router.push({ name: 'LobbyView', params: { id: roomId } })
     }
-  }
 }
+}
+
 </script>
 
 
@@ -83,6 +96,11 @@ export default {
   cursor: pointer;
 }
 
+.small_btn:hover {
+   background-color: lightskyblue;
+   cursor: pointer;
+}
+
 .lobby-actions {
   margin-top: 32px;
   display: flex;
@@ -94,5 +112,10 @@ export default {
   font-size: 1.15rem;
   font-weight: bold;
   cursor: pointer;
+}
+
+.lobby_btn:hover {
+   background-color: lightskyblue;
+   cursor: pointer;
 }
 </style>
