@@ -67,11 +67,11 @@ export default {
 
     goToLobby() {
       const roomId = this.$route.params.id || 'test'
-      this.$router.push({ name: 'LobbyView', params: { id: roomId } })
+      this.$router.push({ name: 'LobbyView', params: { id: roomId } })},
     goToArena() {
       this.$router.push({ name: 'Arena' })
+        }
     }
-}
 }
 
 </script>
