@@ -41,8 +41,8 @@
       </div>
 
       <div class="lobby-actions">
-        <button type="button" class="lobby_btn" @click="goToLobby">
-          Gå till lobby
+        <button type="button" class="lobby_btn" @click="goToArena">
+          Gå till start
         </button>
       </div>
     </body>
@@ -60,6 +60,7 @@ export default {
   },
 
   methods: {
+<<<<<<< HEAD
 
     chooseProgram(program) {
       this.selectedProgram = program
@@ -68,6 +69,10 @@ export default {
     goToLobby() {
       const roomId = this.$route.params.id || 'test'
       this.$router.push({ name: 'LobbyView', params: { id: roomId } })
+=======
+    goToArena() {
+      this.$router.push({ name: 'Arena' })
+>>>>>>> 76b1764fc6505ddbc829bd2e4cdf03f02c312f78
     }
 }
 }
