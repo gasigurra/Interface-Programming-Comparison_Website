@@ -32,8 +32,3 @@ npm run build
 ```sh
 npm run lint
 ```
-hej /KlaraK
-hej hej jag heter Lova och är bäst på att programmera ingen protest
-
-### Gustav 
-###Gustav

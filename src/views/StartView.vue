@@ -23,13 +23,21 @@
   </ResponsiveNav>
   <h1>{{ uiLabels["sales-pitch"] }}</h1>
   <h2>{{ uiLabels.subHeading }}</h2>
-  <label>
-    Write poll id: 
-    <input type="text" v-model="newPollId">
-  </label>
-  <router-link v-bind:to="'/lobby/' + newPollId">
-    {{ uiLabels.participatePoll }}
-  </router-link>
+  <section>
+    <button v-on:click="createGame">
+    Create new game
+    </button>
+  </section>
+  <h2>{{ uiLabels.subHeading }}</h2>
+  <form v-on:submit.prevent="joinGame">
+    <label>
+      Join a game:
+      <input type="text" v-model="gameId" placeholder="game id">
+    </label>
+    <button type="submit">Join</button>
+  </form>
+
+  <p role="alert">{{ errorMessage }}</p>
 </template>
 
 <script>
@@ -45,7 +53,8 @@ export default {
   data: function () {
     return {
       uiLabels: {},
-      newPollId: "",
+      gameId: "",
+      errorMessage: "",
       lang: localStorage.getItem( "lang") || "en",
       hideNav: true
     }
