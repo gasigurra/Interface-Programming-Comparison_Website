@@ -1,7 +1,45 @@
 <template>
-<header>
-    HEJHEJHEJ
-</header>
+    <header>
+        <div>
+            <h1>
+                Välj ditt program
+            </h1>
+        </div>
+    </header>
+    <body>
+      <div class = "grid-container">
+        <div class="grid-item">
+          <button type = "button" id = "b1" class = "small_btn">E</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b2" class = "small_btn">ES</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b3" class = "small_btn">I</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b4" class = "small_btn">IT</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b5" class = "small_btn">K</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b1" class = "small_btn">W</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b2" class = "small_btn">STS</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b3" class = "small_btn">F</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b4" class = "small_btn">Q</button>
+        </div>
+        <div class="grid-item">
+          <button type = "button" id = "b5" class = "small_btn">TM</button>
+        </div>
+      </div>
+    </body>
 </template>
 
 
@@ -11,5 +49,23 @@
 
 
 <style>
+.grid-container {
+  width: 75%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
 
+.grid-item {
+  display: flex;
+}
+
+.small_btn {
+  width: 100%;
+  min-height: 110px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
 </style>
