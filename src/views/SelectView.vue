@@ -41,8 +41,13 @@
       </div>
 
       <div class="lobby-actions">
-        <button type="button" class="lobby_btn" @click="goToArena">
-          Gå till start
+        <button type="button" class="arena_btn" @click="goToArena">
+          Gå till arena
+        </button>
+      </div>
+      <div class="lobby-actions">
+        <button type="button" class="start_btn" @click="goToStart">
+          Lobby
         </button>
       </div>
     </body>
@@ -65,11 +70,12 @@ export default {
       this.selectedProgram = program
     },
 
-    goToLobby() {
-      const roomId = this.$route.params.id || 'test'
-      this.$router.push({ name: 'LobbyView', params: { id: roomId } })},
+    goToStart() {
+      this.$router.push({ name: 'Start' })
+    },
     goToArena() {
-      this.$router.push({ name: 'Arena' })
+        const roomId = this.$route.params.id || 'test'
+        this.$router.push({ name: 'ArenaView', params: { id: roomId } })
         }
     }
 }
@@ -109,6 +115,8 @@ export default {
   justify-content: center;
 }
 
+.arena_btn,
+.start_btn,
 .lobby_btn {
   padding: 14px 32px;
   font-size: 1.15rem;
@@ -116,6 +124,8 @@ export default {
   cursor: pointer;
 }
 
+.arena_btn:hover,
+.start_btn:hover,
 .lobby_btn:hover {
    background-color: lightskyblue;
    cursor: pointer;
