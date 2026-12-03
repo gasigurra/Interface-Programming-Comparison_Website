@@ -1,10 +1,14 @@
 :root {
   --foreground-color: red;
-  --background-color: green;
-  --theme-bg-color: #9022ef;
+  --background-color: #C70039;
+  --theme-bg-color: #900C3F;
   --theme-fg-color: #f2f2f2;
+  --button-color: #C70039;
+  --button-hover-color: #FF5733;
+  
 }
 body {
   margin: 0;
   padding: 0;
+  background-color: var(--theme-bg-color);
 }

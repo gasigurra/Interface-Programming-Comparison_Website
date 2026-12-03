@@ -1,6 +1,8 @@
 {
-	"sales-pitch": "Simply. Great. Polling.",
-	"subHeading": "A simple polling tool",
+	"sales-pitch": "Fight for your program",
+	"subHeading1": "Create a new game:",
+	"subHeading2": "Join an existing game:",
+	"placeholderGameID": "Enter Game ID",
 	"invite": "Invite participants with this link:",
 	"createPoll": "Create poll",
 	"participatePoll": "Participate in poll",
