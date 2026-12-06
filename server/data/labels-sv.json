@@ -1,5 +1,8 @@
 {
-	"sales-pitch": "Svar. Helt. Enkelt.",
+	"sales-pitch": "Fighta för ditt program",
+	"subHeading1": "Skapa ett nytt spel:",
+	"subHeading2": "Gå med i ett befintligt spel:",
+	"placeholderGameID": "Ange spel-ID",
 	"subHeading": "Ett enkelt enkätverktyg",
 	"invite": "Bjud in deltagare med den här länken:",
 	"createPoll": "Skapa röstning",
