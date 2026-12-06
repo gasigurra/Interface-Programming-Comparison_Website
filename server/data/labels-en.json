@@ -3,12 +3,11 @@
 	"subHeading1": "Create a new game:",
 	"subHeading2": "Join an existing game:",
 	"placeholderGameID": "Enter Game ID",
-	"invite": "Invite participants with this link:",
-	"createPoll": "Create poll",
-	"participatePoll": "Participate in poll",
+	"invite": "Invite players with this link:",
+	"createRoom": "Create room",
+	"joinRoom": "Join room",
 	"question": "Question",
 	"randomCourseQuestion": "Generate random course question",
 	"changeLanguage": "Byt till svenska",
-	"about": "About",
-	"participateInPoll": "Participate in poll"
+	"about": "About"
 }

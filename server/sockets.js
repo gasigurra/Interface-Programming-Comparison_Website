@@ -8,38 +8,38 @@ function sockets(io, socket, data, staticData) {
     socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
   });
 
-  socket.on('createPoll', function(d) {
-    data.createPoll(d.pollId, d.lang)
-    socket.emit('pollData', data.getPoll(d.pollId));
+  socket.on('createRoom', function(d) {
+    data.createRoom(d.roomId, d.lang)
+    socket.emit('roomData', data.getRoom(d.roomId));
   });
 
   socket.on('addQuestion', function(d) {
-    data.addQuestion(d.pollId, {q: d.q, a: d.a});
-    socket.emit('questionUpdate', data.activateQuestion(d.pollId));
+    data.addQuestion(d.roomId, {q: d.q, a: d.a});
+    socket.emit('questionUpdate', data.activateQuestion(d.roomId));
   });
 
-  socket.on('joinPoll', function(pollId) {
-    socket.join(pollId);
-    socket.emit('questionUpdate', data.activateQuestion(pollId))
-    socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
+  socket.on('joinRoom', function(roomId) {
+    socket.join(roomId);
+    socket.emit('questionUpdate', data.activateQuestion(roomId))
+    socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(roomId));
   });
 
-  socket.on('participateInPoll', function(d) {
-    data.participateInPoll(d.pollId, d.name);
-    io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
+  socket.on('addPlayer', function(d) {
+    data.addPlayer(d.roomId, d.name);
+    io.to(d.roomId).emit('playersUpdate', data.getPlayers(d.roomId));
   });
-  socket.on('startPoll', function(pollId) {
-    io.to(pollId).emit('startPoll');
+  socket.on('startGame', function(roomId) {
+    io.to(roomId).emit('startGame');
   })
   socket.on('runQuestion', function(d) {
-    let question = data.activateQuestion(d.pollId, d.questionNumber);
-    io.to(d.pollId).emit('questionUpdate', question);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
+    let question = data.activateQuestion(d.roomId, d.questionNumber);
+    io.to(d.roomId).emit('questionUpdate', question);
+    io.to(d.roomId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.roomId));
   });
 
   socket.on('submitAnswer', function(d) {
-    data.submitAnswer(d.pollId, d.answer);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
+    data.submitAnswer(d.roomId, d.answer);
+    io.to(d.roomId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.roomId));
   }); 
 }
 
