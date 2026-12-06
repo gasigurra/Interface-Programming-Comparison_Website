@@ -42,6 +42,17 @@
 
 
 <style>
+.buttonSubjects button {
+  background-color: var(--button-color);
+  color: white;
+  cursor: pointer;
+}
+
+.buttonSubjects button:hover {
+  background-color: var(--button-hover-color);
+  color: #ffffff;
+}
+
 .buttonSubjects button.active {
   background-color: var(--button-selected-color);
   color: #ffffff;

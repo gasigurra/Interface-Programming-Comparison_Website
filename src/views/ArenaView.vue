@@ -14,6 +14,18 @@ export default {
         roomId: "",
         uiLabels: {},
         lang: localStorage.getItem("lang") || "en",
+        programs: [
+          { id: "E",   distance: 80 },
+          { id: "ES",  distance: 80 },
+          { id: "I",   distance: 80 },
+          { id: "IT",  distance: 80 },
+          { id: "K",   distance: 80 },
+          { id: "W",   distance: 80 },
+          { id: "STS", distance: 80 },
+          { id: "F",   distance: 80 },
+          { id: "Q",   distance: 80 },
+          { id: "TM",  distance: 80 }
+        ]
     }
   },
   created: function () {
@@ -29,11 +41,17 @@ export default {
     selectSubject: function (subject) {
         console.log("Valt ämne", subject);
         this.selectedSubject = subject.name ?? subject;
+    },
+    boxPosition: function (index) {
+      const angle = (index / this.programs.length) * 2 * Math.PI - Math.PI / 2;
+      const radius = this.programs[index].distance / 100 * 45;
+      return {
+        left: 50 + Math.cos(angle) * radius + "%",
+        top: 50 + Math.sin(angle) * radius + "%"
+        }
     }
-
-  }
+    }
 }
-
 </script>
 
 <template>
@@ -47,7 +65,7 @@ export default {
 
             <div class="box buttonFeelingsSubjects">
                 <div class="feelings-row">
-                    <p>Välj din attack:</p>
+                    <p>{{ uiLabels.chooseattack }}</p>
                     <button
                     type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')">Älskar</button>
                     <button
@@ -59,7 +77,7 @@ export default {
                  </div> 
 
                  <div class="subjects">
-                    <p>Välj ett ämne till din attack:</p>
+                    <p>{{ uiLabels.choosesubject }}</p>
                     <OneSubject 
                     v-bind:lang="lang"
                     v-on:choose="selectSubject"
@@ -69,7 +87,16 @@ export default {
             </div>
 
             <div class= "box spelplanen">
-                <p>Här ska cirkeln vara</p>
+            <div class="arena-box">
+            <div class="circle"></div>
+            <div class="smallercircle"></div>
+            <div v-for="(program, index) in programs"
+                 v-bind:key="program.id"
+                 class="program-box"
+                 v-bind:style="boxPosition(index)">
+                {{ program.id }}
+            </div>
+            </div>
             </div>
         </div>
 
@@ -146,7 +173,6 @@ export default {
     border: 2px solid #333;
     borde-radius: 8px;
     padding:1rem;
-    backround: #fff;
 }
 
 button {
@@ -155,13 +181,25 @@ button {
     margin: 10px;
     gap: 10px;
 }
+
 .buttonFeelingsSubjects {
     min-height: 450 px;
 }
 
+.small_btn {
+    background-color: var(--button-color);
+    color: white;
+    cursor: pointer;
+}
+
 .small_btn.active {
-  background-color: var(--button-selected-color);
-  color: #ffffff;
+    background-color: var(--button-selected-color);
+    color: white;
+}
+
+.small_btn:hover {
+    background-color: var(--button-hover-color);
+    color: white;
 }
 
 .spelplanen {
@@ -178,9 +216,39 @@ button {
     margin: 1 rem;
 }
 
-
-
 .historik {
     height: 150;
+}
+
+.arena-box {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.circle {
+    position: absolute;
+    inset: 5%;
+    border: 3px solid var(--theme-fg-color);
+    border-radius: 50%;
+}
+
+-smallercircle {
+    position: absolute;
+    inset: 5%;
+    border: 3px solid var(--theme-fg-color);
+    border-radius: 25%;
+}
+
+.program-box {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 0.3rem 0.6rem;
+    background-color: white;
+    border: 2px solid var(--theme-fg-color);
+    border-radius: 6px;
+    transition: left 0.5s, top 0.5s;
 }
 </style>
