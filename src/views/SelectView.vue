@@ -1,85 +1,104 @@
 <template>
-    <header>
-        <div>
-            <h1>Välj ditt program</h1>
-            <p>Valt program: {{ selectedProgram }}</p>
-        </div>
-    </header>
+  <header>
+    <div>
+      <h1>Välj ditt program</h1>
+      <p>Valt program: {{ selectedProgram }}</p>
+    </div>
+  </header>
 
-    <body>
-      <div class = "grid-container">
-        <div class="grid-item">
-          <button type = "button" id = "b1" class = "small_btn" @click="chooseProgram('E')">E</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b2" class = "small_btn" @click="chooseProgram('ES')">ES</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b3" class = "small_btn" @click="chooseProgram('I')">I</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b4" class = "small_btn" @click="chooseProgram('IT')">IT</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b5" class = "small_btn" @click="chooseProgram('K')">K</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b1" class = "small_btn" @click="chooseProgram('W')">W</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b2" class = "small_btn" @click="chooseProgram('STS')">STS</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b3" class = "small_btn" @click="chooseProgram('F')">F</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b4" class = "small_btn" @click="chooseProgram('Q')">Q</button>
-        </div>
-        <div class="grid-item">
-          <button type = "button" id = "b5" class = "small_btn" @click="chooseProgram('TM')">TM</button>
-        </div>
-      </div>
-
-      <div class="lobby-actions">
-        <button type="button" class="arena_btn" @click="goToArena">
-          Gå till arena
+  <main>
+    <div class="grid-container">
+      <div class="grid-item" v-for="program in programs" :key="program">
+        <button
+          type="button"
+          class="small_btn"
+          :class="{ taken: isTakenByOther(program), mine: isMine(program) }"
+          :disabled="isTakenByOther(program)"
+          @click="chooseProgram(program)"
+        >
+          {{ program }}
         </button>
       </div>
-      <div class="lobby-actions">
-        <button type="button" class="start_btn" @click="goToStart">
-          Lobby
-        </button>
-      </div>
-    </body>
+    </div>
+
+    <div class="lobby-actions">
+      <button type="button" class="arena_btn" @click="goToArena">
+        Gå till arena
+      </button>
+    </div>
+    <div class="lobby-actions">
+      <button type="button" class="start_btn" @click="goToStart">
+        Lobby
+      </button>
+    </div>
+  </main>
 </template>
 
 
 <script>
+import { socket } from '@/socket';
+
 export default {
   name: 'SelectView',
 
-    data() {
-    return{
-      selectedProgram: null
+  data() {
+    return {
+      programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'TM'],
+      roomId: this.$route.params.id || 'test',
+      takenPrograms: {},
+      mySocketId: socket.id || null
+    };
+  },
+
+  computed: {
+    selectedProgram() {
+      for (const program in this.takenPrograms) {
+        if (this.takenPrograms[program] === this.mySocketId) {
+          return program;
+        }
+      }
+      return null;
     }
   },
 
+  created() {
+    this.handleConnect = () => {
+      this.mySocketId = socket.id;
+    };
+    this.handleProgramsUpdate = (taken) => {
+      this.takenPrograms = taken;
+    };
+
+    // socket.id is not set until the connection opens
+    socket.on('connect', this.handleConnect);
+    socket.on('selectedProgramsUpdate', this.handleProgramsUpdate);
+    socket.emit('joinRoom', this.roomId);
+  },
+
+  beforeUnmount() {
+    socket.off('connect', this.handleConnect);
+    socket.off('selectedProgramsUpdate', this.handleProgramsUpdate);
+  },
+
   methods: {
-
     chooseProgram(program) {
-      this.selectedProgram = program
+      socket.emit('selectProgram', { roomId: this.roomId, program });
     },
-
+    isTakenByOther(program) {
+      const owner = this.takenPrograms[program];
+      return Boolean(owner && owner !== this.mySocketId);
+    },
+    isMine(program) {
+      return this.takenPrograms[program] === this.mySocketId;
+    },
     goToStart() {
-      this.$router.push({ name: 'Start' })
+      this.$router.push({ name: 'Start' });
     },
     goToArena() {
-        const roomId = this.$route.params.id || 'test'
-        this.$router.push({ name: 'ArenaView', params: { id: roomId } })
-        }
+      this.$router.push({ name: 'ArenaView', params: { id: this.roomId } });
     }
-}
-
+  }
+};
 </script>
 
 
@@ -104,9 +123,21 @@ export default {
   cursor: pointer;
 }
 
-.small_btn:hover {
+.small_btn:hover:not(:disabled) {
    background-color: lightskyblue;
    cursor: pointer;
+}
+
+.small_btn.taken {
+  background-color: #d3d3d3;
+  color: #777;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.small_btn.mine {
+  background-color: lightskyblue;
+  border: 3px solid #0055aa;
 }
 
 .lobby-actions {

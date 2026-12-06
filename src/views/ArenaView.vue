@@ -3,6 +3,7 @@
 import io from 'socket.io-client';
 const socket = io("localhost:3000")
 import OneSubject from '@/components/OneSubject.vue';
+import { socket } from '@/socket';
 
 export default {
   name: 'ArenaView',

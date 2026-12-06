@@ -3,10 +3,9 @@
 	"subHeading1": "Skapa ett nytt spel:",
 	"subHeading2": "Gå med i ett befintligt spel:",
 	"placeholderGameID": "Ange spel-ID",
-	"subHeading": "Ett enkelt enkätverktyg",
-	"invite": "Bjud in deltagare med den här länken:",
-	"createPoll": "Skapa röstning",
-	"participatePoll": "Delta i röstning",
+	"invite": "Bjud in spelare med den här länken:",
+	"createRoom": "Skapa rum",
+	"joinRoom": "Gå med i rummet",
 	"question": "Fråga",
 	"randomCourseQuestion": "Skapa slumpad kursfråga",
 	"changeLanguage": "Change to English",
@@ -14,4 +13,5 @@
 	"participateInPoll": "Delta i enkäten",
 	"chooseattack": "Välj attack",
 	"choosesubject": "Välj ämne"
+	"about": "Om oss"
 }

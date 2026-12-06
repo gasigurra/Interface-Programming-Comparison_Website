@@ -10,7 +10,7 @@ const io = new Server(httpServer, {
   }
 });
 
-// Initialize mutable poll state and static catalog data separately.
+// Initialize mutable room state and static catalog data separately.
 
 import { Data } from "./Data.js";
 import { StaticData } from "./StaticData.js";

@@ -2,8 +2,8 @@
 
 // Store data in an object to keep the global namespace clean. In an actual implementation this would be interfacing a database...
 function Data() {
-  this.polls = {};
-  this.polls['test'] = {
+  this.rooms = {};
+  this.rooms['test'] = {
     lang: "en",
     questions: [
       {q: "How old are you?", 
@@ -15,7 +15,8 @@ function Data() {
     ],
     answers: [],
     currentQuestion: 0,
-    participants: []
+    players: [],
+    selectedPrograms: {}
   }
 }
 
@@ -25,84 +26,84 @@ prototype of the Data object/class
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures
 ***********************************************/
 
-Data.prototype.pollExists = function (pollId) {
-  return typeof this.polls[pollId] !== "undefined"
+Data.prototype.roomExists = function (roomId) {
+  return typeof this.rooms[roomId] !== "undefined"
 }
 
-Data.prototype.createPoll = function(pollId, lang="en") {
-  if (!this.pollExists(pollId)) {
-    let poll = {};
-    poll.lang = lang;  
-    poll.questions = [];
-    poll.answers = [];
-    poll.participants = [];
-    poll.currentQuestion = 0;              
-    this.polls[pollId] = poll;
-    console.log("poll created", pollId, poll);
+Data.prototype.createRoom = function(roomId, lang="en") {
+  if (!this.roomExists(roomId)) {
+    let room = {};
+    room.lang = lang;  
+    room.questions = [];
+    room.answers = [];
+    room.players = [];
+    room.selectedPrograms = {};
+    room.currentQuestion = 0;              
+    this.rooms[roomId] = room;
+    console.log("room created", roomId, room);
   }
-  return this.polls[pollId];
+  return this.rooms[roomId];
 }
 
-Data.prototype.getPoll = function(pollId) {
-  if (this.pollExists(pollId)) {
-    return this.polls[pollId];
+Data.prototype.getRoom = function(roomId) {
+  if (this.roomExists(roomId)) {
+    return this.rooms[roomId];
   }
   return {};
 }
 
-Data.prototype.participateInPoll = function(pollId, name) {
-  console.log("participant will be added to", pollId, name);
-  if (this.pollExists(pollId)) {
-    this.polls[pollId].participants.push({name: name, answers: []})
+Data.prototype.addPlayer = function(roomId, name) {
+  console.log("player will be added to", roomId, name);
+  if (this.roomExists(roomId)) {
+    this.rooms[roomId].players.push({name: name, answers: []})
   }
 }
 
-Data.prototype.getParticipants = function(pollId) {
-  const poll = this.polls[pollId];
-  console.log("participants requested for", pollId);
-  if (this.pollExists(pollId)) { 
-    return this.polls[pollId].participants
+Data.prototype.getPlayers = function(roomId) {
+  console.log("players requested for", roomId);
+  if (this.roomExists(roomId)) { 
+    return this.rooms[roomId].players
   }
   return [];
 }
 
-Data.prototype.addQuestion = function(pollId, q) {
-  if (this.pollExists(pollId)) {
-    this.polls[pollId].questions.push(q);
+Data.prototype.addQuestion = function(roomId, q) {
+  if (this.roomExists(roomId)) {
+    this.rooms[roomId].questions.push(q);
   }
 }
 
-Data.prototype.activateQuestion = function(pollId, qId = null) {
-  if (this.pollExists(pollId)) {
-    const poll = this.polls[pollId];
+Data.prototype.activateQuestion = function(roomId, qId = null) {
+  if (this.roomExists(roomId)) {
+    const room = this.rooms[roomId];
     if (qId !== null) {
-      poll.currentQuestion = qId;
+      room.currentQuestion = qId;
     }
-    return poll.questions[poll.currentQuestion];
+    return room.questions[room.currentQuestion];
   }
   return {}
 }
 
-Data.prototype.getSubmittedAnswers = function(pollId) {
-  if (this.pollExists(pollId)) {
-    const poll = this.polls[pollId];
-    const answers = poll.answers[poll.currentQuestion];
-    if (typeof poll.questions[poll.currentQuestion] !== 'undefined') {
+Data.prototype.getSubmittedAnswers = function(roomId) {
+  if (this.roomExists(roomId)) {
+    const room = this.rooms[roomId];
+    const answers = room.answers[room.currentQuestion];
+    if (typeof room.questions[room.currentQuestion] !== 'undefined') {
       return answers;
     }
   }
   return {}
 }
 
-Data.prototype.submitAnswer = function(pollId, answer) {
-  if (this.pollExists(pollId)) {
-    const poll = this.polls[pollId];
-    let answers = poll.answers[poll.currentQuestion];
+Data.prototype.submitAnswer = function(roomId, answer) {
+  if (this.roomExists(roomId)) {
+    const room = this.rooms[roomId];
+    let answers = room.answers[room.currentQuestion];
     // create answers object if no answers have yet been submitted
     if (typeof answers !== 'object') {
       answers = {};
       answers[answer] = 1;
-      poll.answers.push(answers);
+      room.answers.push(answers);
     }
     // create answer property if that specific answer has not yet been submitted
     else if (typeof answers[answer] === 'undefined') {
@@ -113,6 +114,47 @@ Data.prototype.submitAnswer = function(pollId, answer) {
       answers[answer] += 1
     console.log("answers looks like ", answers, typeof answers);
   }
+}
+
+Data.prototype.selectProgram = function(roomId, socketId, program) {
+  if (!this.roomExists(roomId)) {
+    return {};
+  }
+  const selected = this.rooms[roomId].selectedPrograms;
+
+  if (selected[program] && selected[program] !== socketId) {
+    return selected;
+  }
+
+  for (const prog in selected) {
+    if (selected[prog] === socketId) {
+      delete selected[prog];
+    }
+  }
+
+  selected[program] = socketId;
+  return selected;
+}
+
+Data.prototype.getSelectedPrograms = function(roomId) {
+  if (this.roomExists(roomId)) {
+    return this.rooms[roomId].selectedPrograms;
+  }
+  return {};
+}
+
+Data.prototype.releasePlayerPrograms = function(socketId) {
+  const affectedRooms = [];
+  for (const roomId in this.rooms) {
+    const selected = this.rooms[roomId].selectedPrograms;
+    for (const prog in selected) {
+      if (selected[prog] === socketId) {
+        delete selected[prog];
+        affectedRooms.push(roomId);
+      }
+    }
+  }
+  return affectedRooms;
 }
 
 export { Data };

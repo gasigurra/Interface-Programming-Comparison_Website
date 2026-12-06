@@ -1,9 +1,9 @@
 <template>
   <div>
-    Poll link: 
-    <input type="text" v-model="pollId">
-    <button v-on:click="createPoll">
-      Create poll
+    Room link: 
+    <input type="text" v-model="roomId">
+    <button v-on:click="createRoom">
+      Create room
     </button>
     <div>
       {{ uiLabels.question }}:
@@ -25,14 +25,14 @@
       {{ uiLabels.randomCourseQuestion }}
     </button>
     <input type="number" v-model="questionNumber">
-    <button v-on:click="startPoll">
-      Start poll
+    <button v-on:click="startGame">
+      Start game
     </button>
     <button v-on:click="runQuestion">
       Run question
     </button>
-    <router-link v-bind:to="'/result/' + pollId">Check result</router-link>
-    Data: {{ pollData }}
+    <router-link v-bind:to="'/result/' + roomId">Check result</router-link>
+    Data: {{ roomData }}
   </div>
 </template>
 
@@ -45,18 +45,18 @@ export default {
   data: function () {
     return {
       lang: localStorage.getItem("lang") || "en",
-      pollId: "",
+      roomId: "",
       question: "",
       answers: ["", ""],
       questionNumber: 0,
-      pollData: {},
+      roomData: {},
       uiLabels: {},
     }
   },
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.on( "pollData", data => this.pollData = data );
-    socket.on( "participantsUpdate", p => this.pollData.participants = p );
+    socket.on( "roomData", data => this.roomData = data );
+    socket.on( "playersUpdate", p => this.roomData.players = p );
     socket.on( "randomCourseQuestion", question => {
       this.question = question.q;
       this.answers = question.a;
@@ -65,15 +65,15 @@ export default {
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
-    createPoll: function () {
-      socket.emit("createPoll", {pollId: this.pollId, lang: this.lang })
-      socket.emit("joinPoll", this.pollId);
+    createRoom: function () {
+      socket.emit("createRoom", {roomId: this.roomId, lang: this.lang })
+      socket.emit("joinRoom", this.roomId);
     },
-    startPoll: function () {
-      socket.emit("startPoll", this.pollId)
+    startGame: function () {
+      socket.emit("startGame", this.roomId)
     },
     addQuestion: function () {
-      socket.emit("addQuestion", {pollId: this.pollId, q: this.question, a: this.answers } )
+      socket.emit("addQuestion", {roomId: this.roomId, q: this.question, a: this.answers } )
     },
     getRandomCourseQuestion: function () {
       socket.emit("getRandomCourseQuestion", this.lang);
@@ -82,7 +82,7 @@ export default {
       this.answers.push("");
     },
     runQuestion: function () {
-      socket.emit("runQuestion", {pollId: this.pollId, questionNumber: this.questionNumber})
+      socket.emit("runQuestion", {roomId: this.roomId, questionNumber: this.questionNumber})
     }
   }
 }
