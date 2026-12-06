@@ -4,7 +4,8 @@
   --theme-bg-color: #900C3F;
   --theme-fg-color: #f2f2f2;
   --button-color: #C70039;
-  --button-hover-color: #FF5733;
+  --button-hover-color: #871f08;
+  --button-selected-color: #FF5733;
   
 }
 body {

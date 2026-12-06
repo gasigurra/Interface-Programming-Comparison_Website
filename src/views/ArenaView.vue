@@ -2,11 +2,15 @@
 /* Klara och Lova */
 import io from 'socket.io-client';
 const socket = io("localhost:3000")
+import OneSubject from '@/components/OneSubject.vue';
 
 export default {
   name: 'ArenaView',
+  components: { OneSubject },
   data: function () {
     return {
+        selectedSubject: null,
+        selectedFeeling: null,
         roomId: "",
         uiLabels: {},
         lang: localStorage.getItem("lang") || "en",
@@ -18,6 +22,14 @@ export default {
     socket.emit( "getUILabels", this.lang );
   },
   methods:{
+    selectFeeling: function (feeling) {
+    this.selectedFeeling = feeling;
+    console.log("Vald känsla:", feeling);
+    },
+    selectSubject: function (subject) {
+        console.log("Valt ämne", subject);
+        this.selectedSubject = subject.name ?? subject;
+    }
 
   }
 }
@@ -33,20 +45,29 @@ export default {
 
         <div class= "vänster-kolumn">
 
-            <div class="box bottonFeelingsSubjects">
-                <p>Här ska knapparna vara</p>
+            <div class="box buttonFeelingsSubjects">
                 <div class="feelings-row">
+                    <p>Välj din attack:</p>
                     <button
-                    type = "button" id = "b1" class = "small_btn" @click="select>Feeling('Älskar')">Älskar</button>
+                    type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')">Älskar</button>
                     <button
-                   type = "button" id = "b1" class = "small_btn" @click="select>Feeling('Gillar')">Gillar</button>
+                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')">Gillar</button>
                    <button
-                   type = "button" id = "b1" class = "small_btn" @click="select>Feeling('Ogillar')">Ogillar</button>
-                   <button
-                   type = "button" id = "b1" class = "small_btn" @click="select>Feeling('Hatar')">Hatar</button>
-                 </div>   
+                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')">Ogillar</button>
+                    <button
+                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')">Hatar</button>
+                 </div> 
+
+                 <div class="subjects">
+                    <p>Välj ett ämne till din attack:</p>
+                    <OneSubject 
+                    v-bind:lang="lang"
+                    v-on:choose="selectSubject"
+                    />
+                </div>
             
             </div>
+
             <div class= "box spelplanen">
                 <p>Här ska cirkeln vara</p>
             </div>
@@ -128,8 +149,19 @@ export default {
     backround: #fff;
 }
 
-.bottonFeelingsSubjects {
+button {
+    font-size: 30px;
+    padding: 5px;
+    margin: 10px;
+    gap: 10px;
+}
+.buttonFeelingsSubjects {
     min-height: 450 px;
+}
+
+.small_btn.active {
+  background-color: var(--button-selected-color);
+  color: #ffffff;
 }
 
 .spelplanen {
