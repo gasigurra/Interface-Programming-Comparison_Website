@@ -33,6 +33,11 @@ const router = createRouter({
       path: '/arena/:id',
       name: 'ArenaView',
       component: () => import('../views/ArenaView.vue')
+    },
+    {
+      path: '/select/:id',
+      name: 'SelectView',
+      component: () => import('../views/SelectView.vue')
     }
   ]
 })

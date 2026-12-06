@@ -1,4 +1,5 @@
 <template>
+<!-- Gustav & Gustav väljer denna fil, ingen annan rör-->
   <div>
     {{pollId}}
     <div v-if="!joined">

@@ -1,35 +1,41 @@
+  <!-- VILMA väljer denna fil, ingen annan rör-->
+
 <template>
   <header>
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
          v-on:click="toggleNav">
     </div>
     <div class="logo">
-      <img src="/img/logo.png">
-      Coursy course polling tool 
-      <img src="../assets/logo.svg">
+      Arena Program Game
+      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fpreviews%2F007%2F934%2F066%2Fnon_2x%2Ftwo-swords-clashing-cartoon-icon-free-vector.jpg&f=1&nofb=1&ipt=b1c967f4f6a6249a1c83668c6a13300b17ecde002f324bfa161197c31ca1c188&ipo=images">
     </div>
   </header>
   <ResponsiveNav v-bind:hideNav="hideNav">
     <button v-on:click="switchLanguage">
       {{ uiLabels.changeLanguage }}
     </button>
-    <router-link to="/create/">
-      {{ uiLabels.createPoll }}
-    </router-link>
-    <a href="">
-      {{ uiLabels.about }}
-    </a>
-    <a href="">FAQ</a>
   </ResponsiveNav>
   <h1>{{ uiLabels["sales-pitch"] }}</h1>
-  <h2>{{ uiLabels.subHeading }}</h2>
-  <label>
-    Write poll id: 
-    <input type="text" v-model="newPollId">
-  </label>
-  <router-link v-bind:to="'/lobby/' + newPollId">
-    {{ uiLabels.participatePoll }}
-  </router-link>
+  <div class=section>
+    <div class=sections>
+    <h2>{{ uiLabels.subHeading1 }}</h2>
+    <section>
+      <button class="create-game" v-on:click="createGame">
+      </button>
+    </section>
+    </div>
+    <div class=sections>
+    <h2>{{ uiLabels.subHeading2 }}</h2>
+    <form v-on:submit.prevent="joinGame">
+      <label>
+        <input type="text" v-model="gameId" v-bind:placeholder="uiLabels.placeholderGameID">
+      </label>
+      <button type="submit">Join</button>
+    </form>
+    </div>
+  </div>
+
+  <p role="alert">{{ errorMessage }}</p>
 </template>
 
 <script>
@@ -45,7 +51,8 @@ export default {
   data: function () {
     return {
       uiLabels: {},
-      newPollId: "",
+      gameId: "",
+      errorMessage: "",
       lang: localStorage.getItem( "lang") || "en",
       hideNav: true
     }
@@ -72,8 +79,18 @@ export default {
 }
 </script>
 <style scoped>
+  .section {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+  }
+
+  .sections {
+    margin: 35px;
+  }
+
   header {
-    background-color: gray;
+    background-color: #900C3F;
     width: 100%;
     display: grid;
     grid-template-columns: 2em auto;
@@ -103,6 +120,18 @@ export default {
     cursor: pointer;
     font-size: 1.5rem;
   }
+  
+  .create-game {
+    width: 200px;
+    height: 50px;
+    background-color: var(--button-color);
+  }
+
+  button:hover {
+   background-color: var(--button-hover-color);
+   cursor: pointer;
+  }
+  
 
 @media screen and (max-width:50em) {
   .logo {
