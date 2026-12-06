@@ -15,7 +15,8 @@ function Data() {
     ],
     answers: [],
     currentQuestion: 0,
-    players: []
+    players: [],
+    selectedPrograms: {}
   }
 }
 
@@ -36,6 +37,7 @@ Data.prototype.createRoom = function(roomId, lang="en") {
     room.questions = [];
     room.answers = [];
     room.players = [];
+    room.selectedPrograms = {};
     room.currentQuestion = 0;              
     this.rooms[roomId] = room;
     console.log("room created", roomId, room);
@@ -112,6 +114,47 @@ Data.prototype.submitAnswer = function(roomId, answer) {
       answers[answer] += 1
     console.log("answers looks like ", answers, typeof answers);
   }
+}
+
+Data.prototype.selectProgram = function(roomId, socketId, program) {
+  if (!this.roomExists(roomId)) {
+    return {};
+  }
+  const selected = this.rooms[roomId].selectedPrograms;
+
+  if (selected[program] && selected[program] !== socketId) {
+    return selected;
+  }
+
+  for (const prog in selected) {
+    if (selected[prog] === socketId) {
+      delete selected[prog];
+    }
+  }
+
+  selected[program] = socketId;
+  return selected;
+}
+
+Data.prototype.getSelectedPrograms = function(roomId) {
+  if (this.roomExists(roomId)) {
+    return this.rooms[roomId].selectedPrograms;
+  }
+  return {};
+}
+
+Data.prototype.releasePlayerPrograms = function(socketId) {
+  const affectedRooms = [];
+  for (const roomId in this.rooms) {
+    const selected = this.rooms[roomId].selectedPrograms;
+    for (const prog in selected) {
+      if (selected[prog] === socketId) {
+        delete selected[prog];
+        affectedRooms.push(roomId);
+      }
+    }
+  }
+  return affectedRooms;
 }
 
 export { Data };

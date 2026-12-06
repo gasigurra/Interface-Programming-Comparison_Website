@@ -19,9 +19,13 @@ function sockets(io, socket, data, staticData) {
   });
 
   socket.on('joinRoom', function(roomId) {
+    if (roomId && !data.roomExists(roomId)) {
+      data.createRoom(roomId);
+    }
     socket.join(roomId);
-    socket.emit('questionUpdate', data.activateQuestion(roomId))
+    socket.emit('questionUpdate', data.activateQuestion(roomId));
     socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(roomId));
+    socket.emit('selectedProgramsUpdate', data.getSelectedPrograms(roomId));
   });
 
   socket.on('addPlayer', function(d) {
@@ -40,7 +44,19 @@ function sockets(io, socket, data, staticData) {
   socket.on('submitAnswer', function(d) {
     data.submitAnswer(d.roomId, d.answer);
     io.to(d.roomId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.roomId));
-  }); 
+  });
+
+  socket.on('selectProgram', function(d) {
+    const updated = data.selectProgram(d.roomId, socket.id, d.program);
+    io.to(d.roomId).emit('selectedProgramsUpdate', updated);
+  });
+
+  socket.on('disconnect', function() {
+    const affectedRooms = data.releasePlayerPrograms(socket.id);
+    for (const roomId of affectedRooms) {
+      io.to(roomId).emit('selectedProgramsUpdate', data.getSelectedPrograms(roomId));
+    }
+  });
 }
 
 export { sockets };
