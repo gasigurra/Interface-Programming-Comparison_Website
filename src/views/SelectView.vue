@@ -35,7 +35,7 @@
 </template>
 
 
-<script>
+<script scoped>
 import { socket } from '@/socket';
 
 export default {
@@ -68,16 +68,21 @@ export default {
     this.handleProgramsUpdate = (taken) => {
       this.takenPrograms = taken;
     };
+    this.handleStartGame = () => {
+      this.$router.push({ name: 'ArenaView', params: { id: this.roomId } });
+    };
 
     // socket.id is not set until the connection opens
     socket.on('connect', this.handleConnect);
     socket.on('selectedProgramsUpdate', this.handleProgramsUpdate);
+    socket.on('startGame', this.handleStartGame);
     socket.emit('joinRoom', this.roomId);
   },
 
   beforeUnmount() {
     socket.off('connect', this.handleConnect);
     socket.off('selectedProgramsUpdate', this.handleProgramsUpdate);
+    socket.off('startGame', this.handleStartGame);
   },
 
   methods: {
@@ -95,14 +100,14 @@ export default {
       this.$router.push({ name: 'Start' });
     },
     goToArena() {
-      this.$router.push({ name: 'ArenaView', params: { id: this.roomId } });
+      socket.emit('startGame', this.roomId);
     }
   }
 };
 </script>
 
 
-<style>
+<style scoped>
 .grid-container {
   width: 75%;
   margin: 0 auto;
