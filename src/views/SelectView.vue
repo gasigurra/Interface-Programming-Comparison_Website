@@ -12,30 +12,33 @@
   </header>
 
   <main>
-    <div class="grid-container">
-      <div class="grid-item" v-for="program in programs" :key="program">
-        <button
-          type="button"
-          class="small_btn"
-          :class="[program, { taken: isTakenByOther(program), mine: isMine(program) }]"
-          :disabled="isTakenByOther(program)"
-          @click="chooseProgram(program)"
-        >
-          {{ program }}
+    <section class="section-box grid-box">
+      <div class="grid-container">
+        <div class="grid-item" v-for="program in programs" :key="program">
+          <button
+            type="button"
+            class="small_btn"
+            :class="[program, { taken: isTakenByOther(program), mine: isMine(program) }]"
+            :disabled="isTakenByOther(program)"
+            @click="chooseProgram(program)"
+          >
+            {{ program }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-box actions-box">
+      <div class="lobby-actions">
+        <button type="button" class="arena_btn" @click="goToArena">
+          {{ uiLabels.gotoarena }}
+        </button>
+        <button type="button" class="start_btn" @click="goToStart">
+          {{ uiLabels.gotolobby }}
         </button>
       </div>
-    </div>
-
-    <div class="lobby-actions">
-      <button type="button" class="arena_btn" @click="goToArena">
-        {{ uiLabels.gotoarena }}
-      </button>
-    </div>
-    <div class="lobby-actions">
-      <button type="button" class="start_btn" @click="goToStart">
-        {{ uiLabels.gotolobby }}
-      </button>
-    </div>
+    </section>
+    
   </main>
 </template>
 
@@ -132,8 +135,7 @@ export default {
 
 <style scoped>
 .grid-container {
-  width: 75%;
-  margin: 0 auto;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
@@ -142,6 +144,59 @@ export default {
 .grid-item {
   display: flex;
 }
+
+.actions-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lobby-actions {
+  width: 1000px;
+  margin-top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.actions-box .lobby-actions {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #eb9191;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  margin: 0.5rem 0 0.25rem;
+}
+
+p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #eb9191;
+  margin: 0.25rem 0 1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1rem;
+}
+
+.section-box {
+  width: 80%;
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+
 
 /* Button styling */
 
