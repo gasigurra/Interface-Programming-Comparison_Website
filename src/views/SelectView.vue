@@ -1,8 +1,13 @@
 <template>
   <header>
+    <ResponsiveNav v-bind:hideNav="hideNav">
+        <button v-on:click="switchLanguage">
+          {{ uiLabels.changeLanguage }}
+        </button>
+    </ResponsiveNav>
     <div>
-      <h1>Välj ditt program</h1>
-      <p>Valt program: {{ selectedProgram }}</p>
+      <h1>{{ uiLabels.chooseprogram }}</h1>
+      <p>{{ uiLabels.chosenprogram }}: {{ selectedProgram }}</p>
     </div>
   </header>
 
@@ -23,30 +28,36 @@
 
     <div class="lobby-actions">
       <button type="button" class="arena_btn" @click="goToArena">
-        Gå till arena
+        {{ uiLabels.gotoarena }}
       </button>
     </div>
     <div class="lobby-actions">
       <button type="button" class="start_btn" @click="goToStart">
-        Lobby
+        {{ uiLabels.gotolobby }}
       </button>
     </div>
   </main>
 </template>
 
 
-<script scoped>
+<script>
 import { socket } from '@/socket';
+import ResponsiveNav from '@/components/ResponsiveNav.vue';
 
 export default {
   name: 'SelectView',
-
+  components: {
+    ResponsiveNav
+  },
   data() {
     return {
       programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'TM'],
       roomId: this.$route.params.id || 'test',
       takenPrograms: {},
-      mySocketId: socket.id || null
+      mySocketId: socket.id || null,
+      uiLabels: {},
+      lang: localStorage.getItem( "lang") || "en",
+      hideNav: true
     };
   },
 
@@ -71,18 +82,25 @@ export default {
     this.handleStartGame = () => {
       this.$router.push({ name: 'ArenaView', params: { id: this.roomId } });
     };
+    this.handleUiLabels = (labels) => {
+      this.uiLabels = labels;
+    };
 
     // socket.id is not set until the connection opens
     socket.on('connect', this.handleConnect);
     socket.on('selectedProgramsUpdate', this.handleProgramsUpdate);
     socket.on('startGame', this.handleStartGame);
+    socket.on('uiLabels', this.handleUiLabels);   
+
     socket.emit('joinRoom', this.roomId);
+    socket.emit('getUILabels', this.lang);
   },
 
   beforeUnmount() {
     socket.off('connect', this.handleConnect);
     socket.off('selectedProgramsUpdate', this.handleProgramsUpdate);
     socket.off('startGame', this.handleStartGame);
+    socket.off('uiLabels', this.handleUiLabels);
   },
 
   methods: {
@@ -101,6 +119,11 @@ export default {
     },
     goToArena() {
       socket.emit('startGame', this.roomId);
+    },
+    switchLanguage() {
+      this.lang = this.lang === 'en' ? 'sv' : 'en';
+      localStorage.setItem('lang', this.lang);
+      socket.emit('getUILabels', this.lang);
     }
   }
 };

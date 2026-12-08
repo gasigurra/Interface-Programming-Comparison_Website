@@ -12,5 +12,9 @@
 	"about": "Om oss",
 	"participateInPoll": "Delta i enkäten",
 	"chooseattack": "Välj attack",
-	"choosesubject": "Välj ämne"
+	"choosesubject": "Välj ämne",
+	"chooseprogram": "Välj program",
+	"chosenprogram": "Valt program",
+	"gotoarena": "Gå till arenan",
+	"gotolobby": "Gå till lobbyn"
 }

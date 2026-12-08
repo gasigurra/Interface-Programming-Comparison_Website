@@ -12,5 +12,9 @@
 	"about": "About",
 	"participateInPoll": "Participate in poll",
 	"chooseattack": "Choose attack",
-	"choosesubject": "Choose subject"
+	"choosesubject": "Choose subject",
+	"chooseprogram": "Choose program",
+	"chosenprogram": "Chosen program",
+	"gotoarena": "Go to arena",
+	"gotolobby": "Go to lobby"
 }
