@@ -2,30 +2,38 @@
   <header>
     <div>
       <h1>Välj ditt program</h1>
-      <p>Valt program: {{ selectedProgram }}</p>
+      <p>Rumskod: {{ roomId }}</p>
+      <p v-if="!errorMessage">Valt program: {{ selectedProgram || 'Inget valt' }}</p>
     </div>
   </header>
 
   <main>
-    <div class="grid-container">
-      <div class="grid-item" v-for="program in programs" :key="program">
-        <button
-          type="button"
-          class="small_btn"
-          :class="{ taken: isTakenByOther(program), mine: isMine(program) }"
-          :disabled="isTakenByOther(program)"
-          @click="chooseProgram(program)"
-        >
-          {{ program }}
+    <p v-if="errorMessage" role="alert" class="error-message">
+      {{ errorMessage }}
+    </p>
+
+    <template v-else>
+      <div class="grid-container">
+        <div class="grid-item" v-for="program in programs" :key="program">
+          <button
+            type="button"
+            class="small_btn"
+            :class="{ taken: isTakenByOther(program), mine: isMine(program) }"
+            :disabled="isTakenByOther(program)"
+            @click="chooseProgram(program)"
+          >
+            {{ program }}
+          </button>
+        </div>
+      </div>
+
+      <div class="lobby-actions">
+        <button type="button" class="arena_btn" @click="goToArena">
+          Gå till arena
         </button>
       </div>
-    </div>
+    </template>
 
-    <div class="lobby-actions">
-      <button type="button" class="arena_btn" @click="goToArena">
-        Gå till arena
-      </button>
-    </div>
     <div class="lobby-actions">
       <button type="button" class="start_btn" @click="goToStart">
         Lobby
@@ -35,7 +43,7 @@
 </template>
 
 
-<script scoped>
+<script>
 import { socket } from '@/socket';
 
 export default {
@@ -44,9 +52,11 @@ export default {
   data() {
     return {
       programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'TM'],
-      roomId: this.$route.params.id || 'test',
+      roomId: String(this.$route.params.id || 'TEST').trim().toUpperCase(),
       takenPrograms: {},
-      mySocketId: socket.id || null
+      mySocketId: socket.id || null,
+      errorMessage: '',
+      goingToArena: false
     };
   },
 
@@ -64,25 +74,44 @@ export default {
   created() {
     this.handleConnect = () => {
       this.mySocketId = socket.id;
+      socket.emit('joinRoom', this.roomId);
+    };
+    this.handleRoomJoined = ({ roomId }) => {
+      this.roomId = roomId;
+      this.errorMessage = '';
     };
     this.handleProgramsUpdate = (taken) => {
       this.takenPrograms = taken;
     };
     this.handleStartGame = () => {
+      this.goingToArena = true;
       this.$router.push({ name: 'ArenaView', params: { id: this.roomId } });
     };
+    this.handleRoomError = (error) => {
+      this.errorMessage = error?.message || 'Kunde inte ansluta till rummet.';
+    };
 
-    // socket.id is not set until the connection opens
     socket.on('connect', this.handleConnect);
+    socket.on('roomJoined', this.handleRoomJoined);
     socket.on('selectedProgramsUpdate', this.handleProgramsUpdate);
     socket.on('startGame', this.handleStartGame);
-    socket.emit('joinRoom', this.roomId);
+    socket.on('roomError', this.handleRoomError);
+
+    if (socket.connected) {
+      this.mySocketId = socket.id;
+      socket.emit('joinRoom', this.roomId);
+    }
   },
 
   beforeUnmount() {
+    if (!this.goingToArena && !this.errorMessage) {
+      socket.emit('leaveRoom', this.roomId);
+    }
     socket.off('connect', this.handleConnect);
+    socket.off('roomJoined', this.handleRoomJoined);
     socket.off('selectedProgramsUpdate', this.handleProgramsUpdate);
     socket.off('startGame', this.handleStartGame);
+    socket.off('roomError', this.handleRoomError);
   },
 
   methods: {
@@ -108,6 +137,14 @@ export default {
 
 
 <style scoped>
+.error-message {
+  margin-top: 24px;
+  text-align: center;
+  color: #b00020;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
 .grid-container {
   width: 75%;
   margin: 0 auto;
@@ -129,8 +166,8 @@ export default {
 }
 
 .small_btn:hover:not(:disabled) {
-   background-color: lightskyblue;
-   cursor: pointer;
+  background-color: lightskyblue;
+  cursor: pointer;
 }
 
 .small_btn.taken {
@@ -163,7 +200,7 @@ export default {
 .arena_btn:hover,
 .start_btn:hover,
 .lobby_btn:hover {
-   background-color: lightskyblue;
-   cursor: pointer;
+  background-color: lightskyblue;
+  cursor: pointer;
 }
 </style>

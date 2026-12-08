@@ -28,7 +28,7 @@ export default {
     }
   },
   created: function () {
-    this.roomId = this.$route.params.id
+    this.roomId = String(this.$route.params.id || '').trim().toUpperCase();
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
   },
@@ -102,7 +102,7 @@ export default {
         <div class="höger-kolumn">
 
             <div class="box code-box">
-                <p>KOD: xx </p>
+                <p>KOD: {{ roomId }}</p>
             </div>
             <div class="box turordning">
                 <h4>Vems tur är det:</h4>
