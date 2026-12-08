@@ -152,7 +152,6 @@ export default {
 }
 
 .lobby-actions {
-  width: 1000px;
   margin-top: 0;
   display: flex;
   justify-content: center;
@@ -199,6 +198,29 @@ p {
 
 
 /* Button styling */
+
+.arena_btn{
+  text-transform: uppercase;
+  color: #fff6d6;
+  background: linear-gradient(180deg, #e2b857 0%, #7d092d 100%);
+  border: 2px solid #7d092d;
+  border-radius: 10px;
+  box-shadow:
+    0 5px 0 #470318,
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.start_btn{
+  text-transform: uppercase;
+  color: #e8d8d8;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(235, 145, 145, 0.45);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
 
 .small_btn {
   width: 100%;
