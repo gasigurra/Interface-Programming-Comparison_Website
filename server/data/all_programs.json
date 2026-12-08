@@ -1,0 +1,3708 @@
+{
+  "TEL2Y": {
+    "name": {
+      "nickname": "E",
+      "sv": "Civilingenjörsprogrammet i elektroteknik",
+      "en": "Master's Programme in Electrical Engineering"
+    },
+    "courses": [
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA090",
+        "name": {
+          "sv": "Algebra och geometri",
+          "en": "Algebra and Geometry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE667",
+        "name": {
+          "sv": "Elektroteknikens grunder II: Kretsteori",
+          "en": "Basics of Electrical Engineering II: Electric Circuit Theory"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE668",
+        "name": {
+          "sv": "Projektarbete i elektroteknik",
+          "en": "Project Work in Electrical Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE704",
+        "name": {
+          "sv": "Elektroteknikens grunder I: Komponenter och kretsar",
+          "en": "Basics of Electrical Engineering I: Components and Circuits"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE705",
+        "name": {
+          "sv": "Introduktion till elektroteknik",
+          "en": "Introduction to Electrical Engineering"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS005",
+        "name": {
+          "sv": "Sannolikhet och statistik",
+          "en": "Probability and Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE669",
+        "name": {
+          "sv": "Elektroteknikens grunder III: Fältteori",
+          "en": "Basics of Electrical Engineering III: Field Theory"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1EL995",
+        "name": {
+          "sv": "Elektronikprojekt",
+          "en": "Project in Electronics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD433",
+        "name": {
+          "sv": "Programmeringsteknik I",
+          "en": "Computer Programming I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE770",
+        "name": {
+          "sv": "Analog elektronik",
+          "en": "Analogue Electronics"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE771",
+        "name": {
+          "sv": "Digital elektronik",
+          "en": "Digital Electronics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA104",
+        "name": {
+          "sv": "Mekanik",
+          "en": "Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA016",
+        "name": {
+          "sv": "Flervariabelanalys",
+          "en": "Several Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE301",
+        "name": {
+          "sv": "Mätteknik och sensorer",
+          "en": "Sensors and Measurement Technology"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE791",
+        "name": {
+          "sv": "Elkraftteknik med laborationer",
+          "en": "Electrical Power Engineering with Experiments"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA527",
+        "name": {
+          "sv": "Teknisk termodynamik",
+          "en": "Technical Thermodynamics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT490",
+        "name": {
+          "sv": "Reglerteknik I",
+          "en": "Automatic Control I"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE300",
+        "name": {
+          "sv": "Kraftelektronik",
+          "en": "Power Electronics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE689",
+        "name": {
+          "sv": "Grafisk programmering i LabVIEW",
+          "en": "Graphical Programming in LabVIEW"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE743",
+        "name": {
+          "sv": "Industriell ekonomi",
+          "en": "Industrial Management"
+        },
+        "credits": 5,
+        "classifications": [
+          "Industriell teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA522",
+        "name": {
+          "sv": "Vågor och optik",
+          "en": "Waves and Optics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE670",
+        "name": {
+          "sv": "Roterande elektriska maskiner",
+          "en": "Rotating Electrical Machines"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE708",
+        "name": {
+          "sv": "Självständigt arbete i elektroteknik",
+          "en": "Independent Project in Electrical Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      }
+    ]
+  },
+  "TES2Y": {
+    "name": {
+      "nickname": "ES",
+      "sv": "Civilingenjörsprogrammet i energisystem",
+      "en": "Master's Programme in Energy Systems Engineering"
+    },
+    "courses": [
+      {
+        "id": "1FA105",
+        "name": {
+          "sv": "Mekanik baskurs",
+          "en": "Mechanics Basic Course"
+        },
+        "credits": 10,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA090",
+        "name": {
+          "sv": "Algebra och geometri",
+          "en": "Algebra and Geometry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "TN0367",
+        "name": {
+          "sv": "Introduktion till energisystem",
+          "en": null
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1MA016",
+        "name": {
+          "sv": "Flervariabelanalys",
+          "en": "Several Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD433",
+        "name": {
+          "sv": "Programmeringsteknik I",
+          "en": "Computer Programming I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "KE0049",
+        "name": {
+          "sv": "Allmän kemi och kemiska energikällor",
+          "en": null
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1N"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1FA102",
+        "name": {
+          "sv": "Mekanik II",
+          "en": "Mechanics II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA514",
+        "name": {
+          "sv": "Elektromagnetism I",
+          "en": "Electromagnetism I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA527",
+        "name": {
+          "sv": "Teknisk termodynamik",
+          "en": "Technical Thermodynamics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "BI1360",
+        "name": {
+          "sv": "Energisystemens biogeokemiska förutsättningar",
+          "en": null
+        },
+        "credits": 10,
+        "classifications": [
+          "Biologi G1N",
+          "Geovetenskap (huvudområde vid SLU: Markvetenskap) G1N"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "MS0073",
+        "name": {
+          "sv": "Grundläggande matematisk statistik",
+          "en": "Basic Mathematical Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik (huvudområde vid SLU: Matematisk statistik) G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1EL004",
+        "name": {
+          "sv": "Elkretsanalys",
+          "en": "Electric Circuit Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "Energiteknik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1EL016",
+        "name": {
+          "sv": "Strömningsmekanik",
+          "en": "Fluid Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "KE0079",
+        "name": {
+          "sv": "Organisk kemi med energitillämpningar",
+          "en": "Organic Chemistry with energy applications"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "TN0373",
+        "name": {
+          "sv": "Systemanalys med energitillämpningar",
+          "en": "System analysis with energy applications"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1FA540",
+        "name": {
+          "sv": "Produktion och transport av värme",
+          "en": "Production and Transport of Heat"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD352",
+        "name": {
+          "sv": "Beräkningsvetenskap för dataanalys",
+          "en": "Scientific Computing for Data Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "KE0069",
+        "name": {
+          "sv": "Energisystemens miljöpåverkan",
+          "en": "Environmental Impacts of Energy Systems"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Biologi G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "TN0285",
+        "name": {
+          "sv": "Energi- och livscykelanalys",
+          "en": "Energy and Life Cycle Assessment"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1FA311",
+        "name": {
+          "sv": "Självständigt arbete i energisystem",
+          "en": "Independent Project in Energy Systems"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA522",
+        "name": {
+          "sv": "Vågor och optik",
+          "en": "Waves and Optics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1RT490",
+        "name": {
+          "sv": "Reglerteknik I",
+          "en": "Automatic Control I"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE061",
+        "name": {
+          "sv": "Industriell projektledning",
+          "en": "Industrial Project Management"
+        },
+        "credits": 5,
+        "classifications": [
+          "Industriell teknik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TE078",
+        "name": {
+          "sv": "Modern fysik",
+          "en": "Modern Physics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TE642",
+        "name": {
+          "sv": "Praktisk prototypframtagning",
+          "en": "Prototype Construction"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TE654",
+        "name": {
+          "sv": "Hållfasthetslära",
+          "en": "Solid Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TE655",
+        "name": {
+          "sv": "Elkraftteknik",
+          "en": "Power Engineering"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE687",
+        "name": {
+          "sv": "Ingenjörsetik",
+          "en": "Engineering Ethics"
+        },
+        "credits": 5,
+        "classifications": [],
+        "mandatory": false
+      },
+      {
+        "id": "2JS905",
+        "name": {
+          "sv": "Miljörätt",
+          "en": "Environmental Law"
+        },
+        "credits": 5,
+        "classifications": [],
+        "mandatory": false
+      },
+      {
+        "id": "EX0946",
+        "name": {
+          "sv": "Självständigt arbete i energisystem",
+          "en": "Independent Project in Energy Systems"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": false
+      }
+    ]
+  },
+  "TIE2Y": {
+    "name": {
+      "nickname": "I",
+      "sv": "Civilingenjörsprogrammet i industriell ekonomi",
+      "en": "Master's Programme in Industrial Engineering and Management"
+    },
+    "courses": [
+      {
+        "id": "1MA010",
+        "name": {
+          "sv": "Baskurs i matematik",
+          "en": "Basic Course in Mathematics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA350",
+        "name": {
+          "sv": "Linjär algebra I",
+          "en": "Linear Algebra I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS301",
+        "name": {
+          "sv": "Industriell ekonomi I: företagets funktioner",
+          "en": "Industrial Engineering and Management I: The Functions of the Corporation"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS302",
+        "name": {
+          "sv": "Introduktion till industrial analytics",
+          "en": "Introduction to Industrial Analytics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS303",
+        "name": {
+          "sv": "Industriella produktionsfilosofier",
+          "en": "Industrial Production Philosophies"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL042",
+        "name": {
+          "sv": "Programmering",
+          "en": "Programming"
+        },
+        "credits": 10,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA104",
+        "name": {
+          "sv": "Mekanik",
+          "en": "Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1EL007",
+        "name": {
+          "sv": "Virtuell utveckling av automatiserade produktionssystem",
+          "en": "Virtual Development of Automated Production Systems"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS318",
+        "name": {
+          "sv": "Industriell ekonomi II: organisering, produktion och marknad",
+          "en": "Industrial Engineering and Management II: Organising, Production and Markets"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA017",
+        "name": {
+          "sv": "Flervariabelanalys, allmän kurs",
+          "en": "Several Variable Calculus, Limited Version"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS005",
+        "name": {
+          "sv": "Sannolikhet och statistik",
+          "en": "Probability and Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT490",
+        "name": {
+          "sv": "Reglerteknik I",
+          "en": "Automatic Control I"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE717",
+        "name": {
+          "sv": "Digitalteknik och elektronik",
+          "en": "Digital Technology and Electronics"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS320",
+        "name": {
+          "sv": "Industriell ekonomi III: projekt i affärs- och teknikutveckling",
+          "en": "Industrial Management III: Project in Business and Technology Development"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL210",
+        "name": {
+          "sv": "Algoritmer och datastrukturer I",
+          "en": "Algorithms and Data Structures I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL301",
+        "name": {
+          "sv": "Databasteknik I",
+          "en": "Database Design I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD184",
+        "name": {
+          "sv": "Optimeringsmetoder",
+          "en": "Optimisation"
+        },
+        "credits": 5,
+        "classifications": [
+          "Dataanalys A1N",
+          "Datavetenskap A1N",
+          "Teknik A1N",
+          "Tillämpad beräkningsvetenskap A1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS330",
+        "name": {
+          "sv": "Industriell ekonomi IV: företaget och omvärlden",
+          "en": "Industrial Engineering and Management IV: The Company and its Environment"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS368",
+        "name": {
+          "sv": "Entreprenörskap, teknik och samhälle",
+          "en": "Entrepreneurship, Technology and Society"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD352",
+        "name": {
+          "sv": "Beräkningsvetenskap för dataanalys",
+          "en": "Scientific Computing for Data Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS325",
+        "name": {
+          "sv": "Statistisk slutledning för tekniska tillämpningar",
+          "en": "Statistical Inference for Technological Applications"
+        },
+        "credits": 5,
+        "classifications": [
+          "Bioinformatik A1N",
+          "Industriell teknik A1N",
+          "Teknik A1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TS332",
+        "name": {
+          "sv": "Självständigt arbete i industriell ekonomi",
+          "en": "Independent Project in Industrial Engineering and Management"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      }
+    ]
+  },
+  "TIT2Y": {
+    "name": {
+      "nickname": "IT",
+      "sv": "Civilingenjörsprogrammet i informationsteknologi",
+      "en": "Master's Programme in Computer and Information Engineering"
+    },
+    "courses": [
+      {
+        "id": "1DL201",
+        "name": {
+          "sv": "Programkonstruktion och datastrukturer",
+          "en": "Program Design and Data Structures"
+        },
+        "credits": 20,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DT051",
+        "name": {
+          "sv": "Introduktion till informationsteknologi",
+          "en": "Information Technology"
+        },
+        "credits": 10,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA348",
+        "name": {
+          "sv": "Grundläggande algebra",
+          "en": "Basic Algebra"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DT093",
+        "name": {
+          "sv": "Datorarkitektur",
+          "en": "Computer Architecture"
+        },
+        "credits": 10,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS321",
+        "name": {
+          "sv": "Sannolikhet och statistik DV",
+          "en": "Probability and Statistics DV"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL221",
+        "name": {
+          "sv": "Imperativ och objektorienterad programmeringsmetodik",
+          "en": "Imperative and Object-Oriented Programming Methodology"
+        },
+        "credits": 20,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA350",
+        "name": {
+          "sv": "Linjär algebra I",
+          "en": "Linear Algebra I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DT003",
+        "name": {
+          "sv": "Datorsystem med projektarbete",
+          "en": "Computer Systems with Project Work"
+        },
+        "credits": 20,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA017",
+        "name": {
+          "sv": "Flervariabelanalys, allmän kurs",
+          "en": "Several Variable Calculus, Limited Version"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MD034",
+        "name": {
+          "sv": "Systemdesign med ett användarperspektiv",
+          "en": "System Design with a User Perspective"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Människa-datorinteraktion G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL305",
+        "name": {
+          "sv": "Databasteknik I DV",
+          "en": "Database Design I CS"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD403",
+        "name": {
+          "sv": "Numeriska metoder och simulering",
+          "en": "Numerical Methods and Simulation"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Matematik G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE717",
+        "name": {
+          "sv": "Digitalteknik och elektronik",
+          "en": "Digital Technology and Electronics"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE746",
+        "name": {
+          "sv": "Signaler och transformer",
+          "en": "Signals and Transforms"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL034",
+        "name": {
+          "sv": "Introduktion till maskininlärning",
+          "en": "Introduction to Machine Learning"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DT350",
+        "name": {
+          "sv": "Självständigt arbete i informationsteknologi",
+          "en": "Independent Project in Information Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT485",
+        "name": {
+          "sv": "Introduktion till datorbaserade reglersystem",
+          "en": "Introduction to Computer Control Systems"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE743",
+        "name": {
+          "sv": "Industriell ekonomi",
+          "en": "Industrial Management"
+        },
+        "credits": 5,
+        "classifications": [
+          "Industriell teknik G1F"
+        ],
+        "mandatory": true
+      }
+    ]
+  },
+  "TKT2Y": {
+    "name": {
+      "nickname": "K",
+      "sv": "Civilingenjörsprogrammet i kemiteknik",
+      "en": "Master's Programme in Chemical Engineering"
+    },
+    "courses": [
+      {
+        "id": "1KB016",
+        "name": {
+          "sv": "Allmän kemi",
+          "en": "General Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB410",
+        "name": {
+          "sv": "Organisk kemi I",
+          "en": "Organic Chemistry I"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA010",
+        "name": {
+          "sv": "Baskurs i matematik",
+          "en": "Basic Course in Mathematics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA350",
+        "name": {
+          "sv": "Linjär algebra I",
+          "en": "Linear Algebra I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB208",
+        "name": {
+          "sv": "Oorganisk kemi I",
+          "en": "Inorganic Chemistry I"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB408",
+        "name": {
+          "sv": "Biokemi I",
+          "en": "Biochemistry I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G1F",
+          "Kemi G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD433",
+        "name": {
+          "sv": "Programmeringsteknik I",
+          "en": "Computer Programming I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB103",
+        "name": {
+          "sv": "Analytisk kemi med mätvärdesbehandling och kemometri",
+          "en": "Analytical Chemistry with Data Analysis and Chemometrics"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA016",
+        "name": {
+          "sv": "Flervariabelanalys",
+          "en": "Several Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS005",
+        "name": {
+          "sv": "Sannolikhet och statistik",
+          "en": "Probability and Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA104",
+        "name": {
+          "sv": "Mekanik",
+          "en": "Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB203",
+        "name": {
+          "sv": "Polymerkemi",
+          "en": "Polymer Chemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB300",
+        "name": {
+          "sv": "Kemisk termodynamik",
+          "en": "Chemical Thermodynamics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB308",
+        "name": {
+          "sv": "Fysikalisk kemi",
+          "en": "Physical Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB501",
+        "name": {
+          "sv": "Kvantmekanik och kemisk bindning I",
+          "en": "Quantum Mechanics and Chemical Bonding I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB210",
+        "name": {
+          "sv": "Materialkemi",
+          "en": "Materials Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB211",
+        "name": {
+          "sv": "Fasta tillståndets kemi",
+          "en": "Solid State Chemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB240",
+        "name": {
+          "sv": "Hållbar materialutveckling",
+          "en": "Sustainable Materials Development"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB428",
+        "name": {
+          "sv": "Biokemisk teknik",
+          "en": "Biochemical Technology"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB444",
+        "name": {
+          "sv": "Preparativ organisk kemi",
+          "en": "Preparative Organic Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB502",
+        "name": {
+          "sv": "Kvantmekanik och kemisk bindning II",
+          "en": "Quantum Mechanics and Chemical Bonding II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB772",
+        "name": {
+          "sv": "Kemisk apparat- och processteknik",
+          "en": "Chemical Engineering and Process Technology"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "3FF218",
+        "name": {
+          "sv": "Fysiologi och molekylär cellbiologi",
+          "en": "Physiology and Molecular Cell Biology"
+        },
+        "credits": 10,
+        "classifications": [
+          "Farmaceutisk vetenskap G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB204",
+        "name": {
+          "sv": "Elektrokemi",
+          "en": "Electrochemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TM001",
+        "name": {
+          "sv": "Självständigt arbete i kemiteknik",
+          "en": "Independent Project in Chemical Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TM143",
+        "name": {
+          "sv": "Tekniska material",
+          "en": "Engineering Materials"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TM144",
+        "name": {
+          "sv": "Ytavbildning",
+          "en": "Surface Characterisation"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "3FF219",
+        "name": {
+          "sv": "Farmakologi för civilingenjörsstudenter",
+          "en": "Pharmacology for Engineering Students"
+        },
+        "credits": 5,
+        "classifications": [
+          "Farmaceutisk vetenskap G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "3FK150",
+        "name": {
+          "sv": "Läkemedelskemi",
+          "en": "Medicinal Chemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Farmaceutisk kemi G2F"
+        ],
+        "mandatory": false
+      }
+    ]
+  },
+  "TMB2Y": {
+    "name": {
+      "nickname": "X",
+      "sv": "Civilingenjörsprogrammet i molekylär bioteknik",
+      "en": "Master's Programme in Molecular Biotechnology Engineering"
+    },
+    "courses": [
+      {
+        "id": "1KB018",
+        "name": {
+          "sv": "Grundläggande kemi",
+          "en": "Basic Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA090",
+        "name": {
+          "sv": "Algebra och geometri",
+          "en": "Algebra and Geometry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MB112",
+        "name": {
+          "sv": "Introduktion till molekylär bioteknik",
+          "en": "Introduction to Molecular Biotechnology"
+        },
+        "credits": 10,
+        "classifications": [
+          "Biologi G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB473",
+        "name": {
+          "sv": "Grundläggande bioorganisk kemi",
+          "en": "Introduction to Bioorganic Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MB102",
+        "name": {
+          "sv": "Cellbiologi",
+          "en": "Cell Biology"
+        },
+        "credits": 15,
+        "classifications": [
+          "Biologi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB426",
+        "name": {
+          "sv": "Bioteknisk metodik",
+          "en": "Methods in Biotechnology"
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G1F",
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA016",
+        "name": {
+          "sv": "Flervariabelanalys",
+          "en": "Several Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD433",
+        "name": {
+          "sv": "Programmeringsteknik I",
+          "en": "Computer Programming I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE743",
+        "name": {
+          "sv": "Industriell ekonomi",
+          "en": "Industrial Management"
+        },
+        "credits": 5,
+        "classifications": [
+          "Industriell teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA104",
+        "name": {
+          "sv": "Mekanik",
+          "en": "Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB300",
+        "name": {
+          "sv": "Kemisk termodynamik",
+          "en": "Chemical Thermodynamics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MB203",
+        "name": {
+          "sv": "Biologisk mångfald - mönster och processer",
+          "en": "Biological Diversity: Patterns and Processes"
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MB204",
+        "name": {
+          "sv": "Bioinformatisk strukturbiologi",
+          "en": "Structural Bioinformatics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS005",
+        "name": {
+          "sv": "Sannolikhet och statistik",
+          "en": "Probability and Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL301",
+        "name": {
+          "sv": "Databasteknik I",
+          "en": "Database Design I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA533",
+        "name": {
+          "sv": "Tillämpad fysik för molekylär bioteknik",
+          "en": "Applied Physics for Molecular Biotechnology"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MB311",
+        "name": {
+          "sv": "Mikrobiologi",
+          "en": "Microbiology"
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD352",
+        "name": {
+          "sv": "Beräkningsvetenskap för dataanalys",
+          "en": "Scientific Computing for Data Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD722",
+        "name": {
+          "sv": "Programmeringsteknik II",
+          "en": "Computer Programming II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL034",
+        "name": {
+          "sv": "Introduktion till maskininlärning",
+          "en": "Introduction to Machine Learning"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MB332",
+        "name": {
+          "sv": "Självständigt arbete i molekylär bioteknik",
+          "en": "Independent Project in Molecular Biotechnology"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MB335",
+        "name": {
+          "sv": "Genomik och bioinformatik",
+          "en": "Genomics and Bioinformatics"
+        },
+        "credits": 10,
+        "classifications": [
+          "Biologi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT700",
+        "name": {
+          "sv": "Statistisk maskininlärning",
+          "en": "Statistical Machine Learning"
+        },
+        "credits": 5,
+        "classifications": [
+          "Bildanalys och maskininlärning A1N",
+          "Dataanalys A1N",
+          "Datavetenskap A1N",
+          "Matematik A1N",
+          "Teknik A1N"
+        ],
+        "mandatory": true
+      }
+    ]
+  },
+  "TMV2Y": {
+    "name": {
+      "nickname": "W",
+      "sv": "Civilingenjörsprogrammet i miljö- och vattenteknik",
+      "en": "Master's Programme in Environmental and Water Engineering"
+    },
+    "courses": [
+      {
+        "id": "1FA105",
+        "name": {
+          "sv": "Mekanik baskurs",
+          "en": "Mechanics Basic Course"
+        },
+        "credits": 10,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB018",
+        "name": {
+          "sv": "Grundläggande kemi",
+          "en": "Basic Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA090",
+        "name": {
+          "sv": "Algebra och geometri",
+          "en": "Algebra and Geometry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TV000",
+        "name": {
+          "sv": "Introduktion till miljö- och vattenteknik",
+          "en": "Introduction to Environmental and Water Engineering"
+        },
+        "credits": 10,
+        "classifications": [
+          "Geovetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS005",
+        "name": {
+          "sv": "Sannolikhet och statistik",
+          "en": "Probability and Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD433",
+        "name": {
+          "sv": "Programmeringsteknik I",
+          "en": "Computer Programming I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "BI1112",
+        "name": {
+          "sv": "Biologi",
+          "en": null
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G1N"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1FA102",
+        "name": {
+          "sv": "Mekanik II",
+          "en": "Mechanics II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB301",
+        "name": {
+          "sv": "Fysikalisk kemi",
+          "en": "Physical Chemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA017",
+        "name": {
+          "sv": "Flervariabelanalys, allmän kurs",
+          "en": "Several Variable Calculus, Limited Version"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TV021",
+        "name": {
+          "sv": "Akvatisk miljöanalys",
+          "en": "Aquatic Environmental Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G1F",
+          "Geovetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "BI1465",
+        "name": {
+          "sv": "Ekologi för miljö och vatten",
+          "en": "Ecology for Environment and Water"
+        },
+        "credits": 5,
+        "classifications": [
+          "Biologi G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1FA514",
+        "name": {
+          "sv": "Elektromagnetism I",
+          "en": "Electromagnetism I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB100",
+        "name": {
+          "sv": "Analytisk miljökemi",
+          "en": "Environmental Analytical Chemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB300",
+        "name": {
+          "sv": "Kemisk termodynamik",
+          "en": "Chemical Thermodynamics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TV024",
+        "name": {
+          "sv": "Fluidmekanik",
+          "en": "Fluid Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Geovetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "2JS905",
+        "name": {
+          "sv": "Miljörätt",
+          "en": "Environmental Law"
+        },
+        "credits": 5,
+        "classifications": [],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT242",
+        "name": {
+          "sv": "Tillämpad systemanalys",
+          "en": "Applied Systems Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TV015",
+        "name": {
+          "sv": "Meteorologi, hydrologi och miljömätteknik",
+          "en": "Meteorology, Hydrology and Environmental Measurement Techniques"
+        },
+        "credits": 15,
+        "classifications": [
+          "Fysik G2F",
+          "Geovetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "MV0192",
+        "name": {
+          "sv": "Markvetenskap för miljö och vatten",
+          "en": null
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2F",
+          "Geovetenskap (huvudområde vid SLU: Markvetenskap) G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1RT490",
+        "name": {
+          "sv": "Reglerteknik I",
+          "en": "Automatic Control I"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TV009",
+        "name": {
+          "sv": "Projektarbete i miljö- och vattenteknik",
+          "en": "Project Work in Aquatic Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik A1N"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TV017",
+        "name": {
+          "sv": "Självständigt arbete i miljö och vattenteknik",
+          "en": "Independent Project in Environmental and Water Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TV019",
+        "name": {
+          "sv": "Projektarbete i miljö- och vattenteknik",
+          "en": "Project Work in Environmental and Water Engineering"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik A1N"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TV810",
+        "name": {
+          "sv": "Praktik i miljö- och vattenteknik",
+          "en": "Professional Training in Environmental and Water Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik A1F"
+        ],
+        "mandatory": false
+      }
+    ]
+  },
+  "TST2Y": {
+    "name": {
+      "nickname": "STS",
+      "sv": "Civilingenjörsprogrammet i system i teknik och samhälle",
+      "en": "Master's Programme in Sociotechnical Systems Engineering"
+    },
+    "courses": [
+      {
+        "id": "1EL781",
+        "name": {
+          "sv": "Introduktion till system i teknik och samhälle",
+          "en": "Introduction to Sociotechnical Systems Engineering"
+        },
+        "credits": 10,
+        "classifications": [
+          "Idéhistoria G1N",
+          "System i teknik och samhälle G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA010",
+        "name": {
+          "sv": "Baskurs i matematik",
+          "en": "Basic Course in Mathematics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA350",
+        "name": {
+          "sv": "Linjär algebra I",
+          "en": "Linear Algebra I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "2FE021",
+        "name": {
+          "sv": "Företag, nätverk och teknikutveckling",
+          "en": "Business Enterprise, Networks and Technical Development"
+        },
+        "credits": 15,
+        "classifications": [
+          "Företagsekonomi G1N",
+          "System i teknik och samhälle G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA104",
+        "name": {
+          "sv": "Mekanik",
+          "en": "Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA017",
+        "name": {
+          "sv": "Flervariabelanalys, allmän kurs",
+          "en": "Several Variable Calculus, Limited Version"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE702",
+        "name": {
+          "sv": "Miljöteknik",
+          "en": "Environmental Technology"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL042",
+        "name": {
+          "sv": "Programmering",
+          "en": "Programming"
+        },
+        "credits": 10,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS005",
+        "name": {
+          "sv": "Sannolikhet och statistik",
+          "en": "Probability and Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "2EH501",
+        "name": {
+          "sv": "Ekonomisk utveckling i tid och rum",
+          "en": "Economic Development in Time and Space"
+        },
+        "credits": 15,
+        "classifications": [
+          "Ekonomisk historia G1F",
+          "Samhällsgeografi G1F",
+          "System i teknik och samhälle G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS926",
+        "name": {
+          "sv": "Tillämpad statistik",
+          "en": "Applied Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F",
+          "System i teknik och samhälle G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT155",
+        "name": {
+          "sv": "Modellering av dynamiska system",
+          "en": "Modelling of Dynamic Systems"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD352",
+        "name": {
+          "sv": "Beräkningsvetenskap för dataanalys",
+          "en": "Scientific Computing for Data Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL210",
+        "name": {
+          "sv": "Algoritmer och datastrukturer I",
+          "en": "Algorithms and Data Structures I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1DL301",
+        "name": {
+          "sv": "Databasteknik I",
+          "en": "Database Design I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1EL015",
+        "name": {
+          "sv": "Elektromagnetism och kretsteori",
+          "en": "Electromagnetism and Electric Circuits"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1FA401",
+        "name": {
+          "sv": "Energisystemfysik",
+          "en": "Energy System Physics"
+        },
+        "credits": 10,
+        "classifications": [
+          "Fysik G2F",
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1MD031",
+        "name": {
+          "sv": "Gränssnittsprogrammering med ett användarperspektiv",
+          "en": "Interface Programming with a User Perspective"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1RT490",
+        "name": {
+          "sv": "Reglerteknik I",
+          "en": "Automatic Control I"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "5FT056",
+        "name": {
+          "sv": "Teknik- och vetenskapsstudier - filosofi",
+          "en": "Science and Technology Studies - Philosophy"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teoretisk filosofi G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "5LH650",
+        "name": {
+          "sv": "Teknik- och vetenskapsstudier - historia",
+          "en": "Science and Technology Studies - History"
+        },
+        "credits": 10,
+        "classifications": [
+          "Idéhistoria G2F",
+          "System i teknik och samhälle G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1DL931",
+        "name": {
+          "sv": "Självständigt arbete inom system i teknik och samhälle - IT-system",
+          "en": "Independent Project in Sociotechnical Systems Engineering - IT Systems"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1DT066",
+        "name": {
+          "sv": "Distribuerade informationssystem",
+          "en": "Distributed Information Systems"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1RT317",
+        "name": {
+          "sv": "System- och operationsanalys",
+          "en": "Systems Analysis and Operations Research"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE655",
+        "name": {
+          "sv": "Elkraftteknik",
+          "en": "Power Engineering"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TE691",
+        "name": {
+          "sv": "Självständigt arbete inom system i teknik och samhälle - energisystem",
+          "en": "Independent Project in Sociotechnical Systems Engineering - Energy Systems"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": false
+      }
+    ]
+  },
+  "TTF2Y": {
+    "name": {
+      "nickname": "F",
+      "sv": "Civilingenjörsprogrammet i teknisk fysik",
+      "en": "Master's Programme in Engineering Physics"
+    },
+    "courses": [
+      {
+        "id": "1FA105",
+        "name": {
+          "sv": "Mekanik baskurs",
+          "en": "Mechanics Basic Course"
+        },
+        "credits": 10,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA090",
+        "name": {
+          "sv": "Algebra och geometri",
+          "en": "Algebra and Geometry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA360",
+        "name": {
+          "sv": "Analys i en variabel",
+          "en": "Calculus in One Variable"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD433",
+        "name": {
+          "sv": "Programmeringsteknik I",
+          "en": "Computer Programming I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE609",
+        "name": {
+          "sv": "Introduktion till teknisk fysik",
+          "en": "Introduction to Engineering Physics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA514",
+        "name": {
+          "sv": "Elektromagnetism I",
+          "en": "Electromagnetism I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA361",
+        "name": {
+          "sv": "Analys i flera variabler",
+          "en": "Calculus in Several Variables"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE720",
+        "name": {
+          "sv": "Elektrisk mätteknik",
+          "en": "Electric Measurement Techniques"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM044",
+        "name": {
+          "sv": "Mekanik II F",
+          "en": "Mechanics II F"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA103",
+        "name": {
+          "sv": "Mekanik III",
+          "en": "Mechanics III"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1FA527",
+        "name": {
+          "sv": "Teknisk termodynamik",
+          "en": "Technical Thermodynamics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE624",
+        "name": {
+          "sv": "Elektronik I",
+          "en": "Electronics I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE626",
+        "name": {
+          "sv": "Elektromagnetism II",
+          "en": "Electromagnetism II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA121",
+        "name": {
+          "sv": "Fysikens matematiska metoder",
+          "en": "Mathematical Methods of Physics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA522",
+        "name": {
+          "sv": "Vågor och optik",
+          "en": "Waves and Optics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS029",
+        "name": {
+          "sv": "Matematisk statistik KF",
+          "en": "Mathematical Statistics KF"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD343",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap F",
+          "en": "Introduction to Scientific Computing F"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD352",
+        "name": {
+          "sv": "Beräkningsvetenskap för dataanalys",
+          "en": "Scientific Computing for Data Analysis"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE623",
+        "name": {
+          "sv": "Energi- och miljöteknik",
+          "en": "Energy and Environmental Technology"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA535",
+        "name": {
+          "sv": "Kvantfysik F",
+          "en": "Quantum Physics F"
+        },
+        "credits": 10,
+        "classifications": [
+          "Fysik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT490",
+        "name": {
+          "sv": "Reglerteknik I",
+          "en": "Automatic Control I"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD354",
+        "name": {
+          "sv": "Beräkningsvetenskap för partiella differentialekvationer",
+          "en": "Scientific Computing for Partial Differential Equations"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap A1N",
+          "Teknik A1N",
+          "Tillämpad beräkningsvetenskap A1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE661",
+        "name": {
+          "sv": "Signaler och system",
+          "en": "Signals and Systems"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM013",
+        "name": {
+          "sv": "Fasta tillståndets fysik F",
+          "en": "Solid State Physics F"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1EL002",
+        "name": {
+          "sv": "Strömningslära",
+          "en": "Applied Fluid Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1RT700",
+        "name": {
+          "sv": "Statistisk maskininlärning",
+          "en": "Statistical Machine Learning"
+        },
+        "credits": 5,
+        "classifications": [
+          "Bildanalys och maskininlärning A1N",
+          "Dataanalys A1N",
+          "Datavetenskap A1N",
+          "Matematik A1N",
+          "Teknik A1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE655",
+        "name": {
+          "sv": "Elkraftteknik",
+          "en": "Power Engineering"
+        },
+        "credits": 5,
+        "classifications": [
+          "System i teknik och samhälle G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TE664",
+        "name": {
+          "sv": "Självständigt arbete i teknisk fysik",
+          "en": "Independent Project in Engineering Physics"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM035",
+        "name": {
+          "sv": "Kontinuummekanik",
+          "en": "Continuum Mechanics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik A1N",
+          "Teknik A1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM043",
+        "name": {
+          "sv": "Materialmekanikmodellering",
+          "en": "Computational Mechanics of Materials"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik A1N",
+          "Teknik A1N"
+        ],
+        "mandatory": true
+      }
+    ]
+  },
+  "TTM2Y": {
+    "name": {
+      "nickname": "Q",
+      "sv": "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap",
+      "en": "Master's Programme in Materials Engineering"
+    },
+    "courses": [
+      {
+        "id": "1FA105",
+        "name": {
+          "sv": "Mekanik baskurs",
+          "en": "Mechanics Basic Course"
+        },
+        "credits": 10,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA013",
+        "name": {
+          "sv": "Envariabelanalys",
+          "en": "Single Variable Calculus"
+        },
+        "credits": 10,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA090",
+        "name": {
+          "sv": "Algebra och geometri",
+          "en": "Algebra and Geometry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD433",
+        "name": {
+          "sv": "Programmeringsteknik I",
+          "en": "Computer Programming I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1N",
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE610",
+        "name": {
+          "sv": "Introduktion till materialvetenskap",
+          "en": "Introduction to Materials Engineering"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1N"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA102",
+        "name": {
+          "sv": "Mekanik II",
+          "en": "Mechanics II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA513",
+        "name": {
+          "sv": "Mätteknik",
+          "en": "Measuring Techniques"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA514",
+        "name": {
+          "sv": "Elektromagnetism I",
+          "en": "Electromagnetism I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB201",
+        "name": {
+          "sv": "Grundläggande materialkemi",
+          "en": "Basic Materials Chemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA017",
+        "name": {
+          "sv": "Flervariabelanalys, allmän kurs",
+          "en": "Several Variable Calculus, Limited Version"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA024",
+        "name": {
+          "sv": "Linjär algebra II",
+          "en": "Linear Algebra II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MA034",
+        "name": {
+          "sv": "Transformmetoder",
+          "en": "Transform Methods"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TD342",
+        "name": {
+          "sv": "Introduktion till beräkningsvetenskap",
+          "en": "Introduction to Scientific Computing"
+        },
+        "credits": 5,
+        "classifications": [
+          "Datavetenskap G1F",
+          "Matematik G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TE635",
+        "name": {
+          "sv": "Hållfasthetslära",
+          "en": "Solid Mechanics"
+        },
+        "credits": 10,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM141",
+        "name": {
+          "sv": "Materialutveckling",
+          "en": "Materials Development"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA121",
+        "name": {
+          "sv": "Fysikens matematiska metoder",
+          "en": "Mathematical Methods of Physics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G1F",
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1FA522",
+        "name": {
+          "sv": "Vågor och optik",
+          "en": "Waves and Optics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB282",
+        "name": {
+          "sv": "Hållbar utveckling ur ett materialperspektiv",
+          "en": "Sustainable Development from a Materials Perspective"
+        },
+        "credits": 5,
+        "classifications": [
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB300",
+        "name": {
+          "sv": "Kemisk termodynamik",
+          "en": "Chemical Thermodynamics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB501",
+        "name": {
+          "sv": "Kvantmekanik och kemisk bindning I",
+          "en": "Quantum Mechanics and Chemical Bonding I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F",
+          "Teknik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1MS005",
+        "name": {
+          "sv": "Sannolikhet och statistik",
+          "en": "Probability and Statistics"
+        },
+        "credits": 5,
+        "classifications": [
+          "Matematik G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB210",
+        "name": {
+          "sv": "Materialkemi",
+          "en": "Materials Chemistry"
+        },
+        "credits": 10,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB211",
+        "name": {
+          "sv": "Fasta tillståndets kemi",
+          "en": "Solid State Chemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB502",
+        "name": {
+          "sv": "Kvantmekanik och kemisk bindning II",
+          "en": "Quantum Mechanics and Chemical Bonding II"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G1F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TG300",
+        "name": {
+          "sv": "Fasta tillståndets fysik I",
+          "en": "Solid State Physics I"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM142",
+        "name": {
+          "sv": "Nanomaterialens fysik och kemi",
+          "en": "Physics and Chemistry of Nanomaterials"
+        },
+        "credits": 5,
+        "classifications": [
+          "Fysik G2F",
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1KB204",
+        "name": {
+          "sv": "Elektrokemi",
+          "en": "Electrochemistry"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1KB207",
+        "name": {
+          "sv": "Polymera material",
+          "en": "Polymer Materials"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": false
+      },
+      {
+        "id": "1TM000",
+        "name": {
+          "sv": "Självständigt arbete i teknisk fysik med materialvetenskap",
+          "en": "Independent Project in Materials Engineering"
+        },
+        "credits": 15,
+        "classifications": [
+          "Teknik G2E"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM143",
+        "name": {
+          "sv": "Tekniska material",
+          "en": "Engineering Materials"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "1TM144",
+        "name": {
+          "sv": "Ytavbildning",
+          "en": "Surface Characterisation"
+        },
+        "credits": 5,
+        "classifications": [
+          "Kemi G2F",
+          "Teknik G2F"
+        ],
+        "mandatory": true
+      }
+    ]
+  }
+}
