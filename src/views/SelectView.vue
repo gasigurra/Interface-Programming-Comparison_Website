@@ -1,7 +1,7 @@
 <template>
   <header>
     <ResponsiveNav v-bind:hideNav="hideNav">
-        <button v-on:click="switchLanguage">
+        <button type = "button" class = "language_btn" v-on:click="switchLanguage">
           {{ uiLabels.changeLanguage }}
         </button>
     </ResponsiveNav>
@@ -17,7 +17,7 @@
         <button
           type="button"
           class="small_btn"
-          :class="{ taken: isTakenByOther(program), mine: isMine(program) }"
+          :class="[program, { taken: isTakenByOther(program), mine: isMine(program) }]"
           :disabled="isTakenByOther(program)"
           @click="chooseProgram(program)"
         >
@@ -51,7 +51,7 @@ export default {
   },
   data() {
     return {
-      programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'TM'],
+      programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'X'],
       roomId: this.$route.params.id || 'test',
       takenPrograms: {},
       mySocketId: socket.id || null,
@@ -143,17 +143,22 @@ export default {
   display: flex;
 }
 
+/* Button styling */
+
 .small_btn {
   width: 100%;
   min-height: 110px;
   font-size: 1.5rem;
   font-weight: bold;
   cursor: pointer;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
 }
 
 .small_btn:hover:not(:disabled) {
-   background-color: lightskyblue;
    cursor: pointer;
+   filter: brightness(1.12);
+   box-shadow:0 8px 16px 0 rgba(0,0,0,0.6);
 }
 
 .small_btn.taken {
@@ -164,8 +169,61 @@ export default {
 }
 
 .small_btn.mine {
-  background-color: lightskyblue;
-  border: 3px solid #0055aa;
+  border: 3px solid #fff6cc;
+  box-shadow:
+    0 0 12px rgba(255, 223, 100, 0.9),
+    0 0 24px rgba(255, 195, 50, 0.55),
+    inset 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.small_btn.mine.E {
+  background-color: #e21c79;
+  color: #111;
+}
+
+.small_btn.mine.ES {
+  background-color: #1c9e9c;
+  color: #111;
+}
+
+.small_btn.mine.I {
+  background-color: #f98001;
+  color: #111;
+}
+
+.small_btn.mine.IT {
+  background-color: #71002e;
+  color: #fff;
+}
+
+.small_btn.mine.K {
+  background-color: #004204;
+  color: #fff;
+}
+
+.small_btn.mine.W {
+  background-color: #4986bb;
+  color: #111;
+}
+
+.small_btn.mine.STS {
+  background-color: #000000;
+  color: #fff;
+}
+
+.small_btn.mine.F {
+  background-color: #f9b233;
+  color: #111;
+}
+
+.small_btn.mine.Q {
+  background-color: #7c468f;
+  color: #fff;
+}
+
+.small_btn.mine.X {
+  background-color: #8fcf1d;
+  color: #111;
 }
 
 .lobby-actions {
@@ -175,18 +233,92 @@ export default {
 }
 
 .arena_btn,
-.start_btn,
-.lobby_btn {
+.start_btn{
   padding: 14px 32px;
   font-size: 1.15rem;
   font-weight: bold;
   cursor: pointer;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
 }
 
 .arena_btn:hover,
-.start_btn:hover,
-.lobby_btn:hover {
-   background-color: lightskyblue;
+.start_btn:hover{
    cursor: pointer;
+   box-shadow:0 8px 16px 0 rgba(0,0,0,0.6);
+   filter: brightness(1.12);
 }
+
+/* Language button styling */
+
+.language_btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+.language_btn:hover {
+   cursor: pointer;
+   box-shadow:0 8px 16px 0 rgba(0,0,0,0.6);
+   filter: brightness(1.12);
+}
+
+/* Specific hover colors for each program button */
+
+.small_btn.E:hover:not(:disabled) {
+  background-color: #e21c79;
+  color: #111;
+}
+
+.small_btn.ES:hover:not(:disabled) {
+  background-color: #1c9e9c;
+  color: #111;
+}
+
+.small_btn.I:hover:not(:disabled) {
+  background-color: #f98001;
+  color: #111;
+}
+
+.small_btn.IT:hover:not(:disabled) {
+  background-color: #71002e;
+  color: #fff;
+}
+
+.small_btn.K:hover:not(:disabled) {
+  background-color: #004204;
+  color: #fff;
+}
+
+.small_btn.W:hover:not(:disabled) {
+  background-color: #4986bb;
+  color: #111;
+}
+
+.small_btn.STS:hover:not(:disabled) {
+  background-color: #000000;
+  color: #fff;
+}
+
+.small_btn.F:hover:not(:disabled) {
+  background-color: #f9b233;
+  color: #111;
+}
+
+.small_btn.Q:hover:not(:disabled) {
+  background-color: #7c468f;
+  color: #fff;
+}
+
+.small_btn.X:hover:not(:disabled) {
+  background-color: #8fcf1d;
+  color: #111;
+}
+
 </style>
