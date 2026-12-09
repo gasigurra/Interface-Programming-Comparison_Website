@@ -37,7 +37,7 @@
 
     <section class="section-box actions-box">
       <div class="lobby-actions">
-        <button v-if="!errorMessage" type="button" class="arena_btn" @click="goToArena">
+        <button v-if="!errorMessage" type="button" class="arena_btn" :disabled="!selectedProgram" @click="goToArena">
           {{ uiLabels.gotoarena }}
         </button>
         <button type="button" class="start_btn" @click="goToStart">
@@ -149,6 +149,7 @@ export default {
       this.$router.push({ name: 'Start' });
     },
     goToArena() {
+      if (!this.selectedProgram) return;
       socket.emit('startGame', this.roomId);
     },
     switchLanguage() {
@@ -360,6 +361,16 @@ p {
   cursor: pointer;
   box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
   filter: brightness(1.12);
+}
+
+.arena_btn:disabled {
+  background: #555;
+  color: #aaa;
+  border-color: #777;
+  box-shadow: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Language button styling */
