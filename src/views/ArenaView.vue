@@ -230,15 +230,18 @@ button {
 .circle {
     position: absolute;
     inset: 5%;
-    border: 3px solid var(--theme-fg-color);
+    border: 3px solid #ff1a1a;
+    background-color: #5c0626;
     border-radius: 50%;
 }
 
--smallercircle {
+.smallercircle {
     position: absolute;
-    inset: 5%;
-    border: 3px solid var(--theme-fg-color);
-    border-radius: 25%;
+    inset: 38%;
+    border: 2px solid rgba(144, 238, 144, 0.7);
+    background-color: rgba(74, 222, 128, 0.35);
+    border-radius: 50%;
+    pointer-events: none; /* Gör att den inte blockerar klick */
 }
 
 .program-box {
