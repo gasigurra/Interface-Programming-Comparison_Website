@@ -8,7 +8,7 @@
     <div>
       <p>Rumskod: {{ roomId }}</p>
       <h1>{{ uiLabels.chooseprogram }}</h1>
-      <p v-if="!errorMessage">{{ uiLabels.chosenprogram }}: {{ selectedProgram || 'Inget valt' }}</p>
+      <p v-if="!errorMessage">{{ uiLabels.chosenprogram }}: {{ selectedProgram || uiLabels.notchosen }}</p>
     </div>
   </header>
 
