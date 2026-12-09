@@ -28,7 +28,7 @@ export default {
     }
   },
   created: function () {
-    this.roomId = this.$route.params.id
+    this.roomId = String(this.$route.params.id || '').trim().toUpperCase();
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
   },
@@ -102,7 +102,7 @@ export default {
         <div class="höger-kolumn">
 
             <div class="box code-box">
-                <p>KOD: xx </p>
+                <p>KOD: {{ roomId }}</p>
             </div>
             <div class="box turordning">
                 <h4>Vems tur är det:</h4>
@@ -230,15 +230,18 @@ button {
 .circle {
     position: absolute;
     inset: 5%;
-    border: 3px solid var(--theme-fg-color);
+    border: 3px solid #ff1a1a;
+    background-color: #5c0626;
     border-radius: 50%;
 }
 
--smallercircle {
+.smallercircle {
     position: absolute;
-    inset: 5%;
-    border: 3px solid var(--theme-fg-color);
-    border-radius: 25%;
+    inset: 38%;
+    border: 2px solid rgba(144, 238, 144, 0.7);
+    background-color: rgba(74, 222, 128, 0.35);
+    border-radius: 50%;
+    pointer-events: none; /* Gör att den inte blockerar klick */
 }
 
 .program-box {

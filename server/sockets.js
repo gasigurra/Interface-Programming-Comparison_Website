@@ -1,5 +1,9 @@
+function getRoomId(data, payload) {
+  const rawId = typeof payload === 'string' ? payload : payload?.roomId;
+  return data.normalizeRoomId(rawId);
+}
+
 function sockets(io, socket, data, staticData) {
-  
   socket.on('getUILabels', function(lang) {
     socket.emit('uiLabels', staticData.getUILabels(lang));
   });
@@ -8,47 +12,86 @@ function sockets(io, socket, data, staticData) {
     socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
   });
 
-  socket.on('createRoom', function(d) {
-    data.createRoom(d.roomId, d.lang)
-    socket.emit('roomData', data.getRoom(d.roomId));
-  });
-
-  socket.on('addQuestion', function(d) {
-    data.addQuestion(d.roomId, {q: d.q, a: d.a});
-    socket.emit('questionUpdate', data.activateQuestion(d.roomId));
-  });
-
-  socket.on('joinRoom', function(roomId) {
-    if (roomId && !data.roomExists(roomId)) {
-      data.createRoom(roomId);
-    }
+  socket.on('createRoom', function(d = {}) {
+    const lang = d.lang || 'en';
+    const roomId = data.generateRoomId();
+    data.createRoom(roomId, lang);
     socket.join(roomId);
-    socket.emit('questionUpdate', data.activateQuestion(roomId));
-    socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(roomId));
+    socket.emit('roomCreated', { roomId });
+  });
+
+  socket.on('joinRoom', function(payload) {
+    const roomId = getRoomId(data, payload);
+
+    if (!roomId) {
+      socket.emit('roomError', {
+        code: 'INVALID_ID',
+        message: 'Ange en rumskod.'
+      });
+      return;
+    }
+
+    const room = data.getRoom(roomId);
+    if (!room) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
+    if (room.status === 'playing' && !socket.rooms.has(roomId)) {
+      socket.emit('roomError', {
+        code: 'GAME_ALREADY_STARTED',
+        message: 'Spelet har redan startat.'
+      });
+      return;
+    }
+
+    socket.join(roomId);
+    socket.emit('roomJoined', { roomId });
     socket.emit('selectedProgramsUpdate', data.getSelectedPrograms(roomId));
   });
 
-  socket.on('addPlayer', function(d) {
-    data.addPlayer(d.roomId, d.name);
-    io.to(d.roomId).emit('playersUpdate', data.getPlayers(d.roomId));
+  socket.on('leaveRoom', function(payload) {
+    const roomId = getRoomId(data, payload);
+    if (!data.roomExists(roomId)) {
+      return;
+    }
+
+    socket.leave(roomId);
+    const updated = data.leaveRoom(roomId, socket.id);
+    io.to(roomId).emit('selectedProgramsUpdate', updated);
   });
-  socket.on('startGame', function(roomId) {
+
+  socket.on('selectProgram', function(d = {}) {
+    const roomId = data.normalizeRoomId(d.roomId);
+    if (!roomId || !d.program) {
+      return;
+    }
+    if (!data.roomExists(roomId)) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
+    const updated = data.selectProgram(roomId, socket.id, d.program);
+    io.to(roomId).emit('selectedProgramsUpdate', updated);
+  });
+
+  socket.on('startGame', function(payload) {
+    const roomId = getRoomId(data, payload);
+    if (!data.startGame(roomId)) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
     io.to(roomId).emit('startGame');
-  })
-  socket.on('runQuestion', function(d) {
-    let question = data.activateQuestion(d.roomId, d.questionNumber);
-    io.to(d.roomId).emit('questionUpdate', question);
-    io.to(d.roomId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.roomId));
-  });
-
-  socket.on('submitAnswer', function(d) {
-    data.submitAnswer(d.roomId, d.answer);
-    io.to(d.roomId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.roomId));
-  });
-
-  socket.on('selectProgram', function(d) {
-    const updated = data.selectProgram(d.roomId, socket.id, d.program);
-    io.to(d.roomId).emit('selectedProgramsUpdate', updated);
   });
 
   socket.on('disconnect', function() {

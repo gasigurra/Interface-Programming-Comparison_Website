@@ -40,8 +40,7 @@
 
 <script>
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
-import io from 'socket.io-client';
-const socket = io("localhost:3000");
+import { socket } from '@/socket';
 
 export default {
   name: 'StartView',
@@ -53,30 +52,62 @@ export default {
       uiLabels: {},
       gameId: "",
       errorMessage: "",
-      lang: localStorage.getItem( "lang") || "en",
+      lang: localStorage.getItem("lang") || "en",
       hideNav: true
-    }
+    };
   },
   created: function () {
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.emit( "getUILabels", this.lang );
+    this.handleUILabels = (labels) => {
+      this.uiLabels = labels;
+    };
+    this.handleEnterRoom = ({ roomId }) => {
+      this.$router.push({ name: 'SelectView', params: { id: roomId } });
+    };
+    this.handleRoomError = (error) => {
+      this.errorMessage = error?.message || "Kunde inte ansluta till rummet.";
+    };
+
+    socket.on("uiLabels", this.handleUILabels);
+    socket.on("roomCreated", this.handleEnterRoom);
+    socket.on("roomJoined", this.handleEnterRoom);
+    socket.on("roomError", this.handleRoomError);
+
+    socket.emit("getUILabels", this.lang);
+  },
+  beforeUnmount: function () {
+    socket.off("uiLabels", this.handleUILabels);
+    socket.off("roomCreated", this.handleEnterRoom);
+    socket.off("roomJoined", this.handleEnterRoom);
+    socket.off("roomError", this.handleRoomError);
   },
   methods: {
-    switchLanguage: function() {
+    createGame: function () {
+      this.errorMessage = "";
+      socket.emit("createRoom", { lang: this.lang });
+    },
+    joinGame: function () {
+      const roomId = this.gameId.trim().toUpperCase();
+      if (!roomId) {
+        this.errorMessage = "Ange en rumskod.";
+        return;
+      }
+      this.errorMessage = "";
+      socket.emit("joinRoom", roomId);
+    },
+    switchLanguage: function () {
       if (this.lang === "en") {
-        this.lang = "sv"
+        this.lang = "sv";
+      } else {
+        this.lang = "en";
       }
-      else {
-        this.lang = "en"
-      }
-      localStorage.setItem( "lang", this.lang );
-      socket.emit( "getUILabels", this.lang );
+      localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
     },
     toggleNav: function () {
-      this.hideNav = ! this.hideNav;
+      this.hideNav = !this.hideNav;
     }
   }
-}
+};
 </script>
 <style scoped>
   .section {
