@@ -1,5 +1,9 @@
+function getRoomId(data, payload) {
+  const rawId = typeof payload === 'string' ? payload : payload?.roomId;
+  return data.normalizeRoomId(rawId);
+}
+
 function sockets(io, socket, data, staticData) {
-  
   socket.on('getUILabels', function(lang) {
     socket.emit('uiLabels', staticData.getUILabels(lang));
   });
@@ -8,39 +12,94 @@ function sockets(io, socket, data, staticData) {
     socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
   });
 
-  socket.on('createPoll', function(d) {
-    data.createPoll(d.pollId, d.lang)
-    socket.emit('pollData', data.getPoll(d.pollId));
+  socket.on('createRoom', function(d = {}) {
+    const lang = d.lang || 'en';
+    const roomId = data.generateRoomId();
+    data.createRoom(roomId, lang);
+    socket.join(roomId);
+    socket.emit('roomCreated', { roomId });
   });
 
-  socket.on('addQuestion', function(d) {
-    data.addQuestion(d.pollId, {q: d.q, a: d.a});
-    socket.emit('questionUpdate', data.activateQuestion(d.pollId));
+  socket.on('joinRoom', function(payload) {
+    const roomId = getRoomId(data, payload);
+
+    if (!roomId) {
+      socket.emit('roomError', {
+        code: 'INVALID_ID',
+        message: 'Ange en rumskod.'
+      });
+      return;
+    }
+
+    const room = data.getRoom(roomId);
+    if (!room) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
+    if (room.status === 'playing' && !socket.rooms.has(roomId)) {
+      socket.emit('roomError', {
+        code: 'GAME_ALREADY_STARTED',
+        message: 'Spelet har redan startat.'
+      });
+      return;
+    }
+
+    socket.join(roomId);
+    socket.emit('roomJoined', { roomId });
+    socket.emit('selectedProgramsUpdate', data.getSelectedPrograms(roomId));
   });
 
-  socket.on('joinPoll', function(pollId) {
-    socket.join(pollId);
-    socket.emit('questionUpdate', data.activateQuestion(pollId))
-    socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
+  socket.on('leaveRoom', function(payload) {
+    const roomId = getRoomId(data, payload);
+    if (!data.roomExists(roomId)) {
+      return;
+    }
+
+    socket.leave(roomId);
+    const updated = data.leaveRoom(roomId, socket.id);
+    io.to(roomId).emit('selectedProgramsUpdate', updated);
   });
 
-  socket.on('participateInPoll', function(d) {
-    data.participateInPoll(d.pollId, d.name);
-    io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
-  });
-  socket.on('startPoll', function(pollId) {
-    io.to(pollId).emit('startPoll');
-  })
-  socket.on('runQuestion', function(d) {
-    let question = data.activateQuestion(d.pollId, d.questionNumber);
-    io.to(d.pollId).emit('questionUpdate', question);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
+  socket.on('selectProgram', function(d = {}) {
+    const roomId = data.normalizeRoomId(d.roomId);
+    if (!roomId || !d.program) {
+      return;
+    }
+    if (!data.roomExists(roomId)) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
+    const updated = data.selectProgram(roomId, socket.id, d.program);
+    io.to(roomId).emit('selectedProgramsUpdate', updated);
   });
 
-  socket.on('submitAnswer', function(d) {
-    data.submitAnswer(d.pollId, d.answer);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
-  }); 
+  socket.on('startGame', function(payload) {
+    const roomId = getRoomId(data, payload);
+    if (!data.startGame(roomId)) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
+    io.to(roomId).emit('startGame');
+  });
+
+  socket.on('disconnect', function() {
+    const affectedRooms = data.releasePlayerPrograms(socket.id);
+    for (const roomId of affectedRooms) {
+      io.to(roomId).emit('selectedProgramsUpdate', data.getSelectedPrograms(roomId));
+    }
+  });
 }
 
 export { sockets };
