@@ -416,7 +416,7 @@ p {
 
 .small_btn.STS:hover:not(:disabled) {
   background-color: #000000;
-  color: #fff;
+  color: #8a52f8;
 }
 
 .small_btn.F:hover:not(:disabled) {
