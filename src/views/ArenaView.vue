@@ -10,6 +10,7 @@ export default {
     return {
         selectedSubject: null,
         selectedFeeling: null,
+        selectedProgram: "",
         roomId: "",
         uiLabels: {},
         lang: localStorage.getItem("lang") || "en",
@@ -29,6 +30,7 @@ export default {
   },
   created: function () {
     this.roomId = String(this.$route.params.id || '').trim().toUpperCase();
+    this.selectedProgram = String(this.$route.query.program || '').trim();
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
   },
@@ -103,6 +105,7 @@ export default {
 
             <div class="box code-box">
                 <p>KOD: {{ roomId }}</p>
+                <p class="selected-program">{{ uiLabels.chosenprogram || 'Valt program' }}: {{ selectedProgram || '-' }}</p>
             </div>
             <div class="box turordning">
                 <h4>Vems tur är det:</h4>

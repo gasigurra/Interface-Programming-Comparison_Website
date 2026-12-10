@@ -98,7 +98,11 @@ export default {
     };
     this.handleStartGame = () => {
       this.goingToArena = true;
-      this.$router.push({ name: 'ArenaView', params: { id: this.roomId } });
+      this.$router.push({
+        name: 'ArenaView',
+        params: { id: this.roomId },
+        query: this.selectedProgram ? { program: this.selectedProgram } : {}
+      });
     };
     this.handleRoomError = (error) => {
       this.errorMessage = error?.message || 'Kunde inte ansluta till rummet.';
