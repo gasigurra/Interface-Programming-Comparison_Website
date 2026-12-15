@@ -57,7 +57,6 @@ export default {
         left: 50 + Math.cos(angle) * radius + "%",
         top: 50 + Math.sin(angle) * radius + "%"
         }
-    }
     },
     switchLanguage: function () {
       if (this.lang === "en") {
@@ -71,6 +70,7 @@ export default {
     toggleNav: function () {
         this.hideNav = !this.hideNav;
     }
+  }
 }
 </script>
 
@@ -82,7 +82,7 @@ export default {
         <h1> ARENAN </h1>
         </header>
     <ResponsiveNav v-bind:hideNav="hideNav">
-        <button v-on:click="switchLanguage">
+        <button type = "button" class = "language_btn" v-on:click="switchLanguage">
             {{ uiLabels.changeLanguage }}
         </button>
     </ResponsiveNav>
@@ -156,7 +156,7 @@ export default {
     cursor: pointer;
 }
 
-.languagechange::before {content: ""; }
+.languagechange::before {content: "☰"; }
 . close::before{content: "x"}
 
 .banderoll {

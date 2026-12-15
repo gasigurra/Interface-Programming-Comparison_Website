@@ -1,15 +1,171 @@
 :root {
-  --foreground-color: red;
-  --background-color: #C70039;
-  --theme-bg-color: #900C3F;
-  --theme-fg-color: #f2f2f2;
-  --button-color: #C70039;
-  --button-hover-color: #871f08;
-  --button-selected-color: #FF5733;
-  
+  --theme-bg-start: #DE7C5A;
+  --theme-bg-mid: #B10F2E;
+  --theme-bg-end: #280000;
+  --theme-bg-gradient: linear-gradient( 180deg,   var(--theme-bg-start) 0%, var(--theme-bg-mid) 50%, var(--theme-bg-end) 90%);
+
+  /* 
+  --header-bg-start: #DE7C5A;
+  --header-bg-end: #B10F2E;
+  --header-bg-gradient: linear-gradient( 0deg,   var(--header-bg-start) 0%, var(--header-bg-end) 100%);
+   */
+
+  --accent-color: #280000;
+  --text-light: #FDFFFF;
+  --text-muted-light: #e8d8d8;
+  --text-shadow-default: 0 2px 8px #280000;
+
+  --surface-bg: rgba(255, 255, 255, 0.08);
+  --surface-border: rgba(255, 255, 255, 0.2);
+  --surface-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  --cta-gradient: linear-gradient(180deg, #DE7C5A 0%, #B10F2E 100%);
+  --cta-shadow:  0 8px 18px #280000;
+
+  --secondary-bg: rgba(255, 255, 255, 0.06);
+  --secondary-border: rgba(235, 145, 145, 0.45);
+
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --hover-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
+  --hover-filter: brightness(1.12);
+
+  --prog-E: #e21c79;
+  --prog-ES: #1c9e9c;
+  --prog-I: #f98001;
+  --prog-IT: #71002e;
+  --prog-K: #004204;
+  --prog-W: #4986bb;
+  --prog-STS: #000000;
+  --prog-F: #f9b233;
+  --prog-Q: #7c468f;
+  --prog-TM: #8fcf1d;
 }
+
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--theme-bg-color);
+  background: var(--theme-bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-light);
+}
+
+header {
+  background: var(--header-bg-gradient);
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2em auto;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  text-shadow: var(--text-shadow-default);
+}
+
+h1 {
+  font-size: 4rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin: 0.25rem 0 1rem;
+  text-shadow: var(--text-shadow-default);
+}
+
+/* Shared card surface */
+.panel {
+  width: 80%;
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--surface-shadow);
+  box-sizing: border-box;
+}
+
+/* Shared buttons */
+.btn-primary,
+.btn-secondary,
+.language_btn {
+  font-weight: bold;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  background: var(--cta-gradient);
+  border: 2px solid var(--cta-border);
+  box-shadow: var(--cta-shadow);
+}
+
+.btn-secondary {
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: var(--text-muted-light);
+  background-color: var(--secondary-bg);
+  border: 2px solid var(--secondary-border);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.language_btn:hover:not(:disabled) {
+  box-shadow: var(--hover-shadow);
+  filter: var(--hover-filter);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  background: #555;
+  color: #aaa;
+  border-color: #777;
+  box-shadow: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.language_btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  background: var(--cta-gradient);
+  border: 2px solid var(--cta-border);
+  box-shadow: var(--cta-shadow);
+
+}
+
+/* Shared alert / error message */
+.error-message {
+  margin-top: 24px;
+  text-align: center;
+  color: #ff8a80;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-shadow: var(--text-shadow-default);
 }

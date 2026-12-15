@@ -1,14 +1,14 @@
 {
-	"sales-pitch": "Fight for your program",
-	"subHeading1": "Create a new game:",
-	"subHeading2": "Join an existing game:",
+	"fightforyourprogram": "Fight for your program",
+	"createanewgame": "Create a new game",
+	"joingame": "Join an existing game:",
 	"placeholderGameID": "Enter Game ID",
 	"invite": "Invite players with this link:",
 	"createRoom": "Create room",
 	"joinRoom": "Join room",
 	"question": "Question",
 	"randomCourseQuestion": "Generate random course question",
-	"changeLanguage": "Byt till svenska",
+	"changeLanguage": "Change language",
 	"about": "About",
 	"participateInPoll": "Participate in poll",
 	"chooseattack": "Choose attack",
@@ -16,5 +16,7 @@
 	"chooseprogram": "Choose program",
 	"chosenprogram": "Chosen program",
 	"gotoarena": "Go to arena",
-	"gotolobby": "Go to lobby"
+	"gotolobby": "Go to lobby",
+	"notchosen": "No program chosen",
+	"welcometothearena": "Welcome to the arena"
 }
