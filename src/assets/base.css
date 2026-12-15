@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+
 :root {
   --theme-bg-start: #DE7C5A;
   --theme-bg-mid: #B10F2E;
@@ -40,6 +42,13 @@
   --prog-F: #f9b233;
   --prog-Q: #7c468f;
   --prog-X: #8fcf1d;
+}
+
+#app {
+  font-family: "Pixelify Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
 }
 
 body {
