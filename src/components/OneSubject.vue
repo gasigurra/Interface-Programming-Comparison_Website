@@ -1,9 +1,6 @@
 <script>
-    const theSubject = [
-        {name: "Matte"}, 
-        {name: "Fysik"},
-        {name: "Kemi"},
-        {name: "Programmering"}]
+
+import subjectsData from '../../server/data/the_subjects.json';
 
     export default {
   name: 'OneSubject',
@@ -12,14 +9,17 @@
   },
   data: function () {
   return {
-    subjects: theSubject,
+    subjects: Object.keys(subjectsData),
+    subjectsByCategory: subjectsData,
     selectedSubject: null,
-    }
+    };
   },
   methods: {
     chooseSubject: function (subject) {
-    this.selectedSubject = subject.name;
-    this.$emit('choose', subject);
+      this.selectedSubject = subject;
+      this.$emit('choose', {
+        name: subject,
+      });
     }
   }
 };
@@ -30,12 +30,12 @@
     <div class="buttonSubjects">
       <button
         v-for="subject in subjects"
-        :key="subject.name"
+        :key="subject"
         type="button" 
-        :class="{ active: selectedSubject === subject.name }"
+        :class="{ active: selectedSubject === subject }"
         @click="chooseSubject(subject)"
         >
-        {{ subject.name }}
+        {{ subject }}
         </button>
     </div>
 </template>
