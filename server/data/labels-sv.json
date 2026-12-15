@@ -1,7 +1,7 @@
 {
-	"sales-pitch": "Fighta för ditt program",
-	"subHeading1": "Skapa ett nytt spel:",
-	"subHeading2": "Gå med i ett befintligt spel:",
+	"fightforyourprogram": "Fighta för ditt program",
+	"createanewgame": "Skapa ett nytt spel",
+	"joingame": "Gå med i ett befintligt spel:",
 	"placeholderGameID": "Ange spel-ID",
 	"invite": "Bjud in spelare med den här länken:",
 	"createRoom": "Skapa rum",
@@ -16,5 +16,7 @@
 	"chooseprogram": "Välj program",
 	"chosenprogram": "Valt program",
 	"gotoarena": "Gå till arenan",
-	"gotolobby": "Gå till lobbyn"
+	"gotolobby": "Gå till lobbyn",
+	"notchosen": "Inget valt program",
+	"welcometothearena": "Välkommen till arenan"
 }

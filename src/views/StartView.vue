@@ -1,41 +1,39 @@
-  <!-- VILMA väljer denna fil, ingen annan rör-->
 
 <template>
-  <header>
+
     <div v-bind:class="['hamburger', {'close': !hideNav}]" 
          v-on:click="toggleNav">
     </div>
     <div class="logo">
-      Arena Program Game
-      <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fpreviews%2F007%2F934%2F066%2Fnon_2x%2Ftwo-swords-clashing-cartoon-icon-free-vector.jpg&f=1&nofb=1&ipt=b1c967f4f6a6249a1c83668c6a13300b17ecde002f324bfa161197c31ca1c188&ipo=images">
+      <h1>{{ uiLabels.welcometothearena }}</h1>
     </div>
-  </header>
+  
   <ResponsiveNav v-bind:hideNav="hideNav">
-    <button v-on:click="switchLanguage">
+    <button type = "button" class = "language_btn" v-on:click="switchLanguage">
       {{ uiLabels.changeLanguage }}
     </button>
   </ResponsiveNav>
-  <h1>{{ uiLabels["sales-pitch"] }}</h1>
+  <h2>{{ uiLabels.fightforyourprogram }}</h2>
+  
   <div class=section>
     <div class=sections>
-    <h2>{{ uiLabels.subHeading1 }}</h2>
     <section>
-      <button class="create-game" v-on:click="createGame">
+      <button class="create-game btn-primary" v-on:click="createGame">
+        {{ uiLabels.createanewgame }}
       </button>
     </section>
     </div>
     <div class=sections>
-    <h2>{{ uiLabels.subHeading2 }}</h2>
     <form v-on:submit.prevent="joinGame">
       <label>
         <input type="text" v-model="gameId" v-bind:placeholder="uiLabels.placeholderGameID">
       </label>
-      <button type="submit">Join</button>
+      <button class="btn-primary" type="submit">{{ uiLabels.joingame }}</button>
     </form>
     </div>
   </div>
 
-  <p role="alert">{{ errorMessage }}</p>
+  <p role="alert" class="error-message">{{ errorMessage }}</p>
 </template>
 
 <script>
@@ -109,62 +107,35 @@ export default {
   }
 };
 </script>
+
 <style scoped>
-  .section {
-    display: flex;
-    justify-content: center;
-    gap: 100px;
-  }
+.section {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
 
-  .sections {
-    margin: 35px;
-  }
+.logo {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 2.5rem;
+  padding-top: 0.2em;
+}
 
-  header {
-    background-color: #900C3F;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 2em auto;
-  }
-  .logo {
-    text-transform: uppercase;
-    letter-spacing: 0.25em;
-    font-size: 2.5rem;
-    color: white;
-    padding-top:0.2em;
-  }
-  .logo img {
-    height:2.5rem;
-    vertical-align: bottom;
-    margin-right: 0.5rem; 
-  }
-  .hamburger {
-    color:white;
-    width:1em;
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    padding:0.5rem;
-    top:0;
-    left:0;
-    height: 2rem;
-    cursor: pointer;
-    font-size: 1.5rem;
-  }
-  
-  .create-game {
-    width: 200px;
-    height: 50px;
-    background-color: var(--button-color);
-  }
+.hamburger {
+  color: white;
+  width: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  padding: 0.5rem;
+  height: 2rem;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
 
-  button:hover {
-   background-color: var(--button-hover-color);
-   cursor: pointer;
-  }
-  
-
-@media screen and (max-width:50em) {
+@media screen and (max-width: 50em) {
   .logo {
     font-size: 5vw;
     display: flex;
@@ -178,7 +149,7 @@ export default {
     content: "✕";
   }
   .hide {
-    left:-12em;
+    left: -12em;
   }
 }
 </style>
