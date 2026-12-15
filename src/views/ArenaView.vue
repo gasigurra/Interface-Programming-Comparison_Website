@@ -24,7 +24,7 @@ export default {
           { id: "STS", distance: 80 },
           { id: "F",   distance: 80 },
           { id: "Q",   distance: 80 },
-          { id: "TM",  distance: 80 }
+          { id: "X",  distance: 80 }
         ]
     }
   },

@@ -61,7 +61,7 @@ export default {
   },
   data() {
     return {
-      programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'TM'],
+      programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'X'],
       roomId: String(this.$route.params.id || 'TEST').trim().toUpperCase(),
       takenPrograms: {},
       mySocketId: socket.id || null,
@@ -281,9 +281,9 @@ export default {
   color: #fff;
 }
 
-.small_btn.mine.TM,
-.small_btn.TM:hover:not(:disabled) {
-  background-color: var(--prog-TM);
+.small_btn.mine.X,
+.small_btn.X:hover:not(:disabled) {
+  background-color: var(--prog-X);
   color: #111;
 }
 </style>
