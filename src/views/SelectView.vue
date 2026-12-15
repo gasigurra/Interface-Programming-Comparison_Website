@@ -8,7 +8,7 @@
     <div>
       <p>Rumskod: {{ roomId }}</p>
       <h1>{{ uiLabels.chooseprogram }}</h1>
-      <p v-if="!errorMessage">{{ uiLabels.chosenprogram }}: {{ selectedProgram || uiLabels.notchosen }}</p>
+      
     </div>
   
 
@@ -47,17 +47,20 @@
     </section>
     
   </main>
+  <PixelAsh />
 </template>
 
 
 <script>
 import { socket } from '@/socket';
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
+import PixelAsh from '../components/PixelAsh.vue';
 
 export default {
   name: 'SelectView',
   components: {
-    ResponsiveNav
+    ResponsiveNav,
+    PixelAsh
   },
   data() {
     return {
