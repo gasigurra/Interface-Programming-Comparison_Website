@@ -15,6 +15,8 @@ export default {
         uiLabels: {},
         lang: localStorage.getItem("lang") || "en",
         errorMessage: "",
+        history: [],
+
         programs: [
           { id: "E",   distance: 80 },
           { id: "ES",  distance: 80 },
@@ -66,6 +68,16 @@ export default {
     socket.off("connect", this.handleConnect);
     socket.off("roomError", this.handleError);
     socket.off("attackError", this.handleError);
+    socket.on( "uiLabels", labels => this.uiLabels = labels );
+    socket.emit( "getUILabels", this.lang );
+
+    if (this.roomId) {
+        socket.emit("joinRoom", this.roomId);
+    }
+
+    socket.on("moveLogged", (move) => {
+        this.history.unshift(move);
+    });
   },
   methods:{
     selectFeeling: function (feeling) {
@@ -93,8 +105,29 @@ export default {
         left: 50 + Math.cos(angle) * radius + "%",
         top: 50 + Math.sin(angle) * radius + "%"
         }
+    },
+    logMove: function () {
+        if (!this.selectedFeeling || !this.selectedSubject) {
+            return;
+        }
+    const move = {
+        id: Date.now(),
+        program: this.selectedProgram,
+        feeling: this.selectedFeeling,
+        subject: this.selectedSubject
+    };
+
+    socket.emit("submitMove", {
+        roomId: this.roomId,
+        move: move
+    });
+
+    this.history.unshift(move);
+
+    this.selectedFeeling = null;
+    this. selectedSubject = null;
     }
-    }
+  }
 }
 </script>
 
@@ -168,6 +201,12 @@ export default {
             </div>
             <div class ="box historik">
                 <p>Historik</p>
+                <ul class="history-list">
+                    <li v-for="move in history" :key="move.id" class="history-item">
+                        <strong>{{ move.program }}</strong> {{ move.feeling.toLowerCase() }} <em>{{ move.subject }}</em>
+                    </li>
+                </ul>
+            
             </div>
         </div>
 
@@ -285,7 +324,20 @@ button {
 }
 
 .historik {
-    height: 150;
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 05rem;
+}
+
+.history-item {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border-left: 4px solid var(--button-color);
 }
 
 .arena-box {
