@@ -13,7 +13,8 @@ function Data() {
     lang: 'en',
     status: 'select',
     selectedPrograms: {},
-    programs: createInitialArenaPrograms()
+    programs: createInitialArenaPrograms(),
+    history: []
   };
 }
 
@@ -51,7 +52,8 @@ Data.prototype.createRoom = function(roomId, lang = 'en') {
       lang,
       status: 'select',
       selectedPrograms: {},
-      programs: createInitialArenaPrograms()
+      programs: createInitialArenaPrograms(),
+      history: []
     };
     console.log('room created', id, this.rooms[id]);
   }
@@ -138,11 +140,12 @@ Data.prototype.getArenaState = function(roomId) {
     return null;
   }
   return {
-    programs: room.programs
+    programs: room.programs,
+    history: room.history
   };
 };
 
-Data.prototype.applyAttack = function(roomId, subjectStats, { feeling, subject }) {
+Data.prototype.applyAttack = function(roomId, subjectStats, { feeling, subject, program, socketId }) {
   const room = this.getRoom(roomId);
   if (!room) {
     return null;
@@ -155,8 +158,29 @@ Data.prototype.applyAttack = function(roomId, subjectStats, { feeling, subject }
 
   room.programs = result.programs;
 
+  let attackerProgram = '';
+  if (socketId) {
+    for (const [prog, ownerSocketId] of Object.entries(room.selectedPrograms || {})) {
+      if (ownerSocketId === socketId) {
+        attackerProgram = prog;
+        break;
+      }
+    }
+  }
+  if (!attackerProgram && typeof program === 'string') {
+    attackerProgram = program.trim();
+  }
+
+  room.history.unshift({
+    id: `${Date.now()}-${room.history.length}`,
+    program: attackerProgram,
+    feeling,
+    subject
+  });
+
   return {
     programs: room.programs,
+    history: room.history,
     lastMove: result.move
   };
 };

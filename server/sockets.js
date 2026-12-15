@@ -121,7 +121,9 @@ function sockets(io, socket, data, staticData) {
 
     const updated = data.applyAttack(roomId, staticData.getSubjectStats(), {
       feeling: payload.feeling,
-      subject: payload.subject
+      subject: payload.subject,
+      program: payload.program,
+      socketId: socket.id
     });
 
     if (!updated) {
