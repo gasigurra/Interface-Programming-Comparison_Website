@@ -3,7 +3,8 @@
     "name": {
       "nickname": "E",
       "sv": "Civilingenjörsprogrammet i elektroteknik",
-      "en": "Master's Programme in Electrical Engineering"
+      "en": "Master's Programme in Electrical Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-elektroteknik"
     },
     "courses": [
       {
@@ -342,7 +343,8 @@
     "name": {
       "nickname": "ES",
       "sv": "Civilingenjörsprogrammet i energisystem",
-      "en": "Master's Programme in Energy Systems Engineering"
+      "en": "Master's Programme in Energy Systems Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-energisystem"
     },
     "courses": [
       {
@@ -770,7 +772,8 @@
     "name": {
       "nickname": "I",
       "sv": "Civilingenjörsprogrammet i industriell ekonomi",
-      "en": "Master's Programme in Industrial Engineering and Management"
+      "en": "Master's Programme in Industrial Engineering and Management",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-industriell-ekonomi"
     },
     "courses": [
       {
@@ -1105,7 +1108,8 @@
     "name": {
       "nickname": "IT",
       "sv": "Civilingenjörsprogrammet i informationsteknologi",
-      "en": "Master's Programme in Computer and Information Engineering"
+      "en": "Master's Programme in Computer and Information Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-informationsteknologi"
     },
     "courses": [
       {
@@ -1364,7 +1368,8 @@
     "name": {
       "nickname": "K",
       "sv": "Civilingenjörsprogrammet i kemiteknik",
-      "en": "Master's Programme in Chemical Engineering"
+      "en": "Master's Programme in Chemical Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-kemiteknik"
     },
     "courses": [
       {
@@ -1765,7 +1770,8 @@
     "name": {
       "nickname": "X",
       "sv": "Civilingenjörsprogrammet i molekylär bioteknik",
-      "en": "Master's Programme in Molecular Biotechnology Engineering"
+      "en": "Master's Programme in Molecular Biotechnology Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-molekylar-bioteknik"
     },
     "courses": [
       {
@@ -2120,7 +2126,8 @@
     "name": {
       "nickname": "W",
       "sv": "Civilingenjörsprogrammet i miljö- och vattenteknik",
-      "en": "Master's Programme in Environmental and Water Engineering"
+      "en": "Master's Programme in Environmental and Water Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-miljo-och-vattenteknik"
     },
     "courses": [
       {
@@ -2493,7 +2500,8 @@
     "name": {
       "nickname": "STS",
       "sv": "Civilingenjörsprogrammet i system i teknik och samhälle",
-      "en": "Master's Programme in Sociotechnical Systems Engineering"
+      "en": "Master's Programme in Sociotechnical Systems Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-system-i-teknik-och-samhalle"
     },
     "courses": [
       {
@@ -2891,7 +2899,8 @@
     "name": {
       "nickname": "F",
       "sv": "Civilingenjörsprogrammet i teknisk fysik",
-      "en": "Master's Programme in Engineering Physics"
+      "en": "Master's Programme in Engineering Physics",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-teknisk-fysik"
     },
     "courses": [
       {
@@ -3307,7 +3316,8 @@
     "name": {
       "nickname": "Q",
       "sv": "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap",
-      "en": "Master's Programme in Materials Engineering"
+      "en": "Master's Programme in Materials Engineering",
+      "programhemsida": "https://www.uu.se/utbildning/program/civilingenjorsprogrammet-teknisk-fysik-med-materialvetenskap"
     },
     "courses": [
       {
