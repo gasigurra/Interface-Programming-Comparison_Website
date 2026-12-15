@@ -1,11 +1,12 @@
 <script>
-/* Klara och Lova */
 import OneSubject from '@/components/OneSubject.vue';
 import { socket } from '@/socket';
+import ResponsiveNav from '@/components/ResponsiveNav.vue';
 
 export default {
   name: 'ArenaView',
-  components: { OneSubject },
+  components: { OneSubject, ResponsiveNav },
+  
   data: function () {
     return {
         selectedSubject: null,
@@ -31,9 +32,15 @@ export default {
   created: function () {
     this.roomId = String(this.$route.params.id || '').trim().toUpperCase();
     this.selectedProgram = String(this.$route.query.program || '').trim();
+    this.handleUILabels = (labels) => {
+        this.uiLabels = labels;
+    };
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
   },
+    beforeUnmount: function () {
+        socket.off("uiLabels", this.handleUILabels);
+    },
   methods:{
     selectFeeling: function (feeling) {
     this.selectedFeeling = feeling;
@@ -51,15 +58,34 @@ export default {
         top: 50 + Math.sin(angle) * radius + "%"
         }
     }
+    },
+    switchLanguage: function () {
+      if (this.lang === "en") {
+        this.lang = "sv";
+      } else {
+        this.lang = "en";
+      }
+        localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
+    },
+    toggleNav: function () {
+        this.hideNav = !this.hideNav;
     }
 }
 </script>
 
 <template>
     <header class="banderoll">
+    <div v-bind:class="['languagechange', {'close': !hideNav}]" 
+         v-on:click="toggleNav">
+    </div>
         <h1> ARENAN </h1>
         </header>
-
+    <ResponsiveNav v-bind:hideNav="hideNav">
+        <button v-on:click="switchLanguage">
+            {{ uiLabels.changeLanguage }}
+        </button>
+    </ResponsiveNav>
     <div class="page-layout">
 
         <div class= "vänster-kolumn">
@@ -120,6 +146,19 @@ export default {
 
 
 <style>
+
+.languagechange {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+.languagechange::before {content: ""; }
+. close::before{content: "x"}
+
 .banderoll {
     position: relative;
     width: 100%;
