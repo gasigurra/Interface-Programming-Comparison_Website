@@ -38,16 +38,19 @@
   </div>
 
   <p role="alert" class="error-message">{{ errorMessage }}</p>
+  <PixelFire />
 </template>
 
 <script>
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
+import PixelFire from '@/components/PixelFire.vue';
 import { socket } from '@/socket';
 
 export default {
   name: 'StartView',
   components: {
-    ResponsiveNav
+    ResponsiveNav,
+    PixelFire
   },
   data: function () {
     return {
