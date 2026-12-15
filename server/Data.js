@@ -1,4 +1,8 @@
 'use strict';
+import {
+  applySubjectAttack,
+  createInitialArenaPrograms
+} from './ProgramMovement.js';
 
 // Store mutable room state in memory.
 function Data() {
@@ -8,7 +12,8 @@ function Data() {
   this.rooms['TEST'] = {
     lang: 'en',
     status: 'select',
-    selectedPrograms: {}
+    selectedPrograms: {},
+    programs: createInitialArenaPrograms()
   };
 }
 
@@ -45,7 +50,8 @@ Data.prototype.createRoom = function(roomId, lang = 'en') {
     this.rooms[id] = {
       lang,
       status: 'select',
-      selectedPrograms: {}
+      selectedPrograms: {},
+      programs: createInitialArenaPrograms()
     };
     console.log('room created', id, this.rooms[id]);
   }
@@ -124,6 +130,35 @@ Data.prototype.releasePlayerPrograms = function(socketId) {
   }
 
   return affectedRooms;
+};
+
+Data.prototype.getArenaState = function(roomId) {
+  const room = this.getRoom(roomId);
+  if (!room) {
+    return null;
+  }
+  return {
+    programs: room.programs
+  };
+};
+
+Data.prototype.applyAttack = function(roomId, subjectStats, { feeling, subject }) {
+  const room = this.getRoom(roomId);
+  if (!room) {
+    return null;
+  }
+
+  const result = applySubjectAttack(room.programs, subjectStats, subject, feeling);
+  if (!result) {
+    return null;
+  }
+
+  room.programs = result.programs;
+
+  return {
+    programs: room.programs,
+    lastMove: result.move
+  };
 };
 
 export { Data };

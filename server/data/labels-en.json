@@ -18,5 +18,6 @@
 	"gotoarena": "Go to arena",
 	"gotolobby": "Go to lobby",
 	"notchosen": "No program chosen",
-	"welcometothearena": "Welcome to the arena"
+	"welcometothearena": "Welcome to the arena",
+	"confirmAttack": "Send attack"
 }

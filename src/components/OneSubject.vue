@@ -5,14 +5,23 @@ import subjectsData from '../../server/data/the_subjects.json';
     export default {
   name: 'OneSubject',
   props: {
-    lang: String
+    lang: String,
+    selected: {
+      type: String,
+      default: null
+    }
   },
   data: function () {
   return {
     subjects: Object.keys(subjectsData),
     subjectsByCategory: subjectsData,
-    selectedSubject: null,
+    selectedSubject: this.selected,
     };
+  },
+  watch: {
+    selected: function (value) {
+      this.selectedSubject = value;
+    }
   },
   methods: {
     chooseSubject: function (subject) {

@@ -14,6 +14,7 @@ export default {
         roomId: "",
         uiLabels: {},
         lang: localStorage.getItem("lang") || "en",
+        errorMessage: "",
         programs: [
           { id: "E",   distance: 80 },
           { id: "ES",  distance: 80 },
@@ -24,24 +25,66 @@ export default {
           { id: "STS", distance: 80 },
           { id: "F",   distance: 80 },
           { id: "Q",   distance: 80 },
-          { id: "TM",  distance: 80 }
+          { id: "X",  distance: 80 }
         ]
     }
   },
   created: function () {
-    this.roomId = String(this.$route.params.id || '').trim().toUpperCase();
+    this.roomId = String(this.$route.params.id || 'TEST').trim().toUpperCase();
     this.selectedProgram = String(this.$route.query.program || '').trim();
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.emit( "getUILabels", this.lang );
+
+    this.handleUiLabels = labels => {
+      this.uiLabels = labels;
+    };
+    this.handleArenaStateUpdate = state => {
+      if (Array.isArray(state?.programs)) {
+        this.programs = state.programs;
+      }
+      this.errorMessage = "";
+    };
+    this.handleConnect = () => {
+      socket.emit("joinArena", { roomId: this.roomId });
+    };
+    this.handleError = error => {
+      this.errorMessage = error?.message || "";
+    };
+
+    socket.on("uiLabels", this.handleUiLabels);
+    socket.on("arenaStateUpdate", this.handleArenaStateUpdate);
+    socket.on("connect", this.handleConnect);
+    socket.on("roomError", this.handleError);
+    socket.on("attackError", this.handleError);
+
+    if (socket.connected) {
+      socket.emit("joinArena", { roomId: this.roomId });
+    }
+    socket.emit("getUILabels", this.lang);
+  },
+  beforeUnmount: function () {
+    socket.off("uiLabels", this.handleUiLabels);
+    socket.off("arenaStateUpdate", this.handleArenaStateUpdate);
+    socket.off("connect", this.handleConnect);
+    socket.off("roomError", this.handleError);
+    socket.off("attackError", this.handleError);
   },
   methods:{
     selectFeeling: function (feeling) {
-    this.selectedFeeling = feeling;
-    console.log("Vald känsla:", feeling);
+      this.selectedFeeling = feeling;
     },
     selectSubject: function (subject) {
-        console.log("Valt ämne", subject);
-        this.selectedSubject = subject.name ?? subject;
+      this.selectedSubject = subject.name ?? subject;
+    },
+    submitAttack: function () {
+      if (!this.selectedFeeling || !this.selectedSubject) {
+        return;
+      }
+      socket.emit("submitAttack", {
+        roomId: this.roomId,
+        feeling: this.selectedFeeling,
+        subject: this.selectedSubject
+      });
+      this.selectedFeeling = null;
+      this.selectedSubject = null;
     },
     boxPosition: function (index) {
       const angle = (index / this.programs.length) * 2 * Math.PI - Math.PI / 2;
@@ -81,8 +124,21 @@ export default {
                     <p>{{ uiLabels.choosesubject }}</p>
                     <OneSubject 
                     v-bind:lang="lang"
+                    v-bind:selected="selectedSubject"
                     v-on:choose="selectSubject"
                     />
+                </div>
+
+                <div class="attack-action">
+                    <button
+                    type="button"
+                    class="small_btn attack_btn"
+                    :disabled="!selectedFeeling || !selectedSubject"
+                    @click="submitAttack"
+                    >
+                    {{ uiLabels.confirmAttack || 'Skicka attack' }}
+                    </button>
+                    <p v-if="errorMessage" class="attack-error" role="alert">{{ errorMessage }}</p>
                 </div>
             
             </div>
@@ -202,6 +258,16 @@ button {
 .small_btn:hover {
     background-color: var(--button-hover-color);
     color: white;
+}
+
+.small_btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.attack-error {
+    color: #b91c1c;
+    margin-top: 0.25rem;
 }
 
 .spelplanen {

@@ -1,5 +1,6 @@
 'use strict';
 import {readFileSync} from "fs";
+import {buildSubjectStats} from "./ProgramMovement.js";
 
 const loadJSON = fileName =>
   JSON.parse(readFileSync(new URL(`./data/${fileName}`, import.meta.url), "utf8"));
@@ -7,6 +8,8 @@ const loadJSON = fileName =>
 function StaticData() {
   this.studyData = {
     courses: loadJSON("all_courses.json"),
+    allPrograms: loadJSON("all_programs.json"),
+    subjects: loadJSON("the_subjects.json"),
     programNames: {
       en: loadJSON("program_names_en.json"),
       sv: loadJSON("program_names_sv.json")
@@ -17,7 +20,16 @@ function StaticData() {
     },
     classificationsProfiles_en: loadJSON("classifications-profiles_en.json")
   };
+
+  this.subjectStats = buildSubjectStats(
+    this.studyData.allPrograms,
+    this.studyData.subjects
+  );
 }
+
+StaticData.prototype.getSubjectStats = function () {
+  return this.subjectStats;
+};
 
 StaticData.prototype.getUILabels = function (lang) {
   if (!["en", "sv"].some(el => el === lang))
