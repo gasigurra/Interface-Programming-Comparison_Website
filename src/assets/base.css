@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap");
 
 :root {
   --theme-bg-start: #ff6d2a;
@@ -28,7 +28,7 @@
   --secondary-border: rgba(235, 145, 145, 0.45);
 
   --radius-card: 14px;
-  --radius-btn: 10px;
+  --radius-btn: 5px;
   --hover-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
   --hover-filter: brightness(1.12);
 
@@ -45,7 +45,7 @@
 }
 
 #app {
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: "VT323", monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
@@ -117,7 +117,7 @@ p {
   border-radius: var(--radius-btn);
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: "VT323", monospace;
 }
 
 .btn-primary {
@@ -127,7 +127,10 @@ p {
   color: var(--text-light);
   background: var(--cta-gradient);
   border: 2px solid var(--cta-border);
-  box-shadow: var(--cta-shadow);
+
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
 }
 
 .btn-secondary {
@@ -142,8 +145,10 @@ p {
 .btn-primary:hover:not(:disabled),
 .btn-secondary:hover:not(:disabled),
 .language_btn:hover:not(:disabled) {
-  box-shadow: var(--hover-shadow);
-  filter: var(--hover-filter);
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 8px 0 #4a0812;
 }
 
 .btn-primary:disabled,

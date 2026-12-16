@@ -202,13 +202,44 @@ export default {
   font-size: 1.5rem;
   font-weight: bold;
   cursor: pointer;
+  border: none;
   border-radius: var(--radius-btn);
+  font-family: "VT323", monospace;
   transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+  background: #ffddce;
+  color: #280000;
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),   /* bottom inner lip */
+    0 6px 0 #4a0812;                          /* hard 3D drop edge */
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
 }
 
 .small_btn:hover:not(:disabled) {
-  filter: var(--hover-filter);
-  box-shadow: var(--hover-shadow);
+  transform: translateY(+2px);
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 8px 0 #4a0812;
+}
+
+.start_btn {
+  text-transform: uppercase;
+  background-color: #ffddce;
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: "VT323", monospace;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.start_btn:hover:not(:disabled) {
+  transform: translateY(+2px);
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 8px 0 #4a0812;
 }
 
 .small_btn.taken {
@@ -228,65 +259,65 @@ export default {
 
 .small_btn.mine.E,
 .small_btn.E:hover:not(:disabled) {
-  background-color: var(--prog-E);
+  background: var(--prog-E);
   color: #111;
 }
 
 .small_btn.mine.ES,
 .small_btn.ES:hover:not(:disabled) {
-  background-color: var(--prog-ES);
+  background: var(--prog-ES);
   color: #111;
 }
 
 .small_btn.mine.I,
 .small_btn.I:hover:not(:disabled) {
-  background-color: var(--prog-I);
+  background: var(--prog-I);
   color: #111;
 }
 
 .small_btn.mine.IT,
 .small_btn.IT:hover:not(:disabled) {
-  background-color: var(--prog-IT);
+  background: var(--prog-IT);
   color: #fff;
 }
 
 .small_btn.mine.K,
 .small_btn.K:hover:not(:disabled) {
-  background-color: var(--prog-K);
+  background: var(--prog-K);
   color: #fff;
 }
 
 .small_btn.mine.W,
 .small_btn.W:hover:not(:disabled) {
-  background-color: var(--prog-W);
+  background: var(--prog-W);
   color: #111;
 }
 
 .small_btn.mine.STS {
-  background-color: var(--prog-STS);
-  color: #fff;
+  background: var(--prog-STS);
+  color: #8a52f8;
 }
 
 .small_btn.STS:hover:not(:disabled) {
-  background-color: var(--prog-STS);
+  background: var(--prog-STS);
   color: #8a52f8;
 }
 
 .small_btn.mine.F,
 .small_btn.F:hover:not(:disabled) {
-  background-color: var(--prog-F);
+  background: var(--prog-F);
   color: #111;
 }
 
 .small_btn.mine.Q,
 .small_btn.Q:hover:not(:disabled) {
-  background-color: var(--prog-Q);
+  background: var(--prog-Q);
   color: #fff;
 }
 
 .small_btn.mine.X,
 .small_btn.X:hover:not(:disabled) {
-  background-color: var(--prog-X);
+  background: var(--prog-X);
   color: #111;
 }
 </style>

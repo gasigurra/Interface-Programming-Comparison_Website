@@ -24,7 +24,7 @@
 
   <p role="alert" class="error-message">{{ errorMessage }}</p>
   <PixelAsh />
-  <PixelFire />
+  
 </template>
 
 <script>
@@ -112,14 +112,13 @@ export default {
 }
 
 h1 {
-  margin-bottom: 0rem;
+  margin-bottom: 1rem;
 }
 
 h2 {
   margin-top: 0;
-  margin-bottom: 8rem;
+  margin-bottom: 4rem;
 }
-
 
 .hamburger {
   color: white;
@@ -133,39 +132,59 @@ h2 {
   font-size: 1.5rem;
 }
 
+.btn-primary,
 .game-id-input {
+  box-sizing: border-box;
+  width: 260px;
+  min-height: 110px;
+  padding: 14px 24px;
+  font-size: 1.15rem;
   font-weight: bold;
   border-radius: var(--radius-btn);
+  font-family: "VT323", monospace;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary {
+  cursor: pointer;
+  border: none;
+  background: #ffddce;
+  color: #280000;
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 8px 0 #4a0812;
+}
+
+.game-id-input {
   cursor: text;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
-  padding: 14px 32px;
-  font-size: 1.15rem;
   text-transform: uppercase;
-  color: var(--text-light);
-  background: var(--surface-bg);
+  text-align: center;
+  color: #280000;
+  background: #ffddce;
   border: 1px solid var(--surface-border);
   box-shadow: var(--cta-shadow);
-  font-family: "Pixelify Sans", sans-serif;
-  text-align: center;
 }
 
 .game-id-input::placeholder {
-  color: var(--text-muted-light);
+  color: #280000;
 }
 
 @media screen and (max-width: 50em) {
-  .logo {
-    font-size: 5vw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
   .hamburger::before {
     content: "☰";
   }
+
   .close::before {
     content: "✕";
   }
+
   .hide {
     left: -12em;
   }
