@@ -241,7 +241,6 @@ export default {
 
 .box {
     border: 2px solid #333;
-    borde-radius: 8px;
     padding:1rem;
 }
 
