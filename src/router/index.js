@@ -18,6 +18,11 @@ const router = createRouter({
       path: '/select/:id',
       name: 'SelectView',
       component: () => import('../views/SelectView.vue')
+    },
+    {
+      path: '/results/:id',
+      name: 'ResultsView',
+      component: () => import('../views/ResultsView.vue')
     }
   ]
 })

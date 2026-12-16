@@ -16,6 +16,9 @@ export default {
         lang: localStorage.getItem("lang") || "en",
         errorMessage: "",
         history: [],
+        usedSubjects: [],
+        totalSubjects: 0,
+        hasFinished: false,
 
         programs: [
           { id: "E",   distance: 80 },
@@ -44,7 +47,14 @@ export default {
       }
       if (Array.isArray(state?.history)) {
         this.history = state.history;
+        this.usedSubjects = state.history
+          .map(move => move?.subject)
+          .filter(Boolean);
       }
+      if (Array.isArray(state?.usedSubjects)) {
+        this.usedSubjects = state.usedSubjects;
+      }
+      this.checkGameOver();
       this.errorMessage = "";
     };
     this.handleConnect = () => {
@@ -53,6 +63,7 @@ export default {
     this.handleError = error => {
       this.errorMessage = error?.message || "";
     };
+
 
     socket.on("uiLabels", this.handleUiLabels);
     socket.on("arenaStateUpdate", this.handleArenaStateUpdate);
@@ -77,10 +88,18 @@ export default {
       this.selectedFeeling = feeling;
     },
     selectSubject: function (subject) {
-      this.selectedSubject = subject.name ?? subject;
+      const subjectName = subject?.name ?? subject;
+      if (!subjectName || this.usedSubjects.includes(subjectName)) {
+        return;
+      }
+      this.selectedSubject = subjectName;
     },
     submitAttack: function () {
       if (!this.selectedFeeling || !this.selectedSubject) {
+        return;
+      }
+      if (this.usedSubjects.includes(this.selectedSubject)) {
+        this.errorMessage = "Detta ämne har redan använts.";
         return;
       }
       socket.emit("submitAttack", {
@@ -89,9 +108,42 @@ export default {
         feeling: this.selectedFeeling,
         subject: this.selectedSubject
       });
+      this.usedSubjects.push(this.selectedSubject);
+      this.checkGameOver();
       this.selectedFeeling = null;
       this.selectedSubject = null;
     },
+
+    checkGameOver: function () {
+        if (
+            this.hasFinished ||
+            this.totalSubjects <= 0 ||
+            this.usedSubjects.length < this.totalSubjects
+        ) {
+            return;
+        }
+
+        this.hasFinished = true;
+        socket.emit("gameFinished", { roomId: this.roomId });
+
+        sessionStorage.setItem(
+          `results_${this.roomId}`,
+          JSON.stringify({
+            programs: this.programs,
+            lang: this.lang
+          })
+        );
+
+        if (this.$router) {
+            this.$router.push({
+            name: 'ResultsView',
+            params: { id: this.roomId }
+            }).catch(() => {
+            this.$router.push(`/results/${this.roomId}`);
+            });
+        }
+    },
+        
     boxPosition: function (index) {
       const angle = (index / this.programs.length) * 2 * Math.PI - Math.PI / 2;
       const radius = this.programs[index].distance / 100 * 45;
@@ -131,7 +183,9 @@ export default {
                     <OneSubject 
                     v-bind:lang="lang"
                     v-bind:selected="selectedSubject"
+                    v-bind:used-subjects="usedSubjects"
                     v-on:choose="selectSubject"
+                    v-on:subjects-loaded="totalSubjects = $event"
                     />
                 </div>
 
