@@ -1,4 +1,8 @@
 'use strict';
+import {
+  applySubjectAttack,
+  createInitialArenaPrograms
+} from './ProgramMovement.js';
 
 // Store mutable room state in memory.
 function Data() {
@@ -8,7 +12,9 @@ function Data() {
   this.rooms['TEST'] = {
     lang: 'en',
     status: 'select',
-    selectedPrograms: {}
+    selectedPrograms: {},
+    programs: createInitialArenaPrograms(),
+    history: []
   };
 }
 
@@ -45,7 +51,9 @@ Data.prototype.createRoom = function(roomId, lang = 'en') {
     this.rooms[id] = {
       lang,
       status: 'select',
-      selectedPrograms: {}
+      selectedPrograms: {},
+      programs: createInitialArenaPrograms(),
+      history: []
     };
     console.log('room created', id, this.rooms[id]);
   }
@@ -124,6 +132,57 @@ Data.prototype.releasePlayerPrograms = function(socketId) {
   }
 
   return affectedRooms;
+};
+
+Data.prototype.getArenaState = function(roomId) {
+  const room = this.getRoom(roomId);
+  if (!room) {
+    return null;
+  }
+  return {
+    programs: room.programs,
+    history: room.history
+  };
+};
+
+Data.prototype.applyAttack = function(roomId, subjectStats, { feeling, subject, program, socketId }) {
+  const room = this.getRoom(roomId);
+  if (!room) {
+    return null;
+  }
+
+  const result = applySubjectAttack(room.programs, subjectStats, subject, feeling);
+  if (!result) {
+    return null;
+  }
+
+  room.programs = result.programs;
+
+  let attackerProgram = '';
+  if (socketId) {
+    for (const [prog, ownerSocketId] of Object.entries(room.selectedPrograms || {})) {
+      if (ownerSocketId === socketId) {
+        attackerProgram = prog;
+        break;
+      }
+    }
+  }
+  if (!attackerProgram && typeof program === 'string') {
+    attackerProgram = program.trim();
+  }
+
+  room.history.unshift({
+    id: `${Date.now()}-${room.history.length}`,
+    program: attackerProgram,
+    feeling,
+    subject
+  });
+
+  return {
+    programs: room.programs,
+    history: room.history,
+    lastMove: result.move
+  };
 };
 
 export { Data };

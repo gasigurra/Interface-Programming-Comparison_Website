@@ -23,27 +23,33 @@
       </button>
     </section>
     </div>
+
     <div class=sections>
     <form v-on:submit.prevent="joinGame">
       <label>
-        <input type="text" v-model="gameId" v-bind:placeholder="uiLabels.placeholderGameID">
+        <input 
+          class="game-id-input" 
+          type="text" 
+          v-model="gameId" v-bind:placeholder="uiLabels.placeholderGameID">
       </label>
-      <button class="btn-primary" type="submit">{{ uiLabels.joingame }}</button>
     </form>
     </div>
   </div>
 
   <p role="alert" class="error-message">{{ errorMessage }}</p>
+  <PixelFire />
 </template>
 
 <script>
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
+import PixelFire from '@/components/PixelFire.vue';
 import { socket } from '@/socket';
 
 export default {
   name: 'StartView',
   components: {
-    ResponsiveNav
+    ResponsiveNav,
+    PixelFire
   },
   data: function () {
     return {
@@ -133,6 +139,25 @@ export default {
   height: 2rem;
   cursor: pointer;
   font-size: 1.5rem;
+}
+
+.game-id-input {
+  font-weight: bold;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--cta-shadow);
+  
+}
+
+.game-id-input::placeholder {
+  color: var(--text-muted-light);
 }
 
 @media screen and (max-width: 50em) {

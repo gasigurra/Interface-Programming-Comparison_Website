@@ -15,6 +15,12 @@ export default {
         roomId: "",
         uiLabels: {},
         lang: localStorage.getItem("lang") || "en",
+        errorMessage: "",
+        history: [],
+        usedSubjects: [],
+        totalSubjects: 0,
+        hasFinished: false,
+
         programs: [
           { id: "E",   distance: 80 },
           { id: "ES",  distance: 80 },
@@ -25,31 +31,128 @@ export default {
           { id: "STS", distance: 80 },
           { id: "F",   distance: 80 },
           { id: "Q",   distance: 80 },
-          { id: "TM",  distance: 80 }
+          { id: "X",  distance: 80 }
         ]
     }
   },
   created: function () {
-    this.roomId = String(this.$route.params.id || '').trim().toUpperCase();
+    this.roomId = String(this.$route.params.id || 'TEST').trim().toUpperCase();
     this.selectedProgram = String(this.$route.query.program || '').trim();
     this.handleUILabels = (labels) => {
         this.uiLabels = labels;
     };
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
+
+    this.handleUiLabels = labels => {
+      this.uiLabels = labels;
+    };
+    this.handleArenaStateUpdate = state => {
+      if (Array.isArray(state?.programs)) {
+        this.programs = state.programs;
+      }
+      if (Array.isArray(state?.history)) {
+        this.history = state.history;
+        this.usedSubjects = state.history
+          .map(move => move?.subject)
+          .filter(Boolean);
+      }
+      if (Array.isArray(state?.usedSubjects)) {
+        this.usedSubjects = state.usedSubjects;
+      }
+      this.checkGameOver();
+      this.errorMessage = "";
+    };
+    this.handleConnect = () => {
+      socket.emit("joinArena", { roomId: this.roomId });
+    };
+    this.handleError = error => {
+      this.errorMessage = error?.message || "";
+    };
+
+
+    socket.on("uiLabels", this.handleUiLabels);
+    socket.on("arenaStateUpdate", this.handleArenaStateUpdate);
+    socket.on("connect", this.handleConnect);
+    socket.on("roomError", this.handleError);
+    socket.on("attackError", this.handleError);
+
+    if (socket.connected) {
+      socket.emit("joinArena", { roomId: this.roomId });
+    }
+    socket.emit("getUILabels", this.lang);
+  },
+  beforeUnmount: function () {
+    socket.off("uiLabels", this.handleUiLabels);
+    socket.off("arenaStateUpdate", this.handleArenaStateUpdate);
+    socket.off("connect", this.handleConnect);
+    socket.off("roomError", this.handleError);
+    socket.off("attackError", this.handleError);
   },
     beforeUnmount: function () {
         socket.off("uiLabels", this.handleUILabels);
     },
   methods:{
     selectFeeling: function (feeling) {
-    this.selectedFeeling = feeling;
-    console.log("Vald känsla:", feeling);
+      this.selectedFeeling = feeling;
     },
     selectSubject: function (subject) {
-        console.log("Valt ämne", subject);
-        this.selectedSubject = subject.name ?? subject;
+      const subjectName = subject?.name ?? subject;
+      if (!subjectName || this.usedSubjects.includes(subjectName)) {
+        return;
+      }
+      this.selectedSubject = subjectName;
     },
+    submitAttack: function () {
+      if (!this.selectedFeeling || !this.selectedSubject) {
+        return;
+      }
+      if (this.usedSubjects.includes(this.selectedSubject)) {
+        this.errorMessage = "Detta ämne har redan använts.";
+        return;
+      }
+      socket.emit("submitAttack", {
+        roomId: this.roomId,
+        program: this.selectedProgram,
+        feeling: this.selectedFeeling,
+        subject: this.selectedSubject
+      });
+      this.usedSubjects.push(this.selectedSubject);
+      this.checkGameOver();
+      this.selectedFeeling = null;
+      this.selectedSubject = null;
+    },
+
+    checkGameOver: function () {
+        if (
+            this.hasFinished ||
+            this.totalSubjects <= 0 ||
+            this.usedSubjects.length < this.totalSubjects
+        ) {
+            return;
+        }
+
+        this.hasFinished = true;
+        socket.emit("gameFinished", { roomId: this.roomId });
+
+        sessionStorage.setItem(
+          `results_${this.roomId}`,
+          JSON.stringify({
+            programs: this.programs,
+            lang: this.lang
+          })
+        );
+
+        if (this.$router) {
+            this.$router.push({
+            name: 'ResultsView',
+            params: { id: this.roomId }
+            }).catch(() => {
+            this.$router.push(`/results/${this.roomId}`);
+            });
+        }
+    },
+        
     boxPosition: function (index) {
       const angle = (index / this.programs.length) * 2 * Math.PI - Math.PI / 2;
       const radius = this.programs[index].distance / 100 * 45;
@@ -107,8 +210,23 @@ export default {
                     <p>{{ uiLabels.choosesubject }}</p>
                     <OneSubject 
                     v-bind:lang="lang"
+                    v-bind:selected="selectedSubject"
+                    v-bind:used-subjects="usedSubjects"
                     v-on:choose="selectSubject"
+                    v-on:subjects-loaded="totalSubjects = $event"
                     />
+                </div>
+
+                <div class="attack-action">
+                    <button
+                    type="button"
+                    class="small_btn attack_btn"
+                    :disabled="!selectedFeeling || !selectedSubject"
+                    @click="submitAttack"
+                    >
+                    {{ uiLabels.confirmAttack || 'Skicka attack' }}
+                    </button>
+                    <p v-if="errorMessage" class="attack-error" role="alert">{{ errorMessage }}</p>
                 </div>
             
             </div>
@@ -138,6 +256,12 @@ export default {
             </div>
             <div class ="box historik">
                 <p>Historik</p>
+                <ul class="history-list">
+                    <li v-for="move in history" :key="move.id" class="history-item">
+                        <strong>{{ move.program }}</strong> {{ move.feeling.toLowerCase() }} <em>{{ move.subject }}</em>
+                    </li>
+                </ul>
+            
             </div>
         </div>
 
@@ -212,7 +336,6 @@ export default {
 
 .box {
     border: 2px solid #333;
-    borde-radius: 8px;
     padding:1rem;
 }
 
@@ -243,6 +366,16 @@ button {
     color: white;
 }
 
+.small_btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.attack-error {
+    color: #b91c1c;
+    margin-top: 0.25rem;
+}
+
 .spelplanen {
     flex: 1;
     min-height: 450 px;
@@ -258,7 +391,20 @@ button {
 }
 
 .historik {
-    height: 150;
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 05rem;
+}
+
+.history-item {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border-left: 4px solid var(--button-color);
 }
 
 .arena-box {

@@ -1,5 +1,5 @@
 {
-  "Matematik och statistik": [
+  "Matematik": [
     { "id": "1MA010", "name": "Baskurs i matematik" },
     { "id": "1MA013", "name": "Envariabelanalys" },
     { "id": "1MA016", "name": "Flervariabelanalys" },
@@ -44,7 +44,7 @@
     { "id": "1TM044", "name": "Mekanik II F" },
     { "id": "1TV024", "name": "Fluidmekanik" }
   ],
-  "Kemi och material": [
+  "Kemi & material": [
     { "id": "1KB016", "name": "Allmän kemi" },
     { "id": "1KB018", "name": "Grundläggande kemi" },
     { "id": "1KB100", "name": "Analytisk miljökemi" },
@@ -81,7 +81,7 @@
     { "id": "KE0049", "name": "Allmän kemi och kemiska energikällor" },
     { "id": "KE0079", "name": "Organisk kemi med energitillämpningar" }
   ],
-  "Biologi och bioteknik": [
+  "Biologi & bioteknik": [
     { "id": "1KB408", "name": "Biokemi I" },
     { "id": "1KB426", "name": "Bioteknisk metodik" },
     { "id": "1KB428", "name": "Biokemisk teknik" },
@@ -97,7 +97,7 @@
     { "id": "BI1112", "name": "Biologi" },
     { "id": "BI1465", "name": "Ekologi för miljö och vatten" }
   ],
-  "Datavetenskap, IT och beräkning": [
+  "Datavetenskap": [
     { "id": "1DL034", "name": "Introduktion till maskininlärning" },
     { "id": "1DL042", "name": "Programmering" },
     { "id": "1DL201", "name": "Programkonstruktion och datastrukturer" },
@@ -123,7 +123,7 @@
     { "id": "1TD722", "name": "Programmeringsteknik II" },
     { "id": "1TE689", "name": "Grafisk programmering i LabVIEW" }
   ],
-  "Elektroteknik, signaler och reglering": [
+  "Elektronik": [
     { "id": "1EL004", "name": "Elkretsanalys" },
     { "id": "1EL007", "name": "Virtuell utveckling av automatiserade produktionssystem" },
     { "id": "1EL015", "name": "Elektromagnetism och kretsteori" },
@@ -151,7 +151,7 @@
     { "id": "1TE771", "name": "Digital elektronik" },
     { "id": "1TE791", "name": "Elkraftteknik med laborationer" }
   ],
-  "Energi, miljö och hållbar utveckling": [
+  "Energi & miljö": [
     { "id": "1FA311", "name": "Självständigt arbete i energisystem" },
     { "id": "1FA401", "name": "Energisystemfysik" },
     { "id": "1TE623", "name": "Energi- och miljöteknik" },
@@ -173,7 +173,7 @@
     { "id": "TN0367", "name": "Introduktion till energisystem" },
     { "id": "TN0373", "name": "Systemanalys med energitillämpningar" }
   ],
-  "Industriell ekonomi, ledning och samhälle": [
+  "Ekonomi & samhälle": [
     { "id": "1EL781", "name": "Introduktion till system i teknik och samhälle" },
     { "id": "1RT242", "name": "Tillämpad systemanalys" },
     { "id": "1RT317", "name": "System- och operationsanalys" },

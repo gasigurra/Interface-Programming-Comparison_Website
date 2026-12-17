@@ -5,17 +5,35 @@ import subjectsData from '../../server/data/the_subjects.json';
     export default {
   name: 'OneSubject',
   props: {
-    lang: String
+    lang: String,
+    selected: String,
+    usedSubjects: {
+      type: Array,
+      default: () => []
+    }
   },
   data: function () {
   return {
     subjects: Object.keys(subjectsData),
     subjectsByCategory: subjectsData,
-    selectedSubject: null,
+    selectedSubject: this.selected,
     };
   },
+  watch: {
+    selected: function (value) {
+      this.selectedSubject = value;
+    }
+  },
+
+  mounted: function () {
+    this.$emit('subjects-loaded', this.subjects.length);
+  },
+  
   methods: {
     chooseSubject: function (subject) {
+      if (this.usedSubjects.includes(subject)) {
+        return;
+      }
       this.selectedSubject = subject;
       this.$emit('choose', {
         name: subject,
@@ -48,7 +66,7 @@ import subjectsData from '../../server/data/the_subjects.json';
   cursor: pointer;
 }
 
-.buttonSubjects button:hover {
+.buttonSubjects button:hover:not(:disabled) {
   background-color: var(--button-hover-color);
   color: #ffffff;
 }
@@ -56,5 +74,10 @@ import subjectsData from '../../server/data/the_subjects.json';
 .buttonSubjects button.active {
   background-color: var(--button-selected-color);
   color: #ffffff;
+}
+
+.buttonSubjects button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 </style>

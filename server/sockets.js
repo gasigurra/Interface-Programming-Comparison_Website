@@ -94,6 +94,49 @@ function sockets(io, socket, data, staticData) {
     io.to(roomId).emit('startGame');
   });
 
+  socket.on('joinArena', function(payload) {
+    const roomId = getRoomId(data, payload);
+    const arenaState = data.getArenaState(roomId);
+    if (!arenaState) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
+    socket.join(roomId);
+    socket.emit('arenaStateUpdate', arenaState);
+  });
+
+  socket.on('submitAttack', function(payload = {}) {
+    const roomId = getRoomId(data, payload);
+    if (!data.roomExists(roomId)) {
+      socket.emit('roomError', {
+        code: 'NOT_FOUND',
+        message: 'Rummet hittades inte.'
+      });
+      return;
+    }
+
+    const updated = data.applyAttack(roomId, staticData.getSubjectStats(), {
+      feeling: payload.feeling,
+      subject: payload.subject,
+      program: payload.program,
+      socketId: socket.id
+    });
+
+    if (!updated) {
+      socket.emit('attackError', {
+        code: 'INVALID_ATTACK',
+        message: 'Ogiltig känsla eller ämne.'
+      });
+      return;
+    }
+
+    io.to(roomId).emit('arenaStateUpdate', updated);
+  });
+
   socket.on('disconnect', function() {
     const affectedRooms = data.releasePlayerPrograms(socket.id);
     for (const roomId of affectedRooms) {
