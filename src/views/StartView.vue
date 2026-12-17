@@ -1,55 +1,44 @@
-
 <template>
 
-    <div v-bind:class="['hamburger', {'close': !hideNav}]" 
-         v-on:click="toggleNav">
-    </div>
-    <div class="logo">
-      <h1>{{ uiLabels.welcometothearena }}</h1>
-    </div>
-  
+  <h1>{{ uiLabels.welcometothearena }}</h1>
+  <h2>{{ uiLabels.fightforyourprogram }}</h2>
+    
   <ResponsiveNav v-bind:hideNav="hideNav">
-    <button type = "button" class = "language_btn" v-on:click="switchLanguage">
+    <button type = "button" class = "language_btn" @click="switchLanguage">
       {{ uiLabels.changeLanguage }}
     </button>
   </ResponsiveNav>
-  <h2>{{ uiLabels.fightforyourprogram }}</h2>
-  
+
   <div class=section>
-    <div class=sections>
-    <section>
-      <button class="create-game btn-primary" v-on:click="createGame">
+      <button class="create-game btn-primary" @click="createGame">
         {{ uiLabels.createanewgame }}
       </button>
-    </section>
-    </div>
-
-    <div class=sections>
-    <form v-on:submit.prevent="joinGame">
-      <label>
+      <form @submit.prevent="joinGame">
         <input 
           class="game-id-input" 
           type="text" 
-          v-model="gameId" v-bind:placeholder="uiLabels.placeholderGameID">
-      </label>
-    </form>
-    </div>
+          v-model="gameId" 
+          v-bind:placeholder="uiLabels.placeholderGameID">
+      </form>
   </div>
 
   <p role="alert" class="error-message">{{ errorMessage }}</p>
-  <PixelFire />
+  <PixelAsh />
+  
 </template>
 
 <script>
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import PixelFire from '@/components/PixelFire.vue';
+import PixelAsh from '@/components/PixelAsh.vue';
 import { socket } from '@/socket';
 
 export default {
   name: 'StartView',
   components: {
     ResponsiveNav,
-    PixelFire
+    PixelFire,
+    PixelAsh
   },
   data: function () {
     return {
@@ -122,11 +111,13 @@ export default {
   flex-wrap: wrap;
 }
 
-.logo {
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  font-size: 2.5rem;
-  padding-top: 0.2em;
+h1 {
+  margin-bottom: 1rem;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 4rem;
 }
 
 .hamburger {
@@ -141,38 +132,59 @@ export default {
   font-size: 1.5rem;
 }
 
+.btn-primary,
 .game-id-input {
+  box-sizing: border-box;
+  width: 260px;
+  min-height: 110px;
+  padding: 14px 24px;
+  font-size: 1.15rem;
   font-weight: bold;
   border-radius: var(--radius-btn);
+  font-family: "VT323", monospace;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary {
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
-  padding: 14px 32px;
-  font-size: 1.15rem;
+  border: none;
+  background: #ffddce;
+  color: #280000;
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 8px 0 #4a0812;
+}
+
+.game-id-input {
+  cursor: text;
   text-transform: uppercase;
-  color: var(--text-light);
-  background: var(--surface-bg);
+  text-align: center;
+  color: #280000;
+  background: #ffddce;
   border: 1px solid var(--surface-border);
   box-shadow: var(--cta-shadow);
-  
 }
 
 .game-id-input::placeholder {
-  color: var(--text-muted-light);
+  color: #280000;
 }
 
 @media screen and (max-width: 50em) {
-  .logo {
-    font-size: 5vw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
   .hamburger::before {
     content: "☰";
   }
+
   .close::before {
     content: "✕";
   }
+
   .hide {
     left: -12em;
   }
