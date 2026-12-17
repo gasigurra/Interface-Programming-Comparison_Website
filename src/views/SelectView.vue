@@ -196,30 +196,6 @@ export default {
   flex-wrap: wrap;
 }
 
-.small_btn {
-  width: 100%;
-  min-height: 110px;
-  font-size: 1.5rem;
-  font-weight: bold;
-  cursor: pointer;
-  border: none;
-  border-radius: var(--radius-btn);
-  font-family: "VT323", monospace;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
-  background: #ffddce;
-  color: #280000;
-  box-shadow:
-    inset 0 -5px 0 rgba(120, 20, 30, 0.25),   /* bottom inner lip */
-    0 6px 0 #4a0812;                          /* hard 3D drop edge */
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
-}
-
-.small_btn:hover:not(:disabled) {
-  transform: translateY(+2px);
-  box-shadow:
-    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
-    0 8px 0 #4a0812;
-}
 
 .start_btn {
   text-transform: uppercase;
@@ -242,11 +218,13 @@ export default {
     0 8px 0 #4a0812;
 }
 
+.small_btn {
+  width: 100%;
+}
+
 .small_btn.taken {
   background-color: #d3d3d3;
   color: #777;
-  opacity: 0.55;
-  cursor: not-allowed;
 }
 
 .small_btn.mine {

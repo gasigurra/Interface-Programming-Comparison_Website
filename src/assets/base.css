@@ -74,6 +74,7 @@ h3 {
   text-transform: uppercase;
   color: var(--accent-color);
   text-shadow: var(--text-shadow-default);
+  font-family: "VT323", monospace;
 }
 
 h1 {
@@ -94,6 +95,7 @@ p {
   color: var(--accent-color);
   margin: 0.25rem 0 1rem;
   text-shadow: var(--text-shadow-default);
+  font-family: "VT323", monospace;
 }
 
 /* Shared card surface */
@@ -161,6 +163,45 @@ p {
   cursor: not-allowed;
   transform: none;
 }
+
+/* Shared small buttons */
+.small_btn {
+  min-height: 110px;
+  padding: 10px 18px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: "VT323", monospace;
+  background: #ffddce;
+  color: #280000;
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.small_btn:hover:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 8px 0 #4a0812;
+}
+
+.small_btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgba(120, 20, 30, 0.25),
+    0 2px 0 #4a0812;
+}
+
+.small_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
 
 .language_btn {
   position: absolute;

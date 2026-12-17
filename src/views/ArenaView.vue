@@ -2,10 +2,11 @@
 /* Klara och Lova */
 import OneSubject from '@/components/OneSubject.vue';
 import { socket } from '@/socket';
+import PixelAsh from '../components/PixelAsh.vue';
 
 export default {
   name: 'ArenaView',
-  components: { OneSubject },
+  components: { OneSubject, PixelAsh },
   data: function () {
     return {
         selectedSubject: null,
@@ -157,30 +158,29 @@ export default {
 </script>
 
 <template>
-    <header class="banderoll">
-        <h1> ARENAN </h1>
-        </header>
-
+    
+    <h1> ARENAN </h1>
+        
     <div class="page-layout">
 
         <div class= "vänster-kolumn">
 
             <div class="box buttonFeelingsSubjects">
                 <div class="feelings-row">
-                    <p>{{ uiLabels.chooseattack }}</p>
+                    <h2>{{ uiLabels.chooseattack }}</h2>
                     <button
-                    type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')">Älskar</button>
+                     type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')">Älskar</button>
                     <button
-                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')">Gillar</button>
+                     type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')">Gillar</button>
                    <button
-                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')">Ogillar</button>
+                     type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')">Ogillar</button>
                     <button
-                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')">Hatar</button>
+                     type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')">Hatar</button>
                  </div> 
 
                  <div class="subjects">
-                    <p>{{ uiLabels.choosesubject }}</p>
-                    <OneSubject 
+                    <h2>{{ uiLabels.choosesubject }}</h2>
+                    <OneSubject
                     v-bind:lang="lang"
                     v-bind:selected="selectedSubject"
                     v-bind:used-subjects="usedSubjects"
@@ -221,10 +221,9 @@ export default {
 
             <div class="box code-box">
                 <p>KOD: {{ roomId }}</p>
-                <p class="selected-program">{{ uiLabels.chosenprogram || 'Valt program' }}: {{ selectedProgram || '-' }}</p>
             </div>
             <div class="box turordning">
-                <h4>Vems tur är det:</h4>
+                <p>Vems tur är det:</p>
             </div>
             <div class ="box historik">
                 <p>Historik</p>
@@ -238,35 +237,11 @@ export default {
         </div>
 
     </div>
+    <PixelAsh />
 </template>
 
 
-<style>
-.banderoll {
-    position: relative;
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border-bottom: 2px solid #333;
-
-}
-
-.banderoll::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPd6cr0VY_pwYpm-5mnRRKFb_IqV0F44VfJki467sqvg&s=10");
-    background-size: cover;
-    background-position: center;
-    opacity: 0.9;
-}
-
-.banderoll h1 {
-    position: relative;
-    font-size: 5rem;
-    color: orange;
-    padding: 5px;
-}
+<style scoped>
 
 .page-layout {
     display: flex;
@@ -294,40 +269,27 @@ export default {
 }
 
 .box {
-    border: 2px solid #333;
     padding:1rem;
 }
 
-button {
+.small_btn {
     font-size: 30px;
     padding: 5px;
     margin: 10px;
     gap: 10px;
 }
 
+.small_btn.active {
+  background: #fff6cc;
+  color: #280000;
+  box-shadow:
+    0 0 12px rgba(255, 223, 100, 0.9),
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
+}
+
 .buttonFeelingsSubjects {
     min-height: 450 px;
-}
-
-.small_btn {
-    background-color: var(--button-color);
-    color: white;
-    cursor: pointer;
-}
-
-.small_btn.active {
-    background-color: var(--button-selected-color);
-    color: white;
-}
-
-.small_btn:hover {
-    background-color: var(--button-hover-color);
-    color: white;
-}
-
-.small_btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
 }
 
 .attack-error {
