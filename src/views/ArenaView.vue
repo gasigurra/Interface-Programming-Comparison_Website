@@ -315,6 +315,10 @@ export default {
     0 6px 0 #4a0812;
 }
 
+.small_btn:hover {
+    background-color: #fff6cc;
+}
+
 .buttonFeelingsSubjects {
     min-height: 450 px;
 }

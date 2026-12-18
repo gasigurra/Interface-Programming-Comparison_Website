@@ -67,7 +67,7 @@ import subjectsData from '../../server/data/the_subjects.json';
         type="button" 
         class="small_btn"
         :class="{ 
-          active: selectedSubject === subject ,
+          active: selectedSubject === subject 
           used: usedSubjects.includes(subject)
           }"
           :disabled="usedSubjects.includes(subject)"
@@ -96,5 +96,9 @@ import subjectsData from '../../server/data/the_subjects.json';
     0 0 12px rgba(255, 223, 100, 0.9),
     inset 0 -5px 0 rgba(120, 20, 30, 0.25),
     0 6px 0 #4a0812;
+}
+
+.small_btn:hover {
+    background-color: #fff6cc;
 }
 </style>
