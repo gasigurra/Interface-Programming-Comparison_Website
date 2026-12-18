@@ -1,390 +1,302 @@
 <template>
-  <section class="results-view" aria-labelledby="results-heading">
-    <header class="results-header">
-      <div>
-        <h1 id="results-heading">🏆 Slutställning (Plats 1–10)</h1>
-        <p class="subtitle">
-          Rankad efter kortast avstånd till mitten när spelet avslutades.
-        </p>
-      </div>
+  <h1>{{ uiLabels.resultsTitle || 'SLUTSTÄLLNING' }}</h1>
+  <h2>{{ winnerText }}</h2>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          class="btn btn-secondary"
-          @click="handleRematch"
-        >
-          ↻ Returmatch
-        </button>
-        <button
-          type="button"
-          class="btn btn-primary"
-          @click="handleNewGame"
-        >
-          Ny match
-        </button>
-      </div>
-    </header>
+  <ResponsiveNav v-bind:hideNav="hideNav">
+    <button type="button" class="language_btn" @click="switchLanguage">
+      {{ uiLabels.changeLanguage }}
+    </button>
+  </ResponsiveNav>
 
-    <div v-if="topTenPrograms.length === 0" class="empty-state">
-      Ingen programdata tillgänglig för scoreboarden.
+  <div class="section">
+    <div class="results-card">
+      <p v-if="topTenPrograms.length === 0" class="empty-state">
+        Ingen programdata tillgänglig.
+      </p>
+
+      <ol v-else class="results-list">
+        <li
+          v-for="(prog, index) in topTenPrograms"
+          :key="prog.id || index"
+          class="result-item"
+          :class="{ first: index === 0 }"
+        >
+          <span class="rank">#{{ index + 1 }}</span>
+          <span class="name">{{ prog.displayName }}</span>
+          <a
+            v-if="prog.homepageUrl"
+            :href="prog.homepageUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="homepage-link"
+          >
+            {{ prog.homepageUrl }}
+          </a>
+          <span class="distance">{{ prog.distance }}</span>
+        </li>
+      </ol>
     </div>
 
-    <ol v-else class="scoreboard-list">
-      <li
-        v-for="(prog, index) in topTenPrograms"
-        :key="prog.id || index"
-        class="scoreboard-row"
-        :class="{ 'is-first': index === 0 }"
-      >
-        <div class="rank-col" :class="{ 'gold-rank': index === 0 }">
-          {{ index + 1 }}
-        </div>
+    <div class="actions">
+      <button type="button" class="btn-primary" @click="rematch">
+        {{ uiLabels.rematch || 'Returmatch' }}
+      </button>
+      <button type="button" class="btn-primary" @click="newGame">
+        {{ uiLabels.newGame || 'Ny match' }}
+      </button>
+    </div>
+  </div>
 
-        <div class="program-col">
-          <div class="program-name-row">
-            <strong class="program-title">{{ prog.displayName }}</strong>
-            <span v-if="prog.nickname" class="program-nick">({{ prog.nickname }})</span>
-          </div>
-
-          <div class="program-link-row">
-            <a
-              v-if="prog.homepageUrl"
-              :href="prog.homepageUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="homepage-link"
-            >
-              {{ prog.homepageUrl }} ↗
-            </a>
-            <span v-else class="missing-link">
-              Ingen programhemsida angiven i all_programs.json
-            </span>
-          </div>
-        </div>
-
-        <div class="distance-col">
-          <span class="distance-value">Avstånd: {{ prog.distance }}</span>
-        </div>
-      </li>
-    </ol>
-  </section>
+  <p role="alert" class="error-message">{{ errorMessage }}</p>
+  <PixelAsh />
 </template>
 
-<script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+<script>
+import ResponsiveNav from '@/components/ResponsiveNav.vue';
+import PixelAsh from '@/components/PixelAsh.vue';
 import { socket } from '@/socket';
 import allProgramsData from '../../server/data/all_programs.json';
 
-const props = defineProps({
-  programs: {
-    type: Array,
-    default: () => []
+export default {
+  name: 'ResultsView',
+  components: {
+    ResponsiveNav,
+    PixelAsh
   },
-  lang: {
-    type: String,
-    default: ''
-  }
-});
-
-const emit = defineEmits(['rematch', 'new-game']);
-
-const route = useRoute();
-const router = useRouter();
-
-const roomId = String(route.params.id || 'TEST').trim().toUpperCase();
-const storedPrograms = ref([]);
-const currentLang = ref(props.lang || localStorage.getItem('lang') || 'sv');
-
-function loadFromStorage() {
-  try {
-    const raw = sessionStorage.getItem(`results_${roomId}`);
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed?.programs)) {
-      storedPrograms.value = parsed.programs;
-    }
-    if (!props.lang && parsed?.lang) {
-      currentLang.value = parsed.lang;
-    }
-  } catch (error) {
-    console.error('Kunde inte läsa sparade resultat:', error);
-  }
-}
-
-function handleArenaStateUpdate(state) {
-  if (Array.isArray(state?.programs)) {
-    storedPrograms.value = state.programs;
-    sessionStorage.setItem(
-      `results_${roomId}`,
-      JSON.stringify({
-        programs: state.programs,
-        lang: currentLang.value
-      })
-    );
-  }
-}
-
-onMounted(() => {
-  loadFromStorage();
-  socket.on('arenaStateUpdate', handleArenaStateUpdate);
-  if (socket.connected) {
-    socket.emit('joinArena', { roomId });
-  }
-});
-
-onBeforeUnmount(() => {
-  socket.off('arenaStateUpdate', handleArenaStateUpdate);
-});
-
-function findProgramEntry(prog) {
-  if (!prog || !allProgramsData || typeof allProgramsData !== 'object') {
-    return null;
-  }
-
-  if (Array.isArray(allProgramsData)) {
-    return (
-      allProgramsData.find(
-        (item) =>
-          item?.id === prog.id ||
-          item?.name?.nickname === prog.id
-      ) || null
-    );
-  }
-
-  if (allProgramsData[prog.id]) {
-    return allProgramsData[prog.id];
-  }
-
-  return (
-    Object.values(allProgramsData).find(
-      (entry) =>
-        entry?.id === prog.id ||
-        entry?.name?.nickname === prog.id
-    ) || null
-  );
-}
-
-function getProgramName(prog, entry, lang) {
-  const nameObj =
-    (typeof prog?.name === 'object' && prog.name !== null ? prog.name : null) ||
-    (typeof entry?.name === 'object' && entry.name !== null ? entry.name : null);
-
-  if (nameObj) {
-    return nameObj[lang] || nameObj.sv || nameObj.en || prog.shortName || prog.id || 'Okänt program';
-  }
-
-  return prog?.name || entry?.name || prog?.shortName || prog?.id || 'Okänt program';
-}
-
-function getNickname(prog, entry) {
-  return (
-    prog?.name?.nickname ||
-    entry?.name?.nickname ||
-    prog?.nickname ||
-    ''
-  );
-}
-
-function getHomepageUrl(prog, entry) {
-  const rawUrl =
-    prog?.programhemsida ||
-    prog?.name?.programhemsida ||
-    entry?.name?.programhemsida ||
-    entry?.programhemsida ||
-    '';
-
-  const trimmed = typeof rawUrl === 'string' ? rawUrl.trim() : '';
-  if (!trimmed) return '';
-
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-}
-
-const topTenPrograms = computed(() => {
-  const sourceList = props.programs.length > 0 ? props.programs : storedPrograms.value;
-
-  const normalized = sourceList.map((prog) => {
-    const entry = findProgramEntry(prog);
-    const rawDistance =
-      typeof prog.distance === 'number'
-        ? prog.distance
-        : typeof prog.hp === 'number'
-          ? 100 - prog.hp
-          : Number.POSITIVE_INFINITY;
-
+  data: function () {
     return {
-      ...prog,
-      displayName: getProgramName(prog, entry, currentLang.value),
-      nickname: getNickname(prog, entry),
-      homepageUrl: getHomepageUrl(prog, entry),
-      distance: rawDistance
+      roomId: '',
+      programs: [],
+      uiLabels: {},
+      errorMessage: '',
+      lang: localStorage.getItem('lang') || 'en',
+      hideNav: true
     };
-  });
+  },
+  computed: {
+    topTenPrograms: function () {
+      return this.programs
+        .map((prog) => {
+          const entry = this.findProgramEntry(prog);
+          const nameObj = prog?.name || entry?.name;
+          const displayName =
+            (typeof nameObj === 'object' && (nameObj?.[this.lang] || nameObj?.sv || nameObj?.en)) ||
+            prog?.name ||
+            entry?.name ||
+            prog?.id ||
+            'Okänt program';
 
-  return normalized
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, 10);
-});
+          const rawUrl =
+            prog?.programhemsida ||
+            prog?.name?.programhemsida ||
+            entry?.name?.programhemsida ||
+            entry?.programhemsida ||
+            '';
+          const homepageUrl = rawUrl
+            ? /^https?:\/\//i.test(rawUrl)
+              ? rawUrl
+              : `https://${rawUrl}`
+            : '';
 
-function handleRematch() {
-  emit('rematch');
-  router.push(`/arena/${roomId}`);
-}
+          const distance =
+            typeof prog?.distance === 'number'
+              ? prog.distance
+              : typeof prog?.hp === 'number'
+                ? 100 - prog.hp
+                : 999;
 
-function handleNewGame() {
-  emit('new-game');
-  router.push('/');
+          return {
+            ...prog,
+            displayName,
+            homepageUrl,
+            distance
+          };
+        })
+        .sort((a, b) => a.distance - b.distance)
+        .slice(0, 10);
+    },
+    winnerText: function () {
+      const top = this.topTenPrograms[0];
+      if (!top) return '';
+      return `${uiLabelsOrFallback(this.uiLabels.winner, 'Vinnare')}: ${top.displayName}`;
+    }
+  },
+  created: function () {
+    this.roomId = String(this.$route.params.id || 'TEST').trim().toUpperCase();
+    this.loadSavedResults();
+
+    this.handleUiLabels = (labels) => {
+      this.uiLabels = labels;
+    };
+    this.handleArenaStateUpdate = (state) => {
+      if (Array.isArray(state?.programs)) {
+        this.programs = state.programs;
+        sessionStorage.setItem(
+          `results_${this.roomId}`,
+          JSON.stringify({ programs: this.programs, lang: this.lang })
+        );
+      }
+    };
+    this.handleError = (error) => {
+      this.errorMessage = error?.message || '';
+    };
+
+    socket.on('uiLabels', this.handleUiLabels);
+    socket.on('arenaStateUpdate', this.handleArenaStateUpdate);
+    socket.on('roomError', this.handleError);
+
+    if (socket.connected) {
+      socket.emit('joinArena', { roomId: this.roomId });
+    }
+    socket.emit('getUILabels', this.lang);
+  },
+  beforeUnmount: function () {
+    socket.off('uiLabels', this.handleUiLabels);
+    socket.off('arenaStateUpdate', this.handleArenaStateUpdate);
+    socket.off('roomError', this.handleError);
+  },
+  methods: {
+    loadSavedResults: function () {
+      try {
+        const raw = sessionStorage.getItem(`results_${this.roomId}`);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed?.programs)) {
+          this.programs = parsed.programs;
+        }
+        if (parsed?.lang) {
+          this.lang = parsed.lang;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    },
+    findProgramEntry: function (prog) {
+      if (!prog || !allProgramsData) return null;
+      if (Array.isArray(allProgramsData)) {
+        return allProgramsData.find((item) => item?.id === prog.id) || null;
+      }
+      return allProgramsData[prog.id] || null;
+    },
+    rematch: function () {
+      const program = this.$route.query?.program;
+      this.$router.push({
+        name: 'ArenaView',
+        params: { id: this.roomId },
+        query: program ? { program } : {}
+      });
+    },
+    newGame: function () {
+      this.$router.push({ name: 'Start' });
+    },
+    switchLanguage: function () {
+      this.lang = this.lang === 'en' ? 'sv' : 'en';
+      localStorage.setItem('lang', this.lang);
+      socket.emit('getUILabels', this.lang);
+    }
+  }
+};
+
+function uiLabelsOrFallback(label, fallback) {
+  return label || fallback;
 }
 </script>
 
 <style scoped>
-.results-view {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 1.25rem;
-  background: #111827;
-  color: #f8fafc;
-  border: 2px solid #283548;
-  border-radius: 18px;
-}
-
-.results-header {
+.section {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.25rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
 }
 
-.results-header h1 {
-  margin: 0;
-  font-size: 1.4rem;
+h1 {
+  margin-bottom: 1rem;
 }
 
-.subtitle {
-  margin: 0.25rem 0 0;
-  color: #94a3b8;
-  font-size: 0.9rem;
+h2 {
+  margin-top: 0;
+  margin-bottom: 2.5rem;
 }
 
-.header-actions {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+.results-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 20px;
+  border-radius: var(--radius-btn);
+  background: rgba(40, 0, 0, 0.72);
+  border: 1px solid var(--surface-border);
+  font-family: "VT323", monospace;
 }
 
-.btn {
-  border-radius: 10px;
-  padding: 0.55rem 1rem;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.btn-primary {
-  background: #38bdf8;
-  color: #020617;
-  border: none;
-}
-
-.btn-secondary {
-  background: #1e293b;
-  color: #f8fafc;
-  border: 1px solid #334155;
-}
-
-.scoreboard-list {
+.results-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 10px;
 }
 
-.scoreboard-row {
+.result-item {
   display: grid;
-  grid-template-columns: 44px 1fr auto;
+  grid-template-columns: 56px 1fr auto auto;
+  gap: 12px;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
-  background: #1e293b;
-  border: 1px solid #283548;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #ffddce;
+  color: #280000;
+  font-size: 1.2rem;
 }
 
-.scoreboard-row.is-first {
-  border-color: #f59e0b;
-  background: rgba(245, 158, 11, 0.1);
-}
-
-.rank-col {
-  font-weight: 900;
-  font-size: 1rem;
-  text-align: center;
-  color: #94a3b8;
-}
-
-.rank-col.gold-rank {
-  color: #fbbf24;
-  font-size: 1.15rem;
-}
-
-.program-name-row {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.program-nick {
-  color: #94a3b8;
-  font-size: 0.85rem;
-}
-
-.program-link-row {
-  margin-top: 0.25rem;
-  font-size: 0.84rem;
-  word-break: break-word;
+.result-item.first {
+  background: #fff6cc;
+  box-shadow: 0 0 12px rgba(255, 223, 100, 0.8);
 }
 
 .homepage-link {
-  color: #38bdf8;
-  text-decoration: none;
-  font-weight: 600;
+  color: #4a0812;
+  font-size: 1rem;
+  word-break: break-all;
 }
 
-.homepage-link:hover {
-  text-decoration: underline;
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
-.missing-link {
-  color: #94a3b8;
-  font-style: italic;
+.btn-primary {
+  box-sizing: border-box;
+  width: 260px;
+  min-height: 76px;
+  padding: 14px 24px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  border-radius: var(--radius-btn);
+  font-family: "VT323", monospace;
+  cursor: pointer;
+  border: none;
+  background: #ffddce;
+  color: #280000;
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.distance-col {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #cbd5e1;
-  font-variant-numeric: tabular-nums;
-}
-
-.empty-state {
-  padding: 1.5rem;
-  text-align: center;
-  color: #94a3b8;
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 8px 0 #4a0812;
 }
 
 @media (max-width: 640px) {
-  .scoreboard-row {
-    grid-template-columns: 36px 1fr;
-  }
-
-  .distance-col {
-    grid-column: 2;
+  .result-item {
+    grid-template-columns: 44px 1fr;
   }
 }
 </style>
