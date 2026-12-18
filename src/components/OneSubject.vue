@@ -65,6 +65,7 @@ import subjectsData from '../../server/data/the_subjects.json';
         v-for="subject in subjects"
         :key="subject"
         type="button" 
+        class="small_btn"
         :class="{ active: selectedSubject === subject }"
         @click="chooseSubject(subject)">
         {{ subjectLabel(subject) }}
@@ -73,25 +74,20 @@ import subjectsData from '../../server/data/the_subjects.json';
 </template>
 
 
-<style>
-.buttonSubjects button {
-  background-color: var(--button-color);
-  color: white;
-  cursor: pointer;
+<style scoped>
+.buttonSubjects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
-.buttonSubjects button:hover:not(:disabled) {
-  background-color: var(--button-hover-color);
-  color: #ffffff;
-}
-
-.buttonSubjects button.active {
-  background-color: var(--button-selected-color);
-  color: #ffffff;
-}
-
-.buttonSubjects button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.small_btn.active {
+  background: #fff6cc;
+  color: #280000;
+  box-shadow:
+    0 0 12px rgba(255, 223, 100, 0.9),
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
 }
 </style>
