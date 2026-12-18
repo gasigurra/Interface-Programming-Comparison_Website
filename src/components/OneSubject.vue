@@ -67,7 +67,7 @@ import subjectsData from '../../server/data/the_subjects.json';
         type="button" 
         class="small_btn"
         :class="{ 
-          active: selectedSubject === subject 
+          active: selectedSubject === subject,
           used: usedSubjects.includes(subject)
           }"
           :disabled="usedSubjects.includes(subject)"
