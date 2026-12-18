@@ -66,7 +66,11 @@ import subjectsData from '../../server/data/the_subjects.json';
         :key="subject"
         type="button" 
         class="small_btn"
-        :class="{ active: selectedSubject === subject }"
+        :class="{ 
+          active: selectedSubject === subject ,
+          used: usedSubjects.includes(subject)
+          }"
+          :disabled="usedSubjects.includes(subject)"
         @click="chooseSubject(subject)">
         {{ subjectLabel(subject) }}
         </button>
@@ -80,6 +84,9 @@ import subjectsData from '../../server/data/the_subjects.json';
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+}
+.buttonsubjects button.used {
+  background-color: red;
 }
 
 .small_btn.active {
