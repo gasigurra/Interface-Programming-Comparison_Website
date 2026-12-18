@@ -6,7 +6,7 @@
         </button>
     </ResponsiveNav>
     <div>
-      <p>Rumskod: {{ roomId }}</p>
+      <p>{{ uiLabels.roomcode }}: {{ roomId }}</p>
       <h1>{{ uiLabels.chooseprogram }}</h1>
       <p v-if="!errorMessage">{{ uiLabels.chosenprogram }}: {{ selectedProgram || uiLabels.notchosen }}</p>
     </div>
@@ -105,7 +105,7 @@ export default {
       });
     };
     this.handleRoomError = (error) => {
-      this.errorMessage = error?.message || 'Kunde inte ansluta till rummet.';
+      this.errorMessage = this.uiLabels.roomnotfound;
     };
     this.handleUiLabels = (labels) => {
       this.uiLabels = labels;

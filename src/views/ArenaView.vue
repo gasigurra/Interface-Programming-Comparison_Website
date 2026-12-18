@@ -22,16 +22,16 @@ export default {
         hasFinished: false,
 
         programs: [
-          { id: "E",   distance: 80 },
-          { id: "ES",  distance: 80 },
-          { id: "I",   distance: 80 },
-          { id: "IT",  distance: 80 },
-          { id: "K",   distance: 80 },
-          { id: "W",   distance: 80 },
+          { id: "E", distance: 80 },
+          { id: "ES", distance: 80 },
+          { id: "I", distance: 80 },
+          { id: "IT", distance: 80 },
+          { id: "K", distance: 80 },
+          { id: "W", distance: 80 },
           { id: "STS", distance: 80 },
-          { id: "F",   distance: 80 },
-          { id: "Q",   distance: 80 },
-          { id: "X",  distance: 80 }
+          { id: "F", distance: 80 },
+          { id: "Q", distance: 80 },
+          { id: "X", distance: 80 }
         ]
     }
   },
@@ -172,6 +172,12 @@ export default {
     },
     toggleNav: function () {
         this.hideNav = !this.hideNav;
+    },
+    programName: function (id) {
+        const labelKeys = {
+            E: "program1", ES: "program2", I: "program3", IT: "program4", K: "program5", W: "program6", STS: "program7", F: "program8", Q: "program9", X: "program10"
+        };
+        return this.uiLabels[labelKeys[id]];
     }
   }
 }
@@ -197,19 +203,20 @@ export default {
                 <div class="feelings-row">
                     <p>{{ uiLabels.chooseattack }}</p>
                     <button
-                    type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')">Älskar</button>
+                    type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')"> {{ uiLabels.love }} </button>
                     <button
-                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')">Gillar</button>
+                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')"> {{ uiLabels.like }} </button>
                    <button
-                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')">Ogillar</button>
+                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')"> {{ uiLabels.dislike }} </button>
                     <button
-                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')">Hatar</button>
+                   type = "button" id = "b1" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')"> {{ uiLabels.hate }} </button>
                  </div> 
 
                  <div class="subjects">
                     <p>{{ uiLabels.choosesubject }}</p>
                     <OneSubject 
                     v-bind:lang="lang"
+                    v-bind:ui-labels="uiLabels"
                     v-bind:selected="selectedSubject"
                     v-bind:used-subjects="usedSubjects"
                     v-on:choose="selectSubject"
@@ -238,7 +245,8 @@ export default {
             <div v-for="(program, index) in programs"
                  v-bind:key="program.id"
                  class="program-box"
-                 v-bind:style="boxPosition(index)">
+                 v-bind:style="boxPosition(index)"
+                 v-bind:title="programName(program.id)">
                 {{ program.id }}
             </div>
             </div>
@@ -248,14 +256,14 @@ export default {
         <div class="höger-kolumn">
 
             <div class="box code-box">
-                <p>KOD: {{ roomId }}</p>
+                <p> {{ uiLabels.code }}: {{ roomId }}</p>
                 <p class="selected-program">{{ uiLabels.chosenprogram || 'Valt program' }}: {{ selectedProgram || '-' }}</p>
             </div>
             <div class="box turordning">
                 <h4>Vems tur är det:</h4>
             </div>
             <div class ="box historik">
-                <p>Historik</p>
+                <p> {{ uiLabels.history }} </p>
                 <ul class="history-list">
                     <li v-for="move in history" :key="move.id" class="history-item">
                         <strong>{{ move.program }}</strong> {{ move.feeling.toLowerCase() }} <em>{{ move.subject }}</em>

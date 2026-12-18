@@ -19,5 +19,34 @@
 	"gotolobby": "Gå till lobbyn",
 	"notchosen": "Inget valt program",
 	"welcometothearena": "Välkommen till arenan",
-	"confirmAttack": "Skicka attack"
+	"confirmAttack": "Skicka attack",
+	"roomcode": "Rumskod",
+	"roomnotfound": "Rummet hittades inte",
+	"code": "Kod",
+	"history": "Historik",
+
+	"love": "Älskar",
+	"like": "Gillar",
+	"dislike": "Ogillar",
+	"hate": "Hatar",
+
+	"subject1": "Matematik",
+	"subject2": "Fysik",
+	"subject3": "Kemi & material",
+	"subject4": "biologi & bioteknik",
+	"subject5": "Datavetenskap",
+	"subject6": "Elektronik",
+	"subject7": "Energi & miljö",
+	"subject8": "Ekonomi & samhälle",
+
+	"program1": "Civilingenjör i elektroteknik",
+	"program2": "Civilingenjör i energisystem",
+	"program3": "Civilingenjör i industriell ekonomi",
+	"program4": "Civilingenjör i informationtekologi",
+	"program5": "Civilingenjör i kemiteknik",
+	"program6": "Civilingenjör i miljö- och vattenteknik",
+	"program7": "Civilingenjör i system i teknik och samhälle",
+	"program8": "Civilingenjör i teknisk fysik",
+	"program9": "Civilingenjör i materialvetenskap",
+	"program10": "Civilingenjör i molykelärbioteknik"
 }

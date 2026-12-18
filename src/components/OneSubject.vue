@@ -6,6 +6,7 @@ import subjectsData from '../../server/data/the_subjects.json';
   name: 'OneSubject',
   props: {
     lang: String,
+    uiLabels:Object,
     selected: String,
     usedSubjects: {
       type: Array,
@@ -30,6 +31,20 @@ import subjectsData from '../../server/data/the_subjects.json';
   },
   
   methods: {
+    subjectLabel:function (subject) {
+      const labelKeys = {
+        "Matematik": "subject1",
+        "Fysik": "subject2",
+        "Kemi & material": "subject3",
+        "Biologi & bioteknik": "subject4",
+        "Datavetenskap": "subject5",
+        "Elektronik": "subject6",
+        "Energi & miljö": "subject7",
+        "Ekonomi & samhälle": "subject8"
+      };
+      return this.uiLabels?.[labelKeys[subject]] ||
+      subject;
+    },
     chooseSubject: function (subject) {
       if (this.usedSubjects.includes(subject)) {
         return;
@@ -51,9 +66,8 @@ import subjectsData from '../../server/data/the_subjects.json';
         :key="subject"
         type="button" 
         :class="{ active: selectedSubject === subject }"
-        @click="chooseSubject(subject)"
-        >
-        {{ subject }}
+        @click="chooseSubject(subject)">
+        {{ subjectLabel(subject) }}
         </button>
     </div>
 </template>

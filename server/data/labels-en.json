@@ -19,5 +19,34 @@
 	"gotolobby": "Go to lobby",
 	"notchosen": "No program chosen",
 	"welcometothearena": "Welcome to the arena",
-	"confirmAttack": "Send attack"
+	"confirmAttack": "Send attack",
+	"roomcode": "Room code",
+	"roomnotfound": "Room not found",
+	"code": "Code",
+	"history": "History",
+
+	"love": "Love",
+	"like": "Like",
+	"dislike": "Dislike",
+	"hate": "Hate",
+
+	"subject1": "Mathematics",
+	"subject2": "Physics",
+	"subject3": "Chemistry & Materials",
+	"subject4": "Biology & Biotechnology",
+	"subject5": "Computer Science",
+	"subject6": "Electronics",
+	"subject7": "Energy & Environment",
+	"subject8": "Economics & Society",
+
+	"program1": "Engineer in Electrical Technology",
+	"program2": "Engineer in Energy Systems",
+	"program3": "Engineer in Industrial Economics",
+	"program4": "Engineer in Information Technology",
+	"program5": "Engineer in Chemistry Engineering",
+	"program6": "Engineer in Environmental and Water Technology",
+	"program7": "Engineer in Socio-Technical Systems",
+	"program8": "Engineer in Technical Physics",
+	"program9": "Engineer in Materials Science",
+	"program10": "Engineer in Molecular Biotechnology"
 }
