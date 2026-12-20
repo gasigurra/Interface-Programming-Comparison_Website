@@ -21,6 +21,8 @@ export default {
         usedSubjects: [],
         totalSubjects: 0,
         hasFinished: false,
+        history: [],
+        showhistory: false, 
 
         programs: [
           { id: "E", distance: 80 },
@@ -114,7 +116,16 @@ export default {
       this.checkGameOver();
       this.selectedFeeling = null;
       this.selectedSubject = null;
+
     },
+
+    toggleHistory: function () {
+        this.showHistory = !this.showHistory;
+      },
+
+      toggleNav: function () {
+        this.hideNav = !this.hideNav;
+      },
 
     checkGameOver: function () {
         if (
@@ -252,18 +263,38 @@ export default {
             <div class="box turordning">
                 <p>Vems tur är det:</p>
             </div>
-            <div class ="box historik">
-                <p> {{ uiLabels.history }} </p>
-                <ul class="history-list">
-                    <li v-for="move in history" :key="move.id" class="history-item">
-                        <strong>{{ move.program }}</strong> {{ move.feeling.toLowerCase() }} <em>{{ move.subject }}</em>
-                    </li>
-                </ul>
             
-            </div>
         </div>
 
     </div>
+
+    <aside class="history-drawer" :class="{ open: showHistory }">
+        <button
+            type="button"
+            class="history-tab"
+            @click="toggleHistory"
+            :aria-expanded="showHistory"
+        >
+            {{ uiLabels.history || 'Historik' }}
+        </button>
+
+        <div class="history-panel">
+            <div class="history-header">
+            <h3>{{ uiLabels.history || 'Historik' }}</h3>
+            <button type="button" class="history-close" @click="toggleHistory" aria-label="Stäng historik">
+            close
+            </button>
+        </div>
+
+        <p v-if="history.length === 0" class="history-empty"> Inga drag ännu. </p>
+        <ul v-else class="history-list">
+            <li v-for="move in history" :key="move.id" class="history-item">
+                <strong>{{ move.program }}</strong> {{ move.feeling.toLowerCase() }} <em>{{ move.subject }}</em>
+            </li>
+        </ul>
+        </div>
+        </aside>
+
     <PixelAsh />
 </template>
 
@@ -342,18 +373,102 @@ export default {
     margin: 1 rem;
 }
 
-.historik {
+.history-drawer {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translate(100%, -50%);
+    transition: transform 0.3s ease;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+} 
+
+.history-drawer.open {
+    transform: translate(0, -50%);
+}
+
+/* Själva fliken som sticker ut på högerkanten */
+.history-tab {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translate(-100%, -50%);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    padding: 1rem 0.55rem;
+    background: #fff6cc;
+    color: #280000;
+    border: 2px solid #4a0812;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: -4px 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.history-tab:hover {
+    background: #ffffff;
+}
+
+/* Innehållslådan som kommer fram */
+.history-panel {
+    width: 280px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: rgba(40, 0, 0, 0.92);
+    color: #fff6cc;
+    border: 2px solid #fff6cc;
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+    padding: 1rem;
+    box-shadow: -6px 6px 20px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 246, 204, 0.3);
+    padding-bottom: 0.4rem;
+}
+
+.history-header h3 {
+    margin: 0;
+}
+
+.history-close {
+    background: transparent;
+    border: none;
+    color: #fff6cc;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+}
+
+.history-empty {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.history-list {
     list-style: none;
     padding: 0;
-    margin: 0.5rem 0 0 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 05rem;
+    gap: 0.5rem;
 }
 
 .history-item {
-    background-color: rgba(255, 255, 255, 0.85);
-    padding: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #111;
+    padding: 0.5rem 0.65rem;
     border-radius: 6px;
     font-size: 0.9rem;
     border-left: 4px solid var(--button-color);
