@@ -21,7 +21,6 @@ export default {
         usedSubjects: [],
         totalSubjects: 0,
         hasFinished: false,
-        history: [],
         showHistory: false, 
 
         programs: [
@@ -156,6 +155,24 @@ export default {
             });
         }
     },
+
+    getMoveImpactSymbol: function (move) {
+        if (!Array.isArray(move?.changes) || !this.selectedProgram) {
+            return "";
+        }
+
+        const entry = move.changes.find(c => c.id === this.selectedProgram);
+        if (!entry) return "";
+
+        const diff = entry.newDistance - entry.previousDistance;
+        if (diff < 0) return "+";
+        if (diff > 0) return "-";
+        return "";
+    },
+    
+    getProgramColor: function (programId) {
+        return programId ? `var(--prog-${programId})` : "#111111";
+    },
         
     boxPosition: function (index) {
       const angle = (index / this.programs.length) * 2 * Math.PI - Math.PI / 2;
@@ -174,9 +191,7 @@ export default {
         localStorage.setItem("lang", this.lang);
       socket.emit("getUILabels", this.lang);
     },
-    toggleNav: function () {
-        this.hideNav = !this.hideNav;
-    },
+
     programName: function (id) {
         const labelKeys = {
             E: "program1", ES: "program2", I: "program3", IT: "program4", K: "program5", W: "program6", STS: "program7", F: "program8", Q: "program9", X: "program10"
@@ -186,6 +201,7 @@ export default {
   }
 }
 </script>
+
 
 <template>
     <ResponsiveNav v-bind:hideNav="hideNav">
@@ -280,20 +296,27 @@ export default {
 
         <div class="history-panel">
             <div class="history-header">
-            <h3>{{ uiLabels.history || 'Historik' }}</h3>
-            <button type="button" class="history-close" @click="toggleHistory" aria-label="Stäng historik">
-            close
-            </button>
-        </div>
+                <h3>{{ uiLabels.history || 'Historik' }}</h3>
+            </div>
 
-        <p v-if="history.length === 0" class="history-empty"> Inga drag ännu. </p>
-        <ul v-else class="history-list">
-            <li v-for="move in history" :key="move.id" class="history-item">
-                <strong>{{ move.program }}</strong> valde "{{ move.feeling.toLowerCase() }} <em>{{ move.subject }}"</em>
-            </li>
-        </ul>
+            <p v-if="history.length === 0" class="history-empty"> Inga drag ännu. </p>
+            <ul v-else class="history-list">
+                <li v-for="move in history" :key="move.id" class="history-item">
+                    <span>
+                        <strong>{{ move.program }}</strong> valde "{{ move.feeling.toLowerCase() }} {{ move.subject }}"
+                    </span>
+                    <span
+                        v-if="getMoveImpactSymbol(move)"
+                        class="move-impact"
+                        :style="{ color: getProgramColor(selectedProgram) }"
+                    >
+                        {{ getMoveImpactSymbol(move) }}
+                    </span>
+                </li>
+
+            </ul>
         </div>
-        </aside>
+    </aside>
 
     <PixelAsh />
 </template>
@@ -441,15 +464,6 @@ export default {
     margin: 0;
 }
 
-.history-close {
-    background: transparent;
-    border: none;
-    color: #fff6cc;
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 0.2rem 0.4rem;
-}
-
 .history-empty {
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
@@ -466,6 +480,10 @@ export default {
 }
 
 .history-item {
+    display: flex;
+    justify-content: space-betwwen;
+    align-items: center;
+    gap: 0.5rem;
     background-color: rgba(255, 255, 255, 0.92);
     color: #111;
     padding: 0.5rem 0.65rem;
@@ -474,6 +492,11 @@ export default {
     border-left: 4px solid var(--button-color);
 }
 
+.move-impact {
+    font-size: 1.35rem;
+    font-weight: 900;
+    line-height: 1;
+}
 .arena-box {
     position: relative;
     width: 100%;

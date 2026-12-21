@@ -175,7 +175,8 @@ Data.prototype.applyAttack = function(roomId, subjectStats, { feeling, subject, 
     id: `${Date.now()}-${room.history.length}`,
     program: attackerProgram,
     feeling,
-    subject
+    subject,
+    changes: result.move.changes
   });
 
   return {
