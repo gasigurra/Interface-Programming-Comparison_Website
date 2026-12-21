@@ -22,7 +22,7 @@ export default {
         totalSubjects: 0,
         hasFinished: false,
         history: [],
-        showhistory: false, 
+        showHistory: false, 
 
         programs: [
           { id: "E", distance: 80 },
@@ -289,7 +289,7 @@ export default {
         <p v-if="history.length === 0" class="history-empty"> Inga drag ännu. </p>
         <ul v-else class="history-list">
             <li v-for="move in history" :key="move.id" class="history-item">
-                <strong>{{ move.program }}</strong> {{ move.feeling.toLowerCase() }} <em>{{ move.subject }}</em>
+                <strong>{{ move.program }}</strong> valde "{{ move.feeling.toLowerCase() }} <em>{{ move.subject }}"</em>
             </li>
         </ul>
         </div>
