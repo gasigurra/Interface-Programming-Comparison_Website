@@ -48,5 +48,8 @@
 	"program7": "Engineer in Socio-Technical Systems",
 	"program8": "Engineer in Technical Physics",
 	"program9": "Engineer in Materials Science",
-	"program10": "Engineer in Molecular Biotechnology"
+	"program10": "Engineer in Molecular Biotechnology",
+
+	"resultsTitle": "Final Score",
+	"readMoreAt": "Read more about the program at:"
 }

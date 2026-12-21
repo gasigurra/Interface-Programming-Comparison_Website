@@ -1,12 +1,11 @@
 <template>
-  <h1>{{ uiLabels.resultsTitle || 'SLUTSTÄLLNING' }}</h1>
-  <h2>{{ winnerText }}</h2>
+  <h1>{{ uiLabels.resultsTitle }}</h1>
 
-  <ResponsiveNav v-bind:hideNav="hideNav">
-    <button type="button" class="language_btn" @click="switchLanguage">
-      {{ uiLabels.changeLanguage }}
-    </button>
-  </ResponsiveNav>
+    <ResponsiveNav v-bind:hideNav="hideNav">
+        <button type="button" class="language_btn" v-on:click="switchLanguage">
+            {{ uiLabels.changeLanguage }}
+        </button>
+    </ResponsiveNav>
 
   <div class="section">
     <div class="results-card">
@@ -22,25 +21,26 @@
           :class="{ first: index === 0 }"
         >
           <span class="rank">#{{ index + 1 }}</span>
-          <span class="name">{{ prog.displayName }}</span>
-          <a
-            v-if="prog.homepageUrl"
-            :href="prog.homepageUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="homepage-link"
-          >
-            {{ prog.homepageUrl }}
-          </a>
-          <span class="distance">{{ prog.distance }}</span>
-        </li>
-      </ol>
-    </div>
+
+          <div class="program-info">
+            <span class="name">{{ prog.displayName }}</span>
+            <span v-if="prog.homepageUrl" class="read-more">
+              {{ uiLabels.readMoreAt }}
+              <a
+                :href="prog.homepageUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="homepage-link"
+              >
+              {{ prog.homepageUrl }}
+              </a>
+            </span>
+            </div>
+          </li>
+        </ol>
+      </div>
 
     <div class="actions">
-      <button type="button" class="btn-primary" @click="rematch">
-        {{ uiLabels.rematch || 'Returmatch' }}
-      </button>
       <button type="button" class="btn-primary" @click="newGame">
         {{ uiLabels.newGame || 'Ny match' }}
       </button>
@@ -78,49 +78,25 @@ export default {
       return this.programs
         .map((prog) => {
           const entry = this.findProgramEntry(prog);
-          const nameObj = prog?.name || entry?.name;
-          const displayName =
-            (typeof nameObj === 'object' && (nameObj?.[this.lang] || nameObj?.sv || nameObj?.en)) ||
-            prog?.name ||
-            entry?.name ||
-            prog?.id ||
-            'Okänt program';
+          if (!entry) return null;
 
-          const rawUrl =
-            prog?.programhemsida ||
-            prog?.name?.programhemsida ||
-            entry?.name?.programhemsida ||
-            entry?.programhemsida ||
-            '';
-          const homepageUrl = rawUrl
-            ? /^https?:\/\//i.test(rawUrl)
-              ? rawUrl
-              : `https://${rawUrl}`
-            : '';
-
+          const name = entry.name;
           const distance =
-            typeof prog?.distance === 'number'
-              ? prog.distance
-              : typeof prog?.hp === 'number'
-                ? 100 - prog.hp
-                : 999;
+            typeof prog.distance === 'number' ? prog.distance : 100 - (prog.hp ?? 0);
 
           return {
-            ...prog,
-            displayName,
-            homepageUrl,
+            nickname: name.nickname,
+            fullName: name[this.lang],
+            displayName: `${name.nickname}, ${name[this.lang]}`,
+            homepageUrl: name.programhemsida,
             distance
           };
         })
+        .filter(Boolean)
         .sort((a, b) => a.distance - b.distance)
         .slice(0, 10);
-    },
-    winnerText: function () {
-      const top = this.topTenPrograms[0];
-      if (!top) return '';
-      return `${uiLabelsOrFallback(this.uiLabels.winner, 'Vinnare')}: ${top.displayName}`;
     }
-  },
+    },
   created: function () {
     this.roomId = String(this.$route.params.id || 'TEST').trim().toUpperCase();
     this.loadSavedResults();
@@ -172,20 +148,26 @@ export default {
       }
     },
     findProgramEntry: function (prog) {
-      if (!prog || !allProgramsData) return null;
-      if (Array.isArray(allProgramsData)) {
-        return allProgramsData.find((item) => item?.id === prog.id) || null;
-      }
-      return allProgramsData[prog.id] || null;
-    },
-    rematch: function () {
-      const program = this.$route.query?.program;
-      this.$router.push({
-        name: 'ArenaView',
-        params: { id: this.roomId },
-        query: program ? { program } : {}
-      });
-    },
+  if (!prog || !allProgramsData) return null;
+
+  if (Array.isArray(allProgramsData)) {
+    return (
+      allProgramsData.find(
+        (item) => item?.id === prog.id || item?.name?.nickname === prog.id
+      ) || null
+    );
+  }
+
+  if (allProgramsData[prog.id]) {
+    return allProgramsData[prog.id];
+  }
+
+  return (
+    Object.values(allProgramsData).find(
+      (item) => item?.name?.nickname === prog.id
+    ) || null
+  );
+},
     newGame: function () {
       this.$router.push({ name: 'Start' });
     },
@@ -240,14 +222,32 @@ h2 {
 
 .result-item {
   display: grid;
-  grid-template-columns: 56px 1fr auto auto;
+  grid-template-columns: 56px 1fr;
   gap: 12px;
   align-items: center;
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-radius: 8px;
   background: #ffddce;
   color: #280000;
   font-size: 1.2rem;
+}
+
+.program-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.read-more {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.homepage-link {
+  color: #4a0812;
+  font-size: 0.95rem;
+  word-break: break-all;
 }
 
 .result-item.first {
