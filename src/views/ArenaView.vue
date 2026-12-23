@@ -21,7 +21,6 @@ export default {
         usedSubjects: [],
         totalSubjects: 0,
         hasFinished: false,
-        history: [],
         showhistory: false, 
 
         programs: [
@@ -123,9 +122,9 @@ export default {
         this.showHistory = !this.showHistory;
       },
 
-      toggleNav: function () {
-        this.hideNav = !this.hideNav;
-      },
+    toggleNav: function () {
+      this.hideNav = !this.hideNav;
+    },
 
     checkGameOver: function () {
         if (
@@ -174,99 +173,88 @@ export default {
         localStorage.setItem("lang", this.lang);
       socket.emit("getUILabels", this.lang);
     },
-    toggleNav: function () {
-        this.hideNav = !this.hideNav;
-    },
+
     programName: function (id) {
         const labelKeys = {
             E: "program1", ES: "program2", I: "program3", IT: "program4", K: "program5", W: "program6", STS: "program7", F: "program8", Q: "program9", X: "program10"
         };
         return this.uiLabels[labelKeys[id]];
+    },
+    isMyProgram: function (id) {
+    return Boolean(this.selectedProgram) && id === this.selectedProgram;
     }
   }
 }
 </script>
 
 <template>
+  <header class="arena-header">
+    <div class="arena-title-group">
+      <h1> ARENAN </h1>
+      <p> {{ uiLabels.code }}: {{ roomId }}</p>
+    </div>
+
     <ResponsiveNav v-bind:hideNav="hideNav">
         <button type="button" class="language_btn" v-on:click="switchLanguage">
             {{ uiLabels.changeLanguage }}
         </button>
     </ResponsiveNav>
+    </header>
 
-    <h1> ARENAN </h1>
-    <div class="page-layout">
+    <main class="arena-shell">
+      <section class="arena-left">
+              <div class="arena-box">
+                <div class="circle"></div>
+                  <div class="smallercircle"></div>
+                    <div v-for="(program, index) in programs"
+                        v-bind:key="program.id"
+                        class="program-box"
+                        :class="[program.id, { 'my-program': isMyProgram(program.id) }]"
+                        v-bind:style="boxPosition(index)"
+                        v-bind:title="programName(program.id)">
+                        {{ program.id }}
+                    </div>
+              </div>
+      </section>
+    
+      <section class="panel attack-panel">
+        <div class="feelings-row">
+            <h2>{{ uiLabels.chooseattack }}</h2>
+            <button
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')"> {{ uiLabels.love }} </button>
+            <button
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')"> {{ uiLabels.like }} </button>
+            <button
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')"> {{ uiLabels.dislike }} </button>
+            <button
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')"> {{ uiLabels.hate }} </button>
+        </div> 
 
-        <div class= "vänster-kolumn">
-
-            <div class="box buttonFeelingsSubjects">
-                <div class="feelings-row">
-                    <h2>{{ uiLabels.chooseattack }}</h2>
-                    <button
-                    type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')"> {{ uiLabels.love }} </button>
-                    <button
-                   type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')"> {{ uiLabels.like }} </button>
-                   <button
-                   type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')"> {{ uiLabels.dislike }} </button>
-                    <button
-                   type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')"> {{ uiLabels.hate }} </button>
-                    </div> 
-
-                 <div class="subjects">
-                    <h2>{{ uiLabels.choosesubject }}</h2>
-                    <OneSubject
-                    v-bind:lang="lang"
-                    v-bind:ui-labels="uiLabels"
-                    v-bind:selected="selectedSubject"
-                    v-bind:used-subjects="usedSubjects"
-                    v-on:choose="selectSubject"
-                    v-on:subjects-loaded="totalSubjects = $event"
-                    />
-                </div>
-
-                <div class="attack-action">
-                    <button
-                    type="button"
-                    class="small_btn attack_btn"
-                    :disabled="!selectedFeeling || !selectedSubject"
-                    @click="submitAttack"
-                    >
-                    {{ uiLabels.confirmAttack || 'Skicka attack' }}
-                    </button>
-                    <p v-if="errorMessage" class="attack-error" role="alert">{{ errorMessage }}</p>
-                </div>
-            
-            </div>
-
-            <div class= "box spelplanen">
-            <div class="arena-box">
-            <div class="circle"></div>
-            <div class="smallercircle"></div>
-            <div v-for="(program, index) in programs"
-                 v-bind:key="program.id"
-                 class="program-box"
-                 v-bind:style="boxPosition(index)"
-                 v-bind:title="programName(program.id)">
-                {{ program.id }}
-            </div>
-            </div>
-            </div>
+        <div class="subjects">
+            <h2>{{ uiLabels.choosesubject }}</h2>
+            <OneSubject
+            v-bind:lang="lang"
+            v-bind:ui-labels="uiLabels"
+            v-bind:selected="selectedSubject"
+            v-bind:used-subjects="usedSubjects"
+            v-on:choose="selectSubject"
+            v-on:subjects-loaded="totalSubjects = $event"
+            />
         </div>
 
-        <div class="höger-kolumn">
-
-            <div class="box code-box">
-                <p> {{ uiLabels.code }}: {{ roomId }}</p>
-                <p class="selected-program">{{ uiLabels.chosenprogram || 'Valt program' }}: {{ selectedProgram || '-' }}</p>
-                <p>KOD: {{ roomId }}</p>
-            </div>
-            <div class="box turordning">
-                <p>Vems tur är det:</p>
-            </div>
-            
+        <div class="attack-action">
+            <button
+            type="button"
+            class="small_btn attack_btn"
+            :disabled="!selectedFeeling || !selectedSubject"
+            @click="submitAttack"
+            >
+            {{ uiLabels.confirmAttack || 'Skicka attack' }}
+            </button>
+            <p v-if="errorMessage" class="attack-error" role="alert">{{ errorMessage }}</p>
         </div>
-
-    </div>
+      </section>
+    </main>
 
     <aside class="history-drawer" :class="{ open: showHistory }">
         <button
@@ -293,7 +281,7 @@ export default {
             </li>
         </ul>
         </div>
-        </aside>
+    </aside>
 
     <PixelAsh />
 </template>
@@ -301,40 +289,110 @@ export default {
 
 <style scoped>
 
-.page-layout {
-    display: flex;
-    gap:0;
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    box-sizing: border-box;
-    font-family: sans-serif;
-    color: black
+/* Compact top bar */
+.arena-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem 0.25rem;
+  background: transparent; /* overrides global header bar if you want it floating */
 }
 
-.vänster-kolumn{
-    flex: 4;
-    display: flex;
-    flex-direction: column;
-    gap: 1 rem;
+.arena-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.höger-kolumn{
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1 rem;
+.arena-title-group h1 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin: 0;
 }
 
-.box {
-    padding:1rem;
+.room-code {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Two-column main layout */
+.arena-shell {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.1fr) minmax(320px, 0.9fr);
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem 1rem;
+  min-height: calc(100vh - 90px);
+  box-sizing: border-box;
+}
+
+.arena-left {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.arena-box {
+  position: relative;
+  width: min(68vh, 500px);
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+/* Right-side attack console */
+.attack-panel {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.attack-panel h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.feelings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.feelings-grid .small_btn {
+  margin: 0;
+  min-height: 44px;
+}
+
+/* Ensures OneSubject wraps neatly inside the right column */
+.subjects :deep(div),
+.subjects :deep(ul) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.attack_btn {
+  width: 100%;
+  margin: 0; 
+  background-color: #991b1b;
+  color: #fff6cc;
+}
+
+.attack-error {
+  color: #ff8a80;
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
 }
 
 .small_btn {
-    font-size: 30px;
-    padding: 5px;
+    min-height: 50px;
     margin: 10px;
-    gap: 10px;
 }
 
 .small_btn.active {
@@ -350,27 +408,45 @@ export default {
     background-color: #fff6cc;
 }
 
-.buttonFeelingsSubjects {
-    min-height: 450 px;
-}
-
 .attack-error {
     color: #b91c1c;
     margin-top: 0.25rem;
 }
 
-.spelplanen {
-    flex: 1;
-    min-height: 450 px;
+.circle {
+    position: absolute;
+    inset: 5%;
+    border: 3px solid #ff1a1a;
+    background-color: #5c0626;
+    border-radius: 50%;
 }
 
-.code-box {
-    text-align: center;
+.smallercircle {
+    position: absolute;
+    inset: 38%;
+    border: 2px solid rgba(144, 238, 144, 0.7);
+    background-color: rgba(74, 222, 128, 0.35);
+    border-radius: 50%;
+    pointer-events: none; /* Gör att den inte blockerar klick */
 }
 
-.turordning {
-    min-height: 150 px;
-    margin: 1 rem;
+.program-box {
+    position: absolute;
+    color: #280000;
+    transform: translate(-50%, -50%);
+    padding: 0.3rem 0.6rem;
+    background-color: white;
+    border: 2px solid var(--theme-fg-color);
+    border-radius: 6px;
+    transition: left 0.5s, top 0.5s;
+}
+
+.program-box.my-program {
+  border: 3px solid #fff6cc;
+  box-shadow:
+    0 0 12px rgba(255, 223, 100, 0.9),
+    0 0 24px rgba(255, 195, 50, 0.55),
+    inset 0 0 8px rgba(255, 255, 255, 0.35);
 }
 
 .history-drawer {
@@ -474,38 +550,4 @@ export default {
     border-left: 4px solid var(--button-color);
 }
 
-.arena-box {
-    position: relative;
-    width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1;
-    margin: 0 auto;
-}
-
-.circle {
-    position: absolute;
-    inset: 5%;
-    border: 3px solid #ff1a1a;
-    background-color: #5c0626;
-    border-radius: 50%;
-}
-
-.smallercircle {
-    position: absolute;
-    inset: 38%;
-    border: 2px solid rgba(144, 238, 144, 0.7);
-    background-color: rgba(74, 222, 128, 0.35);
-    border-radius: 50%;
-    pointer-events: none; /* Gör att den inte blockerar klick */
-}
-
-.program-box {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    padding: 0.3rem 0.6rem;
-    background-color: white;
-    border: 2px solid var(--theme-fg-color);
-    border-radius: 6px;
-    transition: left 0.5s, top 0.5s;
-}
 </style>

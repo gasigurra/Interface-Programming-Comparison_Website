@@ -89,6 +89,12 @@ import subjectsData from '../../server/data/the_subjects.json';
   background-color: red;
 }
 
+.small_btn {
+    min-height: 50px;
+    margin: 10px;
+    gap: 10px;
+}
+
 .small_btn.active {
   background: #fff6cc;
   color: #280000;
