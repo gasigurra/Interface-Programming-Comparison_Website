@@ -416,29 +416,45 @@ export default {
 .circle {
     position: absolute;
     inset: 5%;
-    border: 3px solid #ff1a1a;
-    background-color: #5c0626;
     border-radius: 50%;
+    border: 3px solid var(--theme-bg-start);
+    background:
+      radial-gradient(
+        circle at center,
+        rgba(40, 0, 0, 0.92) 0%,
+        rgba(151, 14, 14, 0.72) 68%,
+        rgba(40, 0, 0, 0.95) 100%
+      );
+    box-shadow:
+      0 0 28px rgba(255, 109, 42, 0.25),
+      inset 0 0 36px rgba(0, 0, 0, 0.75);
 }
 
 .smallercircle {
     position: absolute;
     inset: 38%;
-    border: 2px solid rgba(144, 238, 144, 0.7);
-    background-color: rgba(74, 222, 128, 0.35);
     border-radius: 50%;
+    border: 2px dashed rgba(255, 221, 206, 0.55);
+    background: radial-gradient(
+      circle at center,
+      rgba(255, 109, 42, 0.22) 0%,
+      rgba(40, 0, 0, 0.45) 100%
+    );
     pointer-events: none; /* Gör att den inte blockerar klick */
 }
 
 .program-box {
-    position: absolute;
-    color: #280000;
-    transform: translate(-50%, -50%);
-    padding: 0.3rem 0.6rem;
-    background-color: white;
-    border: 2px solid var(--theme-fg-color);
-    border-radius: 6px;
-    transition: left 0.5s, top 0.5s;
+  position: absolute;
+  z-index: 2;
+  color: var(--accent-color);
+  background-color: #ffddce;
+  border: 2px solid var(--accent-color);
+  border-radius: var(--radius-btn);
+  padding: 0.25rem 0.55rem;
+  font-weight: bold;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 0 #4a0812;
+  transition: left 0.5s, top 0.5s;
 }
 
 .program-box.my-program {
@@ -448,6 +464,17 @@ export default {
     0 0 24px rgba(255, 195, 50, 0.55),
     inset 0 0 8px rgba(255, 255, 255, 0.35);
 }
+
+.program-box.E   { border-color: var(--prog-E); }
+.program-box.ES  { border-color: var(--prog-ES); }
+.program-box.I   { border-color: var(--prog-I); }
+.program-box.IT  { border-color: var(--prog-IT); }
+.program-box.K   { border-color: var(--prog-K); }
+.program-box.W   { border-color: var(--prog-W); }
+.program-box.STS { border-color: var(--prog-STS); }
+.program-box.F   { border-color: var(--prog-F); }
+.program-box.Q   { border-color: var(--prog-Q); }
+.program-box.X   { border-color: var(--prog-X); }
 
 .history-drawer {
     position: fixed;
