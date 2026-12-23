@@ -24,6 +24,10 @@
 	"roomnotfound": "Rummet hittades inte",
 	"code": "Kod",
 	"history": "Historik",
+	"yourTurn": "Din tur",
+	"currentTurn": "Tur",
+	"notYourTurn": "Det är inte din tur.",
+	"subjectAlreadyUsed": "Detta ämne har redan använts.",
 
 	"love": "Älskar",
 	"like": "Gillar",

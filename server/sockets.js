@@ -4,6 +4,12 @@ function getRoomId(data, payload) {
 }
 
 function sockets(io, socket, data, staticData) {
+  const broadcastTurnTimeout = (roomId, arenaState) => {
+    if (arenaState) {
+      io.to(roomId).emit('arenaStateUpdate', arenaState);
+    }
+  };
+
   socket.on('getUILabels', function(lang) {
     socket.emit('uiLabels', staticData.getUILabels(lang));
   });
@@ -22,6 +28,7 @@ function sockets(io, socket, data, staticData) {
 
   socket.on('joinRoom', function(payload) {
     const roomId = getRoomId(data, payload);
+    const playerToken = typeof payload === 'object' ? payload?.playerToken : undefined;
 
     if (!roomId) {
       socket.emit('roomError', {
@@ -49,8 +56,9 @@ function sockets(io, socket, data, staticData) {
     }
 
     socket.join(roomId);
+    data.bindPlayerSocket(roomId, playerToken, socket.id);
     socket.emit('roomJoined', { roomId });
-    socket.emit('selectedProgramsUpdate', data.getSelectedPrograms(roomId));
+    io.to(roomId).emit('selectedProgramsUpdate', data.getSelectedPrograms(roomId));
   });
 
   socket.on('leaveRoom', function(payload) {
@@ -59,8 +67,9 @@ function sockets(io, socket, data, staticData) {
       return;
     }
 
+    const playerToken = typeof payload === 'object' ? payload?.playerToken : undefined;
     socket.leave(roomId);
-    const updated = data.leaveRoom(roomId, socket.id);
+    const updated = data.leaveRoom(roomId, playerToken, socket.id);
     io.to(roomId).emit('selectedProgramsUpdate', updated);
   });
 
@@ -77,13 +86,14 @@ function sockets(io, socket, data, staticData) {
       return;
     }
 
-    const updated = data.selectProgram(roomId, socket.id, d.program);
+    const updated = data.selectProgram(roomId, d.playerToken, socket.id, d.program);
     io.to(roomId).emit('selectedProgramsUpdate', updated);
   });
 
   socket.on('startGame', function(payload) {
     const roomId = getRoomId(data, payload);
-    if (!data.startGame(roomId)) {
+    const result = data.startGame(roomId, broadcastTurnTimeout);
+    if (!result.ok) {
       socket.emit('roomError', {
         code: 'NOT_FOUND',
         message: 'Rummet hittades inte.'
@@ -91,13 +101,20 @@ function sockets(io, socket, data, staticData) {
       return;
     }
 
-    io.to(roomId).emit('startGame');
+    if (!result.alreadyStarted) {
+      io.to(roomId).emit('startGame');
+    }
   });
 
   socket.on('joinArena', function(payload) {
     const roomId = getRoomId(data, payload);
-    const arenaState = data.getArenaState(roomId);
-    if (!arenaState) {
+    const playerToken = typeof payload === 'object' ? payload?.playerToken : undefined;
+    const joined = data.joinArena(
+      roomId,
+      { playerToken, socketId: socket.id },
+      broadcastTurnTimeout
+    );
+    if (!joined) {
       socket.emit('roomError', {
         code: 'NOT_FOUND',
         message: 'Rummet hittades inte.'
@@ -106,7 +123,8 @@ function sockets(io, socket, data, staticData) {
     }
 
     socket.join(roomId);
-    socket.emit('arenaStateUpdate', arenaState);
+    socket.emit('playerAssignment', { program: joined.assignedProgram });
+    socket.emit('arenaStateUpdate', joined.state);
   });
 
   socket.on('submitAttack', function(payload = {}) {
@@ -119,22 +137,32 @@ function sockets(io, socket, data, staticData) {
       return;
     }
 
-    const updated = data.applyAttack(roomId, staticData.getSubjectStats(), {
-      feeling: payload.feeling,
-      subject: payload.subject,
-      program: payload.program,
-      socketId: socket.id
-    });
+    const result = data.applyAttack(
+      roomId,
+      staticData.getSubjectStats(),
+      {
+        feeling: payload.feeling,
+        subject: payload.subject,
+        program: payload.program,
+        playerToken: payload.playerToken,
+        socketId: socket.id
+      },
+      broadcastTurnTimeout
+    );
 
-    if (!updated) {
-      socket.emit('attackError', {
-        code: 'INVALID_ATTACK',
-        message: 'Ogiltig känsla eller ämne.'
-      });
+    if (result.error) {
+      socket.emit('attackError', result.error);
       return;
     }
 
-    io.to(roomId).emit('arenaStateUpdate', updated);
+    io.to(roomId).emit('arenaStateUpdate', result.state);
+  });
+
+  socket.on('gameFinished', function(payload) {
+    const roomId = getRoomId(data, payload);
+    if (roomId) {
+      data.finishGame(roomId);
+    }
   });
 
   socket.on('disconnect', function() {

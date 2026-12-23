@@ -24,6 +24,10 @@
 	"roomnotfound": "Room not found",
 	"code": "Code",
 	"history": "History",
+	"yourTurn": "Your turn",
+	"currentTurn": "Turn",
+	"notYourTurn": "It is not your turn.",
+	"subjectAlreadyUsed": "This subject has already been used.",
 
 	"love": "Love",
 	"like": "Like",

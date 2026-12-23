@@ -52,7 +52,7 @@
 
 
 <script>
-import { socket } from '@/socket';
+import { socket, getPlayerToken } from '@/socket';
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import PixelAsh from '../components/PixelAsh.vue';
 
@@ -67,6 +67,7 @@ export default {
       programs: ['E', 'ES', 'I', 'IT', 'K', 'W', 'STS', 'F', 'Q', 'X'],
       roomId: String(this.$route.params.id || 'TEST').trim().toUpperCase(),
       takenPrograms: {},
+      playerToken: getPlayerToken(),
       mySocketId: socket.id || null,
       errorMessage: '',
       goingToArena: false,
@@ -90,7 +91,7 @@ export default {
   created() {
     this.handleConnect = () => {
       this.mySocketId = socket.id;
-      socket.emit('joinRoom', this.roomId);
+      socket.emit('joinRoom', { roomId: this.roomId, playerToken: this.playerToken });
     };
     this.handleRoomJoined = ({ roomId }) => {
       this.roomId = roomId;
@@ -123,7 +124,7 @@ export default {
 
     if (socket.connected) {
       this.mySocketId = socket.id;
-      socket.emit('joinRoom', this.roomId);
+      socket.emit('joinRoom', { roomId: this.roomId, playerToken: this.playerToken });
     }
 
     socket.emit('getUILabels', this.lang);
@@ -131,7 +132,7 @@ export default {
 
   beforeUnmount() {
     if (!this.goingToArena && !this.errorMessage) {
-      socket.emit('leaveRoom', this.roomId);
+      socket.emit('leaveRoom', { roomId: this.roomId, playerToken: this.playerToken });
     }
     socket.off('connect', this.handleConnect);
     socket.off('roomJoined', this.handleRoomJoined);
@@ -143,7 +144,11 @@ export default {
 
   methods: {
     chooseProgram(program) {
-      socket.emit('selectProgram', { roomId: this.roomId, program });
+      socket.emit('selectProgram', {
+        roomId: this.roomId,
+        program,
+        playerToken: this.playerToken
+      });
     },
     isTakenByOther(program) {
       const owner = this.takenPrograms[program];

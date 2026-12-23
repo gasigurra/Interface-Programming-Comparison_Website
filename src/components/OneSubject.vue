@@ -11,6 +11,10 @@ import subjectsData from '../../server/data/the_subjects.json';
     usedSubjects: {
       type: Array,
       default: () => []
+    },
+    disabled: {
+      type: Boolean,
+      default: false
     }
   },
   data: function () {
@@ -46,7 +50,7 @@ import subjectsData from '../../server/data/the_subjects.json';
       subject;
     },
     chooseSubject: function (subject) {
-      if (this.usedSubjects.includes(subject)) {
+      if (this.disabled || this.usedSubjects.includes(subject)) {
         return;
       }
       this.selectedSubject = subject;
@@ -70,7 +74,7 @@ import subjectsData from '../../server/data/the_subjects.json';
           active: selectedSubject === subject,
           used: usedSubjects.includes(subject)
           }"
-          :disabled="usedSubjects.includes(subject)"
+          :disabled="disabled || usedSubjects.includes(subject)"
         @click="chooseSubject(subject)">
         {{ subjectLabel(subject) }}
         </button>
