@@ -2,7 +2,7 @@
 	"fightforyourprogram": "Fight for your program",
 	"createanewgame": "Create a new game",
 	"joingame": "Join an existing game:",
-	"placeholderGameID": "Enter Game ID + ⏎",
+	"placeholderGameID": "Enter Room Code + ⏎",
 	"invite": "Invite players with this link:",
 	"createRoom": "Create room",
 	"joinRoom": "Join room",
@@ -16,7 +16,7 @@
 	"chooseprogram": "Choose program",
 	"chosenprogram": "Chosen program",
 	"gotoarena": "Go to arena",
-	"gotolobby": "Go to lobby",
+	"gotolobby": "Go back to lobby",
 	"notchosen": "No program chosen",
 	"welcometothearena": "Welcome to the arena",
 	"confirmAttack": "Send attack",
@@ -55,5 +55,11 @@
 	"program10": "Engineer in Molecular Biotechnology",
 
 	"resultsTitle": "Final Score",
-	"readMoreAt": "Read more about the program at:"
+	"readMoreAt": "Read more about the program at:",
+
+	"helpTitle": "How to play",
+	"helpText1": "Start by creating a game and invite your friends, or join your friend's game by entering your friend's room code.",
+	"helpText2": "Choose a program to play as. When all players have chosen a program you can start the game.",
+	"helpText3": "Choose attacks to influence how the programs move in the arena. If you choose an attack that favours your program it will move towards the center. The program that is closest to the center when all attacks have been sent wins.",
+	"helpText4": "Good luck!"
 }

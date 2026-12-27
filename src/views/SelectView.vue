@@ -1,9 +1,12 @@
 <template>
   
     <ResponsiveNav v-bind:hideNav="hideNav">
-        <button type = "button" class = "language_btn" v-on:click="switchLanguage">
-          {{ uiLabels.changeLanguage }}
-        </button>
+        <div class="top-button">
+          <HelpButton v-bind:uiLabels="uiLabels" />
+          <button type="button" class="language_btn" v-on:click="switchLanguage">
+            {{ uiLabels.changeLanguage }}
+          </button>
+        </div>
     </ResponsiveNav>
     <div>
       <p>{{ uiLabels.roomcode }}: {{ roomId }}</p>
@@ -37,11 +40,11 @@
 
     <section class="panel actions-box">
       <div class="lobby-actions">
-        <button v-if="!errorMessage" type="button" class="arena_btn btn-primary" :disabled="!selectedProgram" @click="goToArena">
-          {{ uiLabels.gotoarena }}
-        </button>
         <button type="button" class="start_btn" @click="goToStart">
           {{ uiLabels.gotolobby }}
+        </button>
+        <button v-if="!errorMessage" type="button" class="arena_btn btn-primary" :disabled="!selectedProgram" @click="goToArena">
+          {{ uiLabels.gotoarena }}
         </button>
       </div>
     </section>
@@ -55,12 +58,14 @@
 import { socket, getPlayerToken } from '@/socket';
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import PixelAsh from '../components/PixelAsh.vue';
+import HelpButton from '@/components/HelpButton.vue';
 
 export default {
   name: 'SelectView',
   components: {
     ResponsiveNav,
-    PixelAsh
+    PixelAsh,
+    HelpButton
   },
   data() {
     return {

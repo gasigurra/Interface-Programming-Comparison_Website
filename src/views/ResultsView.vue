@@ -2,9 +2,12 @@
   <h1>{{ uiLabels.resultsTitle }}</h1>
 
     <ResponsiveNav v-bind:hideNav="hideNav">
-        <button type="button" class="language_btn" v-on:click="switchLanguage">
+        <div class="top-button">
+          <HelpButton v-bind:uiLabels="uiLabels" />
+          <button type="button" class="language_btn" v-on:click="switchLanguage">
             {{ uiLabels.changeLanguage }}
-        </button>
+          </button>
+        </div>
     </ResponsiveNav>
 
   <div class="section">
@@ -56,12 +59,14 @@ import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import PixelAsh from '@/components/PixelAsh.vue';
 import { socket } from '@/socket';
 import allProgramsData from '../../server/data/all_programs.json';
+import HelpButton from '@/components/HelpButton.vue';
 
 export default {
   name: 'ResultsView',
   components: {
     ResponsiveNav,
-    PixelAsh
+    PixelAsh,
+    HelpButton
   },
   data: function () {
     return {
