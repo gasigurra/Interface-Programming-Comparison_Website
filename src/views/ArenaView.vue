@@ -408,6 +408,10 @@ export default {
     background-color: #fff6cc;
 }
 
+.attack_btn:hover {
+    background-color: #c81e1e;
+}
+
 .attack-error {
     color: #b91c1c;
     margin-top: 0.25rem;

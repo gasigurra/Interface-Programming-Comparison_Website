@@ -22,6 +22,19 @@
       </form>
   </div>
 
+  <section class = "panel playing_info">
+    <div class = "info_text">
+      <h3>
+        {{ uiLabels.howtoplay }} 
+      </h3>
+      <ol class="howto-list">
+        <li>{{ uiLabels.playpointone }}</li>
+        <li>{{ uiLabels.playpointtwo }}</li>
+        <li>{{ uiLabels.playpointthree }}</li>
+      </ol>
+    </div>
+  </section>
+
   <p role="alert" class="error-message">{{ errorMessage }}</p>
   <PixelAsh />
   
@@ -109,6 +122,7 @@ export default {
   justify-content: center;
   gap: 32px;
   flex-wrap: wrap;
+  margin-bottom: 6rem;
 }
 
 h1 {
@@ -117,19 +131,61 @@ h1 {
 
 h2 {
   margin-top: 0;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem;
 }
 
-.hamburger {
-  color: white;
-  width: 1em;
+.playing_info {
+  max-width: 760px;
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.info_text h3 {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.45rem;
+  color: #ffddce;
+  border-bottom: 1px solid var(--surface-border);
+  letter-spacing: 0.08em;
+}
+
+.howto-list {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
   display: flex;
-  align-items: center;
-  justify-content: left;
-  padding: 0.5rem;
-  height: 2rem;
-  cursor: pointer;
-  font-size: 1.5rem;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.howto-list li {
+  counter-increment: step;
+  text-align: left;
+  position: relative;
+  padding-left: 2.6rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--text-muted-light);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.howto-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-btn);
+  background: var(--cta-gradient);
+  border: 1px solid #ffddce;
+  color: var(--text-light);
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 3px 0 #4a0812;
 }
 
 .btn-primary,
@@ -176,17 +232,4 @@ h2 {
   color: #280000;
 }
 
-@media screen and (max-width: 50em) {
-  .hamburger::before {
-    content: "☰";
-  }
-
-  .close::before {
-    content: "✕";
-  }
-
-  .hide {
-    left: -12em;
-  }
-}
 </style>

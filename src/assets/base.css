@@ -148,9 +148,6 @@ p {
 .btn-secondary:hover:not(:disabled),
 .language_btn:hover:not(:disabled) {
   transform: translateY(2px);
-  box-shadow:
-    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
-    0 8px 0 #4a0812;
 }
 
 .btn-primary:disabled,
