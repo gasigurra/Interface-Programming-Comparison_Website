@@ -3,10 +3,11 @@ import OneSubject from '@/components/OneSubject.vue';
 import { socket, getPlayerToken } from '@/socket';
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import PixelAsh from '@/components/PixelAsh.vue';
+import HelpButton from '@/components/HelpButton.vue';
 
 export default {
   name: 'ArenaView',
-  components: { OneSubject, ResponsiveNav, PixelAsh },
+  components: { OneSubject, ResponsiveNav, PixelAsh, HelpButton },
   data: function () {
     return {
         selectedSubject: null,
@@ -284,9 +285,12 @@ export default {
     </div>
 
     <ResponsiveNav v-bind:hideNav="hideNav">
-        <button type="button" class="language_btn" v-on:click="switchLanguage">
+        <div class="top-button">
+          <HelpButton v-bind:uiLabels="uiLabels" />
+          <button type="button" class="language_btn" v-on:click="switchLanguage">
             {{ uiLabels.changeLanguage }}
-        </button>
+          </button>
+        </div>
     </ResponsiveNav>
     </header>
 

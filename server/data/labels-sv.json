@@ -2,11 +2,11 @@
 	"fightforyourprogram": "Fighta för ditt program",
 	"createanewgame": "Skapa ett nytt spel",
 	"joingame": "Gå med i ett befintligt spel:",
-	"placeholderGameID": "Ange spel-ID + ⏎",
 	"howtoplay": "Hur spelet går till",
 	"playpointone": "Skapa ett nytt spel eller delta i ett befintligt genom att ange spel-id och tryck enter",
 	"playpointtwo":"Välj ett program, ett program per spelare",
 	"playpointthree":"Strid för ditt program! Välj typ av attack samt ämne som du tror gynnar ditt program och/eller saboterar för motståndarna",
+	"placeholderGameID": "Ange rumskod + ⏎",
 	"invite": "Bjud in spelare med den här länken:",
 	"createRoom": "Skapa rum",
 	"joinRoom": "Gå med i rummet",
@@ -20,7 +20,7 @@
 	"chooseprogram": "Välj program",
 	"chosenprogram": "Valt program",
 	"gotoarena": "Gå till arenan",
-	"gotolobby": "Gå till lobbyn",
+	"gotolobby": "Gå tillbakatill lobbyn",
 	"notchosen": "Inget valt program",
 	"welcometothearena": "Välkommen till arenan",
 	"confirmAttack": "Skicka attack",
@@ -59,5 +59,12 @@
 	"program10": "Civilingenjör i molykelärbioteknik",
 
 	"resultsTitle": "Slutställning",
-	"readMoreAt": "Läs mer om programmet på:"
+	"readMoreAt": "Läs mer om programmet på:",
+
+	"helpTitle": "Hur man spelar",
+	"helpText1": "Börja med att skapa ett spel och bjud in dina vänner, eller gå med i din väns spel genom att skriva in din väns rumskod.",
+	"helpText2": "Välj ett program att spela som. När alla spelare valt ett program kan du starta spelet.",
+	"helpText3": "Turas om att välj attacker för att påverka hur programmen rör sig i arenan. Väljer du en attack som stämmer för ditt program kommer det att röra sig mot mitten. Det program som är närmast mitten när alla attacker har skickats vinner.",
+	"helpText4": "Lyka till!"
+
 }
