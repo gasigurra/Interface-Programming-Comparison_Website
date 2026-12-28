@@ -28,6 +28,10 @@
 	"roomnotfound": "Rummet hittades inte",
 	"code": "Kod",
 	"history": "Historik",
+	"yourTurn": "Din tur",
+	"currentTurn": "Tur",
+	"notYourTurn": "Det är inte din tur.",
+	"subjectAlreadyUsed": "Detta ämne har redan använts.",
 
 	"love": "Älskar",
 	"like": "Gillar",
@@ -52,5 +56,8 @@
 	"program7": "Civilingenjör i system i teknik och samhälle",
 	"program8": "Civilingenjör i teknisk fysik",
 	"program9": "Civilingenjör i materialvetenskap",
-	"program10": "Civilingenjör i molykelärbioteknik"
+	"program10": "Civilingenjör i molykelärbioteknik",
+
+	"resultsTitle": "Slutställning",
+	"readMoreAt": "Läs mer om programmet på:"
 }

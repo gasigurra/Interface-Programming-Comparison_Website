@@ -28,6 +28,10 @@
 	"roomnotfound": "Room not found",
 	"code": "Code",
 	"history": "History",
+	"yourTurn": "Your turn",
+	"currentTurn": "Turn",
+	"notYourTurn": "It is not your turn.",
+	"subjectAlreadyUsed": "This subject has already been used.",
 
 	"love": "Love",
 	"like": "Like",
@@ -52,5 +56,8 @@
 	"program7": "Engineer in Socio-Technical Systems",
 	"program8": "Engineer in Technical Physics",
 	"program9": "Engineer in Materials Science",
-	"program10": "Engineer in Molecular Biotechnology"
+	"program10": "Engineer in Molecular Biotechnology",
+
+	"resultsTitle": "Final Score",
+	"readMoreAt": "Read more about the program at:"
 }

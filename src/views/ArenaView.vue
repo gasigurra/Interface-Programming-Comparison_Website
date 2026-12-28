@@ -1,6 +1,6 @@
 <script>
 import OneSubject from '@/components/OneSubject.vue';
-import { socket } from '@/socket';
+import { socket, getPlayerToken } from '@/socket';
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import PixelAsh from '@/components/PixelAsh.vue';
 
@@ -12,6 +12,7 @@ export default {
         selectedSubject: null,
         selectedFeeling: null,
         selectedProgram: "",
+        playerToken: getPlayerToken(),
         roomId: "",
         uiLabels: {},
         lang: localStorage.getItem("lang") || "en",
@@ -21,7 +22,12 @@ export default {
         usedSubjects: [],
         totalSubjects: 0,
         hasFinished: false,
-        showhistory: false, 
+        showHistory: false,
+        turnOrder: [],
+        currentTurnProgram: null,
+        localTurnEndsAt: null,
+        remainingSeconds: 0,
+        timerIntervalId: null,
 
         programs: [
           { id: "E", distance: 80 },
@@ -37,12 +43,34 @@ export default {
         ]
     }
   },
+  computed: {
+    isTurnBased: function () {
+      return this.turnOrder.length > 0 && Boolean(this.currentTurnProgram);
+    },
+    isMyTurn: function () {
+      return !this.isTurnBased || (Boolean(this.selectedProgram) && this.currentTurnProgram === this.selectedProgram);
+    },
+    turnStatusText: function () {
+      if (!this.currentTurnProgram) {
+        return "";
+      }
+      if (this.isMyTurn) {
+        return `${this.uiLabels.yourTurn || 'Din tur'} (${this.currentTurnProgram}) — ${this.remainingSeconds}s`;
+      }
+      return `${this.uiLabels.currentTurn || 'Tur'}: ${this.currentTurnProgram} — ${this.remainingSeconds}s`;
+    }
+  },
   created: function () {
     this.roomId = String(this.$route.params.id || 'TEST').trim().toUpperCase();
     this.selectedProgram = String(this.$route.query.program || '').trim();
 
     this.handleUiLabels = labels => {
       this.uiLabels = labels;
+    };
+    this.handlePlayerAssignment = ({ program } = {}) => {
+      if (program) {
+        this.selectedProgram = program;
+      }
     };
     this.handleArenaStateUpdate = state => {
       if (Array.isArray(state?.programs)) {
@@ -57,40 +85,83 @@ export default {
       if (Array.isArray(state?.usedSubjects)) {
         this.usedSubjects = state.usedSubjects;
       }
+      this.turnOrder = Array.isArray(state?.turnOrder) ? state.turnOrder : [];
+      this.currentTurnProgram = state?.currentTurnProgram || null;
+
+      if (typeof state?.remainingMs === 'number') {
+        this.localTurnEndsAt = Date.now() + state.remainingMs;
+        this.updateRemainingSeconds();
+      } else {
+        this.localTurnEndsAt = null;
+        this.remainingSeconds = 0;
+      }
+
+      if (!this.isMyTurn) {
+        this.selectedFeeling = null;
+        this.selectedSubject = null;
+      }
+
       this.checkGameOver();
       this.errorMessage = "";
     };
     this.handleConnect = () => {
-      socket.emit("joinArena", { roomId: this.roomId });
+      socket.emit("joinArena", { roomId: this.roomId, playerToken: this.playerToken });
     };
     this.handleError = error => {
-      this.errorMessage = error?.message || "";
+      if (error?.code === 'NOT_YOUR_TURN') {
+        this.errorMessage = this.uiLabels.notYourTurn || error.message;
+      } else if (error?.code === 'SUBJECT_USED') {
+        this.errorMessage = this.uiLabels.subjectAlreadyUsed || error.message;
+      } else {
+        this.errorMessage = error?.message || "";
+      }
     };
 
 
     socket.on("uiLabels", this.handleUiLabels);
+    socket.on("playerAssignment", this.handlePlayerAssignment);
     socket.on("arenaStateUpdate", this.handleArenaStateUpdate);
     socket.on("connect", this.handleConnect);
     socket.on("roomError", this.handleError);
     socket.on("attackError", this.handleError);
 
     if (socket.connected) {
-      socket.emit("joinArena", { roomId: this.roomId });
+      socket.emit("joinArena", { roomId: this.roomId, playerToken: this.playerToken });
     }
     socket.emit("getUILabels", this.lang);
+
+    this.timerIntervalId = setInterval(this.updateRemainingSeconds, 250);
   },
   beforeUnmount: function () {
+    if (this.timerIntervalId) {
+      clearInterval(this.timerIntervalId);
+      this.timerIntervalId = null;
+    }
     socket.off("uiLabels", this.handleUiLabels);
+    socket.off("playerAssignment", this.handlePlayerAssignment);
     socket.off("arenaStateUpdate", this.handleArenaStateUpdate);
     socket.off("connect", this.handleConnect);
     socket.off("roomError", this.handleError);
     socket.off("attackError", this.handleError);
   },
   methods:{
+    updateRemainingSeconds: function () {
+      if (!this.localTurnEndsAt) {
+        this.remainingSeconds = 0;
+        return;
+      }
+      this.remainingSeconds = Math.max(0, Math.ceil((this.localTurnEndsAt - Date.now()) / 1000));
+    },
     selectFeeling: function (feeling) {
+      if (!this.isMyTurn) {
+        return;
+      }
       this.selectedFeeling = feeling;
     },
     selectSubject: function (subject) {
+      if (!this.isMyTurn) {
+        return;
+      }
       const subjectName = subject?.name ?? subject;
       if (!subjectName || this.usedSubjects.includes(subjectName)) {
         return;
@@ -98,21 +169,20 @@ export default {
       this.selectedSubject = subjectName;
     },
     submitAttack: function () {
-      if (!this.selectedFeeling || !this.selectedSubject) {
+      if (!this.isMyTurn || !this.selectedFeeling || !this.selectedSubject) {
         return;
       }
       if (this.usedSubjects.includes(this.selectedSubject)) {
-        this.errorMessage = "Detta ämne har redan använts.";
+        this.errorMessage = this.uiLabels.subjectAlreadyUsed || "Detta ämne har redan använts.";
         return;
       }
       socket.emit("submitAttack", {
         roomId: this.roomId,
         program: this.selectedProgram,
         feeling: this.selectedFeeling,
-        subject: this.selectedSubject
+        subject: this.selectedSubject,
+        playerToken: this.playerToken
       });
-      this.usedSubjects.push(this.selectedSubject);
-      this.checkGameOver();
       this.selectedFeeling = null;
       this.selectedSubject = null;
 
@@ -155,6 +225,24 @@ export default {
             });
         }
     },
+
+    getMoveImpactSymbol: function (move) {
+        if (!Array.isArray(move?.changes) || !this.selectedProgram) {
+            return "";
+        }
+
+        const entry = move.changes.find(c => c.id === this.selectedProgram);
+        if (!entry) return "";
+
+        const diff = entry.newDistance - entry.previousDistance;
+        if (diff < 0) return "+";
+        if (diff > 0) return "-";
+        return "";
+    },
+    
+    getProgramColor: function (programId) {
+        return programId ? `var(--prog-${programId})` : "#111111";
+    },
         
     boxPosition: function (index) {
       const angle = (index / this.programs.length) * 2 * Math.PI - Math.PI / 2;
@@ -187,6 +275,7 @@ export default {
 }
 </script>
 
+
 <template>
   <header class="arena-header">
     <div class="arena-title-group">
@@ -203,6 +292,7 @@ export default {
 
     <main class="arena-shell">
       <section class="arena-left">
+              <p v-if="isTurnBased">{{ turnStatusText }}</p>
               <div class="arena-box">
                 <div class="circle"></div>
                   <div class="smallercircle"></div>
@@ -221,13 +311,13 @@ export default {
         <div class="feelings-row">
             <h2>{{ uiLabels.chooseattack }}</h2>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }"@click="selectFeeling('Älskar')"> {{ uiLabels.love }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }" :disabled="!isMyTurn" @click="selectFeeling('Älskar')"> {{ uiLabels.love }} </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }"@click="selectFeeling('Gillar')"> {{ uiLabels.like }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }" :disabled="!isMyTurn" @click="selectFeeling('Gillar')"> {{ uiLabels.like }} </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }"@click="selectFeeling('Ogillar')"> {{ uiLabels.dislike }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }" :disabled="!isMyTurn" @click="selectFeeling('Ogillar')"> {{ uiLabels.dislike }} </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }"@click="selectFeeling('Hatar')"> {{ uiLabels.hate }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }" :disabled="!isMyTurn" @click="selectFeeling('Hatar')"> {{ uiLabels.hate }} </button>
         </div> 
 
         <div class="subjects">
@@ -237,6 +327,7 @@ export default {
             v-bind:ui-labels="uiLabels"
             v-bind:selected="selectedSubject"
             v-bind:used-subjects="usedSubjects"
+            :disabled="!isMyTurn"
             v-on:choose="selectSubject"
             v-on:subjects-loaded="totalSubjects = $event"
             />
@@ -246,7 +337,7 @@ export default {
             <button
             type="button"
             class="small_btn attack_btn"
-            :disabled="!selectedFeeling || !selectedSubject"
+            :disabled="!isMyTurn || !selectedFeeling || !selectedSubject"
             @click="submitAttack"
             >
             {{ uiLabels.confirmAttack || 'Skicka attack' }}
@@ -268,18 +359,25 @@ export default {
 
         <div class="history-panel">
             <div class="history-header">
-            <h3>{{ uiLabels.history || 'Historik' }}</h3>
-            <button type="button" class="history-close" @click="toggleHistory" aria-label="Stäng historik">
-            close
-            </button>
-        </div>
+                <h3>{{ uiLabels.history || 'Historik' }}</h3>
+            </div>
 
-        <p v-if="history.length === 0" class="history-empty"> Inga drag ännu. </p>
-        <ul v-else class="history-list">
-            <li v-for="move in history" :key="move.id" class="history-item">
-                <strong>{{ move.program }}</strong> {{ move.feeling.toLowerCase() }} <em>{{ move.subject }}</em>
-            </li>
-        </ul>
+            <p v-if="history.length === 0" class="history-empty"> Inga drag ännu. </p>
+            <ul v-else class="history-list">
+                <li v-for="move in history" :key="move.id" class="history-item">
+                    <span>
+                        <strong>{{ move.program }}</strong> valde "{{ move.feeling.toLowerCase() }} {{ move.subject }}"
+                    </span>
+                    <span
+                        v-if="getMoveImpactSymbol(move)"
+                        class="move-impact"
+                        :style="{ color: getProgramColor(selectedProgram) }"
+                    >
+                        {{ getMoveImpactSymbol(move) }}
+                    </span>
+                </li>
+
+            </ul>
         </div>
     </aside>
 
@@ -331,6 +429,7 @@ export default {
 
 .arena-left {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }
@@ -548,15 +647,6 @@ export default {
     margin: 0;
 }
 
-.history-close {
-    background: transparent;
-    border: none;
-    color: #fff6cc;
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 0.2rem 0.4rem;
-}
-
 .history-empty {
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
@@ -573,6 +663,10 @@ export default {
 }
 
 .history-item {
+    display: flex;
+    justify-content: space-betwwen;
+    align-items: center;
+    gap: 0.5rem;
     background-color: rgba(255, 255, 255, 0.92);
     color: #111;
     padding: 0.5rem 0.65rem;
@@ -581,4 +675,9 @@ export default {
     border-left: 4px solid var(--button-color);
 }
 
+.move-impact {
+    font-size: 1.35rem;
+    font-weight: 900;
+    line-height: 1;
+}
 </style>
