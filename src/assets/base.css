@@ -201,9 +201,6 @@ p {
 
 
 .language_btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
   padding: 8px 16px;
   font-size: 1rem;
   background: var(--cta-gradient);
@@ -220,4 +217,23 @@ p {
   font-size: 1.2rem;
   font-weight: bold;
   text-shadow: var(--text-shadow-default);
+}
+
+.top-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.exit-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+  background: var(--cta-gradient);
+  border: 2px solid var(--cta-border);
+  box-shadow: var(--cta-shadow);
 }
