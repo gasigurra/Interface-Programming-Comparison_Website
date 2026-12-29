@@ -367,21 +367,27 @@ export default {
             </div>
 
             <p v-if="history.length === 0" class="history-empty"> Inga drag ännu. </p>
-            <ul v-else class="history-list">
-                <li v-for="move in history" :key="move.id" class="history-item">
-                    <span>
-                        <strong>{{ move.program }}</strong> valde "{{ move.feeling.toLowerCase() }} {{ move.subject }}"
-                    </span>
-                    <span
-                        v-if="getMoveImpactSymbol(move)"
-                        class="move-impact"
-                        :style="{ color: getProgramColor(selectedProgram) }"
-                    >
-                        {{ getMoveImpactSymbol(move) }}
-                    </span>
-                </li>
+            <template v-else>
+                <div class="history-columns-header">
+                    <span>Attack</span>
+                    <span class="impact-col-header">Hur detta påverkade dig</span>
+                </div>
 
-            </ul>
+                <ul class="history-list">
+                    <li v-for="move in history" :key="move.id" class="history-item">
+                        <span class="history-move-text">
+                            <strong>{{ move.program }}</strong> valde "{{ move.feeling.toLowerCase() }} {{ move.subject }}"
+                        </span>
+                        <span
+                            class="move-impact"
+                            :style="{ color: getProgramColor(selectedProgram) }"
+                        >
+                            {{ getMoveImpactSymbol(move) }}
+                        </span>
+                    </li>
+
+                </ul>
+            </template>
         </div>
     </aside>
 
@@ -639,7 +645,7 @@ export default {
 
 /* Innehållslådan som kommer fram */
 .history-panel {
-    width: 280px;
+    width: 340px;
     max-height: 70vh;
     overflow-y: auto;
     background: rgba(40, 0, 0, 0.92);
@@ -665,6 +671,24 @@ export default {
     margin: 0;
 }
 
+.history-columns-header {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: 0.5rem;
+    align-items: end;
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #fff6cc;
+    padding: 0 0.65rem 0.4rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(255, 246, 204, 0.25);
+}
+
+.impact-col-header {
+    text-align: center;
+    line-height: 1.2;
+}
+
 .history-empty {
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
@@ -681,8 +705,8 @@ export default {
 }
 
 .history-item {
-    display: flex;
-    justify-content: space-betwwen;
+    display: grid;
+    grid-template-columns: 1fr 110px;
     align-items: center;
     gap: 0.5rem;
     background-color: rgba(255, 255, 255, 0.92);
@@ -694,6 +718,7 @@ export default {
 }
 
 .move-impact {
+    text-align: center;
     font-size: 1.35rem;
     font-weight: 900;
     line-height: 1;
