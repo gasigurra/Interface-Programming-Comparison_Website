@@ -313,15 +313,15 @@ export default {
     
       <section class="panel attack-panel">
         <div class="feelings-row">
-            <h2>{{ uiLabels.chooseattack }}</h2>
+            <h2>{{ uiLabels.choosefeeling }}</h2>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }" :disabled="!isMyTurn" @click="selectFeeling('Älskar')"> {{ uiLabels.love }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }" :disabled="!isMyTurn" @click="selectFeeling('Älskar')"> <img src="/img/smiley_love.svg" :alt="Älskar" class="feeling-icon" /> </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }" :disabled="!isMyTurn" @click="selectFeeling('Gillar')"> {{ uiLabels.like }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }" :disabled="!isMyTurn" @click="selectFeeling('Gillar')"> <img src="/img/smiley_like.svg" alt="Gillar" class="feeling-icon" /> </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }" :disabled="!isMyTurn" @click="selectFeeling('Ogillar')"> {{ uiLabels.dislike }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }" :disabled="!isMyTurn" @click="selectFeeling('Ogillar')"> <img src="/img/smiley_dislike.svg" alt="Ogillar" class="feeling-icon" /> </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }" :disabled="!isMyTurn" @click="selectFeeling('Hatar')"> {{ uiLabels.hate }} </button>
+              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }" :disabled="!isMyTurn" @click="selectFeeling('Hatar')"> <img src="/img/smiley_hate.svg" alt="Hatar" class="feeling-icon" /> </button>
         </div> 
 
         <div class="subjects">
@@ -440,7 +440,7 @@ export default {
 
 .arena-box {
   position: relative;
-  width: min(68vh, 500px);
+  width: min(74vh, 640px);
   max-width: 100%;
   aspect-ratio: 1;
 }
@@ -471,6 +471,20 @@ export default {
   margin: 0;
   min-height: 44px;
 }
+
+.feeling-btn {
+  font-size: 1.8rem;
+  min-width: 60px;
+}
+
+.feeling-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
 
 /* Ensures OneSubject wraps neatly inside the right column */
 .subjects :deep(div),
