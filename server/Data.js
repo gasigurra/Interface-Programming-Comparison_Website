@@ -6,14 +6,9 @@ import {
 
 const DEFAULT_TURN_DURATION_MS = 30000;
 
-// Store mutable room state in memory.
-function Data(options = {}) {
-  this.rooms = {};
-  this.turnDurationMs = options.turnDurationMs || DEFAULT_TURN_DURATION_MS;
-
-  // Pre-created room for local development (/select/test)
-  this.rooms['TEST'] = {
-    lang: 'en',
+function createEmptyRoom(lang = 'en') {
+  return {
+    lang,
     status: 'select',
     selectedPrograms: {},
     playerSockets: {},
@@ -24,6 +19,15 @@ function Data(options = {}) {
     turnEndsAt: null,
     turnTimer: null
   };
+}
+
+// Store mutable room state in memory.
+function Data(options = {}) {
+  this.rooms = {};
+  this.turnDurationMs = options.turnDurationMs || DEFAULT_TURN_DURATION_MS;
+
+  // Pre-created room for local development (/select/test)
+  this.rooms['TEST'] = createEmptyRoom('en');
 }
 
 Data.prototype.normalizeRoomId = function(roomId) {
@@ -56,18 +60,7 @@ Data.prototype.createRoom = function(roomId, lang = 'en') {
     return null;
   }
   if (!this.roomExists(id)) {
-    this.rooms[id] = {
-      lang,
-      status: 'select',
-      selectedPrograms: {},
-      playerSockets: {},
-      programs: createInitialArenaPrograms(),
-      history: [],
-      turnOrder: [],
-      currentTurnIndex: 0,
-      turnEndsAt: null,
-      turnTimer: null
-    };
+    this.rooms[id] = createEmptyRoom(lang);
     console.log('room created', id, this.rooms[id]);
   }
   return this.rooms[id];
@@ -427,6 +420,51 @@ Data.prototype.applyAttack = function(
       lastMove: result.move
     }
   };
+};
+
+Data.prototype.deleteOrResetRoom = function(roomId) {
+  const id = this.normalizeRoomId(roomId);
+  if (!this.roomExists(id)) {
+    return { ok: false, action: null };
+  }
+
+  this.clearTurnTimer(id);
+
+  if (id === 'TEST') {
+    this.rooms['TEST'] = createEmptyRoom('en');
+    return { ok: true, action: 'reset', roomId: id };
+  }
+
+  delete this.rooms[id];
+  return { ok: true, action: 'deleted', roomId: id };
+};
+
+Data.prototype.getDevRoomsSnapshot = function(totalSubjects = 0) {
+  const rooms = Object.entries(this.rooms).map(([roomId, room]) => {
+    const selectedPrograms = Object.keys(room.selectedPrograms || {});
+    return {
+      roomId,
+      isTestRoom: roomId === 'TEST',
+      lang: room.lang,
+      status: room.status,
+      selectedPrograms,
+      selectedCount: selectedPrograms.length,
+      connectedPlayers: Object.values(room.playerSockets || {}).filter(Boolean).length,
+      movesPlayed: Array.isArray(room.history) ? room.history.length : 0,
+      totalSubjects,
+      currentTurnProgram: room.turnOrder.length > 0
+        ? (room.turnOrder[room.currentTurnIndex] || null)
+        : null
+    };
+  });
+
+  rooms.sort((a, b) => {
+    if (a.roomId === 'TEST') return -1;
+    if (b.roomId === 'TEST') return 1;
+    return a.roomId.localeCompare(b.roomId);
+  });
+
+  return rooms;
 };
 
 export { Data };
