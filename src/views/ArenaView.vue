@@ -1,4 +1,5 @@
 <script>
+
 import OneSubject from '@/components/OneSubject.vue';
 import { socket, getPlayerToken } from '@/socket';
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
@@ -193,10 +194,6 @@ export default {
         this.showHistory = !this.showHistory;
       },
 
-    toggleNav: function () {
-      this.hideNav = !this.hideNav;
-    },
-
     checkGameOver: function () {
         if (
             this.hasFinished ||
@@ -278,13 +275,13 @@ export default {
 
 
 <template>
-  <header class="arena-header">
+  <header class="arena_header">
     <div class="arena-title-group">
-      <h1> ARENAN </h1>
+      <h1> {{ uiLabels.thearena }} </h1>
       <p> {{ uiLabels.code }}: {{ roomId }}</p>
     </div>
 
-    <ResponsiveNav v-bind:hideNav="hideNav">
+    <ResponsiveNav v-bind:hideNav="hideNav" class="arena-nav">
         <div class="top-button">
           <HelpButton v-bind:uiLabels="uiLabels" />
           <button type="button" class="language_btn" v-on:click="switchLanguage">
@@ -315,13 +312,13 @@ export default {
         <div class="feelings-row">
             <h2>{{ uiLabels.choosefeeling }}</h2>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Älskar' }" :disabled="!isMyTurn" @click="selectFeeling('Älskar')"> <img src="/img/smiley_love.svg" :alt="Älskar" class="feeling-icon" /> </button>
+              type = "button" class = "small_btn feeling_love" :class="{ active: selectedFeeling === 'Älskar' }" :disabled="!isMyTurn" @click="selectFeeling('Älskar')"> <img src="/img/smiley_love.svg" :alt="uiLabels.love || 'Älskar'" class="feeling-icon" /> </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Gillar' }" :disabled="!isMyTurn" @click="selectFeeling('Gillar')"> <img src="/img/smiley_like.svg" alt="Gillar" class="feeling-icon" /> </button>
+              type = "button" class = "small_btn feeling_like" :class="{ active: selectedFeeling === 'Gillar' }" :disabled="!isMyTurn" @click="selectFeeling('Gillar')"> <img src="/img/smiley_like.svg" :alt="uiLabels.like || 'Gillar'" class="feeling-icon" /> </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Ogillar' }" :disabled="!isMyTurn" @click="selectFeeling('Ogillar')"> <img src="/img/smiley_dislike.svg" alt="Ogillar" class="feeling-icon" /> </button>
+              type = "button" class = "small_btn feeling_dislike" :class="{ active: selectedFeeling === 'Ogillar' }" :disabled="!isMyTurn" @click="selectFeeling('Ogillar')"> <img src="/img/smiley_dislike.svg" :alt="uiLabels.dislike || 'Ogillar'" class="feeling-icon" /> </button>
             <button
-              type = "button" class = "small_btn" :class="{ active: selectedFeeling === 'Hatar' }" :disabled="!isMyTurn" @click="selectFeeling('Hatar')"> <img src="/img/smiley_hate.svg" alt="Hatar" class="feeling-icon" /> </button>
+              type = "button" class = "small_btn feeling_hate" :class="{ active: selectedFeeling === 'Hatar' }" :disabled="!isMyTurn" @click="selectFeeling('Hatar')"> <img src="/img/smiley_hate.svg" :alt="uiLabels.hate || 'Hatar'" class="feeling-icon" /> </button>
         </div> 
 
         <div class="subjects">
@@ -391,34 +388,41 @@ export default {
 
 <style scoped>
 
-/* Compact top bar */
-.arena-header {
-  display: flex;
+/* ==========================================================================
+   1. Layout & Header
+
+      The header is structured as a grid with 3 different columns. 
+      .arena-title-group is placed as the middle one of these columns, .arena-nav 
+      to the right and empty space to the left. 
+   ========================================================================== */
+
+.arena_header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
   padding: 0.75rem 1.5rem 0.25rem;
-  background: transparent; /* overrides global header bar if you want it floating */
+  background: transparent; 
 }
 
 .arena-title-group {
+  grid-column: 2;
   display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
 }
 
-.arena-title-group h1 {
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+.arena-nav {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.arena-title-group h1,
+.arena-title-group p {
   margin: 0;
+  white-space: nowrap;
 }
 
-.room-code {
-  font-size: 1.1rem;
-  margin: 0;
-}
-
-/* Two-column main layout */
 .arena-shell {
   display: grid;
   grid-template-columns: minmax(300px, 1.1fr) minmax(320px, 0.9fr);
@@ -430,6 +434,10 @@ export default {
   min-height: calc(100vh - 90px);
   box-sizing: border-box;
 }
+
+/* ==========================================================================
+   2. Arena Board & Programs
+   ========================================================================== */
 
 .arena-left {
   display: flex;
@@ -443,95 +451,6 @@ export default {
   width: min(74vh, 640px);
   max-width: 100%;
   aspect-ratio: 1;
-}
-
-/* Right-side attack console */
-.attack-panel {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.attack-panel h2 {
-  font-size: 1.2rem;
-  margin: 0 0 0.5rem;
-}
-
-.feelings-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.feelings-grid .small_btn {
-  margin: 0;
-  min-height: 44px;
-}
-
-.feeling-btn {
-  font-size: 1.8rem;
-  min-width: 60px;
-}
-
-.feeling-icon {
-  display: block;
-  width: 32px;
-  height: 32px;
-  margin: 0 auto;
-  image-rendering: pixelated;
-}
-
-
-/* Ensures OneSubject wraps neatly inside the right column */
-.subjects :deep(div),
-.subjects :deep(ul) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.attack_btn {
-  width: 100%;
-  margin: 0; 
-  background-color: #991b1b;
-  color: #fff6cc;
-}
-
-.attack-error {
-  color: #ff8a80;
-  margin: 0.4rem 0 0;
-  font-size: 1rem;
-}
-
-.small_btn {
-    min-height: 50px;
-    margin: 10px;
-}
-
-.small_btn.active {
-  background: #fff6cc;
-  color: #280000;
-  box-shadow:
-    0 0 12px rgba(255, 223, 100, 0.9),
-    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
-    0 6px 0 #4a0812;
-}
-
-.small_btn:hover {
-    background-color: #fff6cc;
-}
-
-.attack_btn:hover {
-    background-color: #c81e1e;
-}
-
-.attack-error {
-    color: #b91c1c;
-    margin-top: 0.25rem;
 }
 
 .circle {
@@ -561,7 +480,7 @@ export default {
       rgba(255, 109, 42, 0.22) 0%,
       rgba(40, 0, 0, 0.45) 100%
     );
-    pointer-events: none; /* Gör att den inte blockerar klick */
+    pointer-events: none; 
 }
 
 .program-box {
@@ -596,6 +515,99 @@ export default {
 .program-box.F   { border-color: var(--prog-F); }
 .program-box.Q   { border-color: var(--prog-Q); }
 .program-box.X   { border-color: var(--prog-X); }
+
+/* ==========================================================================
+   3. Attack Console & Controls
+   ========================================================================== */
+
+.attack-panel {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.attack-panel h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.subjects :deep(div),
+.subjects :deep(ul) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.attack-error {
+    color: #b91c1c;
+    margin-top: 0.25rem;
+}
+
+.feeling-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+.small_btn {
+    min-height: 50px;
+    margin: 10px;
+}
+
+.small_btn.active {
+  background: #fff6cc;
+  color: #280000;
+  box-shadow:
+    0 0 12px rgba(255, 223, 100, 0.9),
+    inset 0 -5px 0 rgba(120, 20, 30, 0.25),
+    0 6px 0 #4a0812;
+}
+
+.small_btn:hover {
+    background-color: #fff6cc;
+}
+
+.small_btn.feeling_love:not(:disabled):hover,
+.small_btn.feeling_love.active {
+  background: #ffd6df;
+}
+
+.small_btn.feeling_like:not(:disabled):hover,
+.small_btn.feeling_like.active {
+  background: #fff0b8;
+}
+
+.small_btn.feeling_dislike:not(:disabled):hover,
+.small_btn.feeling_dislike.active {
+  background: #e6d5cc;
+  color: #280000;
+}
+
+.small_btn.feeling_hate:not(:disabled):hover,
+.small_btn.feeling_hate.active {
+  background: #ff9d8a;
+}
+
+.attack_btn {
+  width: 100%;
+  margin: 0; 
+  background-color: #991b1b;
+  color: #fff6cc;
+}
+
+.attack_btn:hover {
+    background-color: #c81e1e;
+}
+
+/* ==========================================================================
+   4. History Drawer
+   ========================================================================== */
 
 .history-drawer {
     position: fixed;
@@ -682,7 +694,7 @@ export default {
 
 .history-item {
     display: flex;
-    justify-content: space-betwwen;
+    justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
     background-color: rgba(255, 255, 255, 0.92);

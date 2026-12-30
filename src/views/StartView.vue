@@ -1,9 +1,6 @@
 <template>
 
-  <h1>{{ uiLabels.welcometothearena }}</h1>
-  <h2>{{ uiLabels.fightforyourprogram }}</h2>
-    
-  <ResponsiveNav v-bind:hideNav="hideNav">
+    <ResponsiveNav v-bind:hideNav="hideNav">
         <div class="top-button">
           <HelpButton v-bind:uiLabels="uiLabels" />
           <button type="button" class="language_btn" v-on:click="switchLanguage">
@@ -12,6 +9,9 @@
         </div>
   </ResponsiveNav>
 
+  <h1>{{ uiLabels.welcometothearena }}</h1>
+  <h2>{{ uiLabels.fightforyourprogram }}</h2>
+    
   <div class=section>
       <button class="create-game btn-primary" @click="createGame">
         {{ uiLabels.createanewgame }}
