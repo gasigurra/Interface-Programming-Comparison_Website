@@ -28,7 +28,8 @@
       <section class="dev-section">
         <h2>Serverstatus</h2>
         <div v-if="server" class="stats-grid">
-          <p>Anslutna sockets: <strong>{{ server.connectedSockets }}</strong></p>
+          <p>Anslutna spelare: <strong>{{ server.playerSockets }}</strong></p>
+          <p>Anslutna devs: <strong>{{ server.devSockets }}</strong></p>
           <p>
             Rum: <strong>{{ server.totalRooms }}</strong>
             (select: {{ server.roomsByStatus.select }},

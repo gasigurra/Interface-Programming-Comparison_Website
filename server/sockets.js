@@ -11,10 +11,15 @@ function getRoomId(data, payload) {
 function buildDevState(io, data, staticData) {
   const totalSubjects = Object.keys(staticData.getSubjectStats() || {}).length;
   const rooms = data.getDevRoomsSnapshot(totalSubjects);
+  const connectedSockets = io.sockets.size;
+  const devSockets = io.adapter.rooms.get(DEV_ROOM)?.size || 0;
+  const playerSockets = Math.max(0, connectedSockets - devSockets);
 
   return {
     server: {
-      connectedSockets: io.sockets.size,
+      connectedSockets,
+      playerSockets,
+      devSockets,
       totalRooms: rooms.length,
       roomsByStatus: {
         select: rooms.filter(r => r.status === 'select').length,
@@ -225,12 +230,13 @@ function sockets(io, socket, data, staticData) {
     socket.data.isDev = true;
     socket.join(DEV_ROOM);
     socket.emit('devAuthResult', { ok: true });
-    socket.emit('devState', buildDevState(io, data, staticData));
+    emitDevState();
   });
 
   socket.on('devLogout', function() {
     socket.data.isDev = false;
     socket.leave(DEV_ROOM);
+    emitDevState();
   });
 
   socket.on('devRequestState', function() {
